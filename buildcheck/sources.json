@@ -1,0 +1,8 @@
+[
+{"id":"ma_parcels","url":"https://www.mass.gov/info-details/massgis-data-property-tax-parcels","candidate_endpoint":"https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0","status":"documented; current endpoint and reuse terms require verification"},
+{"id":"ma_adu","url":"https://www.mass.gov/regulations/760-cmr-7100-protected-use-accessory-dwelling-units","status":"official regulation; reviewed at source discovery level"},
+{"id":"ma_faq","url":"https://www.mass.gov/info-details/accessory-dwelling-unit-adu-faqs","status":"official guidance updated October 14 2026"},
+{"id":"cambridge_zoning","url":"https://www.cambridgema.gov/gis/gisdatadictionary/cdd/cdd_zoningdistricts","dataset":"https://data.cambridgema.gov/Planning/Community-Development-Department-Zoning-Districts/yc3q-q3hf","status":"PDDL license confirmed; query untested"},
+{"id":"newton_gis","url":"https://www.newtonma.gov/government/information-technology/gis","status":"catalog identified; layers untested"},
+{"id":"newton_adu","url":"https://www.newtonma.gov/government/planning/zoning-and-development/zoning-updates/accessory-dwelling-units-adu","status":"local guidance identified; rule implementation pending"}
+]

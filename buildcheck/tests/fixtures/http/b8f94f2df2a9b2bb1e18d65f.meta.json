@@ -1,0 +1,6 @@
+{
+ "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.0818181504989%2C+42.3719297008323%5D%2C+%5B-71.0818830559418%2C+42.3716617305142%5D%2C+%5B-71.0819549364367%2C+42.371670882098%5D%2C+%5B-71.0819768630343%2C+42.371673733765%5D%2C+%5B-71.0819131005959%2C+42.3719424213154%5D%2C+%5B-71.0818181504989%2C+42.3719297008323%5D%5D%5D%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPolygon&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&f=json",
+ "method": "POST",
+ "status": 200,
+ "retrieved_at": "2026-12-05T23:51:05+00:00"
+}

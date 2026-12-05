@@ -64,6 +64,10 @@ class RecordedNewton(FactInvariants):
         self.assertEqual(r["resolution"]["status"], "resolved")
         self.assertTrue(fact(r, "zoning_district")["value"].startswith("SR3 (100% of parcel)"))
         self.assertIn("OVERLAY_FEMA_FLOOD_ZONES", codes(r))
+        fema = fact(r, "overlay_fema_flood_zones")
+        self.assertEqual(fema["source_id"], "ma_nfhl")                  # statewide NFHL, with geometry
+        self.assertIn("AE FLOODWAY", fema["value"])
+        self.assertNotIn("share unknown", fema["value"])
         self.assertIn("PRIOR_FY_ASSESSOR", codes(r))          # Newton is FY2026 in Dec 2026
         self.assertIn("ZONING_VINTAGE_UNKNOWN", codes(r))
         # Missing principal GFA stays unknown; assessor area is not substituted.
@@ -109,7 +113,11 @@ class RecordedCambridge(FactInvariants):
         self.assertEqual(fact(r, "zoning_district")["vintage"], "2026-12-02")
         self.assertEqual(fact(r, "fy")["value"], 2027)
         self.assertNotIn("PRIOR_FY_ASSESSOR", codes(r))
-        self.assertTrue(any("Cambridge overlay" in m for m in r["missing"]))
+        for k in ["overlay_cambridge_zoning_overlays", "overlay_local_historic_districts",
+                  "overlay_neighborhood_conservation_districts", "overlay_historic_landmarks",
+                  "overlay_fema_flood_zones", "overlay_zone2_wellhead"]:
+            self.assertEqual(fact(r, k)["status"], "known", k)
+        self.assertEqual(fact(r, "overlay_fema_flood_zones")["source_id"], "ma_nfhl")
         self.assert_all_sourced(r)
 
     def test_conflicting_records(self):

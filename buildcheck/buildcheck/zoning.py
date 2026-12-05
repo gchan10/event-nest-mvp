@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import math
 from dataclasses import dataclass, field
+from typing import Callable
 
 from shapely.geometry import MultiPolygon, Polygon, shape
 import numpy as np
@@ -78,6 +79,8 @@ class ZoningResult:
     source_id: str
     base: list[ZoneHit] = field(default_factory=list)
     overlays: dict[str, list[ZoneHit]] = field(default_factory=dict)
+    overlay_specs: dict[str, "OverlaySpec"] = field(default_factory=dict)
+    overlay_urls: dict[str, str] = field(default_factory=dict)
     query_urls: list[str] = field(default_factory=list)
     vintage: str | None = None
     vintage_note: str | None = None
@@ -115,6 +118,108 @@ def _merge(hits: list[ZoneHit]) -> list[ZoneHit]:
     return sorted(out.values(), key=lambda h: -(h.share or 0))
 
 
+@dataclass(frozen=True)
+class OverlaySpec:
+    name: str
+    label: str
+    source_id: str
+    kind: str          # "arcgis" | "socrata"
+    url: str           # ArcGIS layer query URL or Socrata .geojson endpoint
+    code: Callable[[dict], str | None]
+    severity: str = "high"
+
+
+MA_NFHL = ("https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/FEMA/"
+           "FEMA_National_Flood_Hazard_Layer/FeatureServer/0/query")
+MA_ZONE2 = "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0/query"
+
+
+def _nfhl_code(a: dict) -> str | None:
+    z = a.get("FLD_ZONE")
+    if not z:
+        return None
+    sub = a.get("ZONE_SUBTY")
+    sfha = " (Special Flood Hazard Area)" if a.get("SFHA_TF") == "T" else ""
+    return f"{z}{' ' + sub if sub else ''}{sfha}"
+
+
+STATEWIDE_OVERLAYS = [
+    OverlaySpec("fema_flood_zones", "FEMA flood hazard zone (National Flood Hazard Layer)", "ma_nfhl", "arcgis",
+                MA_NFHL, _nfhl_code),
+    OverlaySpec("zone2_wellhead", "MassDEP Zone II wellhead protection area (water supply; local aquifer "
+                "protection rules may apply)", "ma_zone2", "arcgis", MA_ZONE2,
+                lambda a: f"Zone II {a.get('ZII_NUM')} ({a.get('SUPPLIER') or 'supplier n/a'})", "warning"),
+]
+NEWTON_OVERLAYS = [
+    OverlaySpec("village_center_overlay", "Village Center Overlay District", "newton_zoning", "arcgis",
+                f"{NEWTON_MS}/2/query", lambda a: a.get("Zone") or a.get("Name")),
+    OverlaySpec("local_historic_districts", "Local Historic District (exterior changes may need historic "
+                "commission review)", "newton_zoning", "arcgis", f"{NEWTON_MS}/6/query", lambda a: a.get("Name")),
+    OverlaySpec("city_floodplains", "City floodplain/stream buffer (floodplain ordinance may apply)",
+                "newton_zoning", "arcgis", f"{NEWTON_MS}/1/query", lambda a: a.get("Name") or a.get("Type")),
+]
+CAMBRIDGE_OVERLAYS = [
+    OverlaySpec("cambridge_zoning_overlays", "Cambridge zoning overlay district", "cambridge_overlays", "socrata",
+                "https://data.cambridgema.gov/resource/bxi3-5pn3.geojson",
+                lambda a: " ".join(filter(None, [a.get("name"), f"(Art. {a['article']})" if a.get("article") else None]))),
+    OverlaySpec("local_historic_districts", "Cambridge Historic District (historical commission review may apply)",
+                "cambridge_historic", "socrata", "https://data.cambridgema.gov/resource/s26k-kx4t.geojson",
+                lambda a: a.get("name")),
+    OverlaySpec("neighborhood_conservation_districts", "Cambridge Neighborhood Conservation District "
+                "(commission review may apply)", "cambridge_ncd", "socrata",
+                "https://data.cambridgema.gov/resource/njvn-npey.geojson", lambda a: a.get("name")),
+    OverlaySpec("historic_landmarks", "Cambridge historical landmark or preservation easement", "cambridge_landmarks",
+                "socrata", "https://data.cambridgema.gov/resource/9vpk-eve9.geojson",
+                lambda a: " ".join(filter(None, [a.get("historic_n"), a.get("property_t")])) or "landmark/easement"),
+]
+
+
+def _arcgis_hits(f: Fetcher, spec: OverlaySpec, pg, pm, lat0, res: "ZoningResult") -> list[ZoneHit]:
+    params = {"geometry": json.dumps(esri_rings_wgs84(pg)), "geometryType": "esriGeometryPolygon", "inSR": 4326,
+              "spatialRel": "esriSpatialRelIntersects", "outFields": "*", "returnGeometry": "true",
+              "outSR": 4326, "f": "json"}
+    data = f.get_json(spec.url, params, method="POST")
+    res.query_urls.append(f"{spec.url} (POST, parcel polygon intersects)")
+    hits = []
+    for ft in data.get("features", []):
+        at = {k: v for k, v in ft["attributes"].items() if not k.lower().startswith("shape")}
+        zg = esri_to_shapely(ft["geometry"]) if ft.get("geometry") else None
+        hits.append(ZoneHit(spec.name, spec.code(at), at, _share(pm, zg, lat0),
+                            str(at.get("OBJECTID")) if at.get("OBJECTID") is not None else None))
+    hits = _merge(hits)
+    if any(h.share is None for h in hits):
+        # Geometry withheld: test the parcel's interior point instead.
+        ip = pg.representative_point()
+        pt = f.get_json(spec.url, {"geometry": f"{ip.x},{ip.y}", "geometryType": "esriGeometryPoint", "inSR": 4326,
+                                   "spatialRel": "esriSpatialRelIntersects", "returnIdsOnly": "true", "f": "json"})
+        inside_ids = {str(i) for i in (pt.get("objectIds") or [])}
+        for h in hits:
+            if h.share is None:
+                h.interior_point_inside = bool(set((h.record_id or "").split(",")) & inside_ids)
+    return hits
+
+
+def _socrata_hits(f: Fetcher, spec: OverlaySpec, pg, pm, lat0, res: "ZoningResult") -> list[ZoneHit]:
+    simple = pg.simplify(0.0000005, preserve_topology=True)
+    data = f.get_json(spec.url, {"$where": f"intersects(the_geom, '{simple.wkt}')", "$limit": 50})
+    res.query_urls.append(f.ledger[-1].url)
+    hits = []
+    for ft in data.get("features", []):
+        props = ft.get("properties", {})
+        zg = shape(ft["geometry"]) if ft.get("geometry") else None
+        hits.append(ZoneHit(spec.name, spec.code(props), props, _share(pm, zg, lat0),
+                            props.get("zcode") or props.get("ordnum") or props.get("name")))
+    return _merge(hits)
+
+
+def _overlays(f: Fetcher, specs, pg, pm, lat0, res: "ZoningResult"):
+    for spec in specs:
+        fn = _arcgis_hits if spec.kind == "arcgis" else _socrata_hits
+        res.overlays[spec.name] = fn(f, spec, pg, pm, lat0, res)
+        res.overlay_specs[spec.name] = spec
+        res.overlay_urls[spec.name] = res.query_urls[-1]
+
+
 def newton(f: Fetcher, parcel_geom: dict) -> ZoningResult:
     pg = esri_to_shapely(parcel_geom)
     lat0 = pg.centroid.y
@@ -122,45 +227,10 @@ def newton(f: Fetcher, parcel_geom: dict) -> ZoningResult:
     res = ZoningResult(source_id="newton_zoning", retrieved_at=f.now_iso())
     res.vintage_note = ("Newton's Zoning service publishes no edit date and sampled features have LastEdit "
                         "null; data vintage unknown. Confirm against the official zoning map.")
-    layers = {"zoning": (5, "Zoning"), "village_center_overlay": (2, "Zone"),
-              "local_historic_districts": (6, "Name"), "city_floodplains": (1, "Name"),
-              "fema_flood_zones": (7, "FLD_ZONE")}
-    geom_param = json.dumps(esri_rings_wgs84(pg))
-    for name, (lid, code_field) in layers.items():
-        params = {"geometry": geom_param, "geometryType": "esriGeometryPolygon", "inSR": 4326,
-                  "spatialRel": "esriSpatialRelIntersects", "outFields": "*", "returnGeometry": "true",
-                  "outSR": 4326, "f": "json"}
-        data = f.get_json(f"{NEWTON_MS}/{lid}/query", params, method="POST")
-        res.query_urls.append(f"{NEWTON_MS}/{lid}/query (POST, parcel polygon intersects)")
-        hits = []
-        for ft in data.get("features", []):
-            at = {k: v for k, v in ft["attributes"].items() if not k.lower().startswith("shape")}
-            zg = esri_to_shapely(ft["geometry"]) if ft.get("geometry") else None
-            code = at.get(code_field)
-            if name == "fema_flood_zones" and at.get("ZONE_SUBTY"):
-                code = f"{code} {at['ZONE_SUBTY']}"
-            hits.append(ZoneHit(name, code, at, _share(pm, zg, lat0),
-                                str(at.get("OBJECTID")) if at.get("OBJECTID") is not None else None))
-        hits = _merge(hits)
-        if any(h.share is None for h in hits):
-            # Geometry withheld (e.g. FEMA layer): test the parcel's interior point instead.
-            ip = pg.representative_point()
-            pt = f.get_json(f"{NEWTON_MS}/{lid}/query", {
-                "geometry": f"{ip.x},{ip.y}", "geometryType": "esriGeometryPoint", "inSR": 4326,
-                "spatialRel": "esriSpatialRelIntersects", "returnIdsOnly": "true", "f": "json"})
-            inside_ids = {str(i) for i in (pt.get("objectIds") or [])}
-            for h in hits:
-                if h.share is None:
-                    h.interior_point_inside = bool(set((h.record_id or "").split(",")) & inside_ids)
-        if name == "zoning":
-            res.base = hits
-        else:
-            res.overlays[name] = hits
+    base = OverlaySpec("zoning", "Zoning", "newton_zoning", "arcgis", f"{NEWTON_MS}/5/query", lambda a: a.get("Zoning"))
+    res.base = _arcgis_hits(f, base, pg, pm, lat0, res)
+    _overlays(f, NEWTON_OVERLAYS + STATEWIDE_OVERLAYS, pg, pm, lat0, res)
     return res
-
-
-def _wkt(g) -> str:
-    return g.wkt
 
 
 def cambridge(f: Fetcher, parcel_geom: dict) -> ZoningResult:
@@ -173,18 +243,12 @@ def cambridge(f: Fetcher, parcel_geom: dict) -> ZoningResult:
     if rows_updated:
         from datetime import datetime, timezone
         res.vintage = datetime.fromtimestamp(rows_updated, timezone.utc).date().isoformat()
-        res.vintage_note = ("Socrata rowsUpdatedAt; the portal notes this may not reflect the actual edit "
-                            "date of the zoning data.")
-    simple = pg.simplify(0.0000005, preserve_topology=True)
-    params = {"$where": f"intersects(the_geom, '{_wkt(simple)}')", "$limit": 50}
-    data = f.get_json(CAMBRIDGE_GEOJSON, params)
-    res.query_urls.append(f.ledger[-1].url)
-    hits = []
-    for ft in data.get("features", []):
-        props = ft.get("properties", {})
-        zg = shape(ft["geometry"]) if ft.get("geometry") else None
-        hits.append(ZoneHit("zoning", props.get("zone_type"), props, _share(pm, zg, lat0), props.get("zcode")))
-    res.base = _merge(hits)
+        res.vintage_note = ("Socrata rowsUpdatedAt; the portal notes this may not reflect the actual edit date. "
+                            "Cambridge GIS metadata reports a modification date of 2026-10-05.")
+    base = OverlaySpec("zoning", "Zoning", "cambridge_zoning", "socrata", CAMBRIDGE_GEOJSON,
+                       lambda a: a.get("zone_type"))
+    res.base = _socrata_hits(f, base, pg, pm, lat0, res)
+    _overlays(f, CAMBRIDGE_OVERLAYS + STATEWIDE_OVERLAYS, pg, pm, lat0, res)
     return res
 
 

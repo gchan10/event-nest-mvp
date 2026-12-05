@@ -2,5 +2,5 @@
  "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/MASSGIS_POINTS_PRO/GeocodeServer/findAddressCandidates?Address=22+LAKE+AVE&City=Newton&Region=MA&outSR=4326&outFields=Match_addr%2CAddr_type%2CScore%2CCity%2CPostal%2CAddNum%2CStPreDir%2CStName%2CStType%2CStDir%2CSubAddr&maxLocations=10&f=json",
  "method": "GET",
  "status": 200,
- "retrieved_at": "2026-12-05T23:23:31+00:00"
+ "retrieved_at": "2026-12-05T23:50:53+00:00"
 }

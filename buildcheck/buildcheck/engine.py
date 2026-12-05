@@ -262,35 +262,24 @@ def research(address: str, municipality: str, project_type: str, proposed_gfa=No
             report["issues"].append({"code": "STALE_ZONING", "severity": "warning",
                                      "text": f"Zoning layer last updated {z.vintage}, over {SOCRATA_STALE_DAYS} days ago."})
 
-    overlay_text = {
-        "village_center_overlay": ("Village Center Overlay District", "high"),
-        "local_historic_districts": ("Local Historic District (exterior changes may need historic commission review)", "high"),
-        "city_floodplains": ("City floodplain/stream buffer (floodplain ordinance may apply)", "high"),
-        "fema_flood_zones": ("FEMA flood hazard zone", "high"),
-    }
     for name, hits in z.overlays.items():
-        label = overlay_text.get(name, (name, "warning"))[0]
+        spec = z.overlay_specs[name]
+        url = z.overlay_urls.get(name, z.query_urls[0])
+        vint = (z.vintage or "unknown") if spec.source_id == z.source_id else None
         mat = [h for h in hits if h.share is None or h.share >= zoning.SLIVER_SHARE]
         if mat:
             val = ", ".join(zoning.fmt_share(h) for h in mat)
-            facts.append(Fact(f"overlay_{name}", label, val, KNOWN, z.source_id,
-                              next((u for u in z.query_urls if f"/{_layer_id(name)}/" in u), z.query_urls[0]),
-                              z.retrieved_at, ",".join(filter(None, (h.record_id for h in mat))), z.vintage or "unknown"))
-            report["issues"].append({"code": f"OVERLAY_{name.upper()}", "severity": overlay_text.get(name, ("", "warning"))[1],
-                                     "text": f"Parcel intersects {label}: {val}."})
+            facts.append(Fact(f"overlay_{name}", spec.label, val, KNOWN, spec.source_id, url, z.retrieved_at,
+                              ",".join(filter(None, (str(h.record_id) for h in mat))), vint))
+            report["issues"].append({"code": f"OVERLAY_{name.upper()}", "severity": spec.severity,
+                                     "text": f"Parcel intersects {spec.label}: {val}."})
         else:
-            facts.append(Fact(f"overlay_{name}", label, "none intersecting in published layer", KNOWN, z.source_id,
-                              next((u for u in z.query_urls if f"/{_layer_id(name)}/" in u), z.query_urls[0]),
-                              z.retrieved_at, None, z.vintage or "unknown",
+            facts.append(Fact(f"overlay_{name}", spec.label, "none intersecting in published layer", KNOWN,
+                              spec.source_id, url, z.retrieved_at, None, vint,
                               "absence in a GIS layer is not a legal determination"))
-    if muni == "CAMBRIDGE":
-        report["missing"].append("Cambridge overlay districts, historic/conservation districts and flood zones "
-                                 "are not yet queried.")
+    report["overlay_hits"] = {name: [h.code for h in hits if h.share is None or h.share >= zoning.SLIVER_SHARE]
+                              for name, hits in z.overlays.items()}
     return _complete(report, muni, proposed_gfa, principal_gfa, principal_gfa_provenance, finish, z)
-
-
-def _layer_id(name: str) -> int:
-    return {"village_center_overlay": 2, "local_historic_districts": 6, "city_floodplains": 1, "fema_flood_zones": 7}.get(name, -1)
 
 
 def _complete(report, muni, proposed_gfa, principal_gfa, prov, finish, z):

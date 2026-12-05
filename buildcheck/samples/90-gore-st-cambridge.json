@@ -1,0 +1,478 @@
+{
+ "meta": {
+  "engine_version": "0.2.0",
+  "generated_at": "2026-12-05T23:27:34+00:00",
+  "status": "draft_pending_review",
+  "report_id": "125aa230b463"
+ },
+ "request": {
+  "address": "90 Gore St",
+  "municipality": "Cambridge",
+  "project_type": "attached",
+  "proposed_gfa_sqft": 900,
+  "principal_gfa_sqft": 2954,
+  "principal_gfa_provenance": "assessor_record"
+ },
+ "facts": [
+  {
+   "key": "site_addr",
+   "label": "Assessor site address",
+   "value": "90 GORE ST",
+   "status": "known",
+   "source_id": "ma_parcels",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.081881%2C42.371842&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-05T23:23:33+00:00",
+   "record_id": "23-31",
+   "vintage": "service edited 2026-11-27; assessor FY2027",
+   "note": null,
+   "flags": []
+  },
+  {
+   "key": "parcel_id",
+   "label": "Assessor parcel ID",
+   "value": "23-31",
+   "status": "known",
+   "source_id": "ma_parcels",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.081881%2C42.371842&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-05T23:23:33+00:00",
+   "record_id": "23-31",
+   "vintage": "service edited 2026-11-27; assessor FY2027",
+   "note": null,
+   "flags": []
+  },
+  {
+   "key": "loc_id",
+   "label": "MassGIS parcel LOC_ID",
+   "value": "F_769147_2960788",
+   "status": "known",
+   "source_id": "ma_parcels",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.081881%2C42.371842&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-05T23:23:33+00:00",
+   "record_id": "23-31",
+   "vintage": "service edited 2026-11-27; assessor FY2027",
+   "note": null,
+   "flags": []
+  },
+  {
+   "key": "use",
+   "label": "Assessor use code",
+   "value": "101 Single Family Residential",
+   "status": "known",
+   "source_id": "ma_parcels",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.081881%2C42.371842&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-05T23:23:33+00:00",
+   "record_id": "23-31",
+   "vintage": "service edited 2026-11-27; assessor FY2027",
+   "note": null,
+   "flags": []
+  },
+  {
+   "key": "units",
+   "label": "Dwelling units (assessor)",
+   "value": 1,
+   "status": "known",
+   "source_id": "ma_parcels",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.081881%2C42.371842&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-05T23:23:33+00:00",
+   "record_id": "23-31",
+   "vintage": "service edited 2026-11-27; assessor FY2027",
+   "note": null,
+   "flags": []
+  },
+  {
+   "key": "year_built",
+   "label": "Year built (assessor)",
+   "value": 1840,
+   "status": "known",
+   "source_id": "ma_parcels",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.081881%2C42.371842&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-05T23:23:33+00:00",
+   "record_id": "23-31",
+   "vintage": "service edited 2026-11-27; assessor FY2027",
+   "note": null,
+   "flags": []
+  },
+  {
+   "key": "res_area",
+   "label": "Residential living area, sq ft (assessor RES_AREA)",
+   "value": 1981,
+   "status": "known",
+   "source_id": "ma_parcels",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.081881%2C42.371842&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-05T23:23:33+00:00",
+   "record_id": "23-31",
+   "vintage": "service edited 2026-11-27; assessor FY2027",
+   "note": "assessor living area; NOT regulatory gross floor area",
+   "flags": []
+  },
+  {
+   "key": "bld_area",
+   "label": "Building area, sq ft (assessor BLD_AREA)",
+   "value": 2954,
+   "status": "known",
+   "source_id": "ma_parcels",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.081881%2C42.371842&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-05T23:23:33+00:00",
+   "record_id": "23-31",
+   "vintage": "service edited 2026-11-27; assessor FY2027",
+   "note": "assessor gross building area; definition differs from 760 CMR 71.00 GFA",
+   "flags": []
+  },
+  {
+   "key": "style",
+   "label": "Building style (assessor)",
+   "value": "ROW-END",
+   "status": "known",
+   "source_id": "ma_parcels",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.081881%2C42.371842&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-05T23:23:33+00:00",
+   "record_id": "23-31",
+   "vintage": "service edited 2026-11-27; assessor FY2027",
+   "note": null,
+   "flags": []
+  },
+  {
+   "key": "stories",
+   "label": "Stories (assessor)",
+   "value": "2.5",
+   "status": "known",
+   "source_id": "ma_parcels",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.081881%2C42.371842&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-05T23:23:33+00:00",
+   "record_id": "23-31",
+   "vintage": "service edited 2026-11-27; assessor FY2027",
+   "note": null,
+   "flags": []
+  },
+  {
+   "key": "lot_size",
+   "label": "Lot size (assessor)",
+   "value": "0.0600 acres (= 2,614 sq ft)",
+   "status": "known",
+   "source_id": "ma_parcels",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.081881%2C42.371842&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-05T23:23:33+00:00",
+   "record_id": "23-31",
+   "vintage": "service edited 2026-11-27; assessor FY2027",
+   "note": "assessor figure; not a survey",
+   "flags": []
+  },
+  {
+   "key": "assessor_zoning",
+   "label": "Zoning attribute in assessor record",
+   "value": "C-1",
+   "status": "known",
+   "source_id": "ma_parcels",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.081881%2C42.371842&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-05T23:23:33+00:00",
+   "record_id": "23-31",
+   "vintage": "service edited 2026-11-27; assessor FY2027",
+   "note": "assessor attribute, informational only; official zoning layer governs",
+   "flags": []
+  },
+  {
+   "key": "fy",
+   "label": "Assessor fiscal year",
+   "value": 2027,
+   "status": "known",
+   "source_id": "ma_parcels",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.081881%2C42.371842&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-05T23:23:33+00:00",
+   "record_id": "23-31",
+   "vintage": "service edited 2026-11-27; assessor FY2027",
+   "note": null,
+   "flags": []
+  },
+  {
+   "key": "mapped_area",
+   "label": "Mapped parcel area, sq ft (GIS, approximate)",
+   "value": 2557,
+   "status": "known",
+   "source_id": "ma_parcels",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.081881%2C42.371842&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-05T23:23:33+00:00",
+   "record_id": "F_769147_2960788",
+   "vintage": "service edited 2026-11-27; assessor FY2027",
+   "note": "computed from MassGIS parcel polygon; parcel maps are not survey-grade",
+   "flags": []
+  },
+  {
+   "key": "zoning_district",
+   "label": "Official zoning district(s)",
+   "value": "C-1 (100% of parcel)",
+   "status": "known",
+   "source_id": "cambridge_zoning",
+   "query_url": "https://data.cambridgema.gov/resource/yc3q-q3hf.geojson?%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-71.0818181504989+42.3719297008323%2C+-71.0818830559418+42.3716617305142%2C+-71.0819768630343+42.371673733765%2C+-71.0819131005959+42.3719424213154%2C+-71.0818181504989+42.3719297008323%29%29%27%29&%24limit=50",
+   "retrieved_at": "2026-12-05T23:27:34+00:00",
+   "record_id": "35",
+   "vintage": "2026-12-02",
+   "note": "Socrata rowsUpdatedAt; the portal notes this may not reflect the actual edit date of the zoning data.",
+   "flags": []
+  }
+ ],
+ "issues": [
+  {
+   "code": "DISTRICT_CLASSIFICATION_UNREVIEWED",
+   "severity": "high",
+   "text": "Whether this zoning district is a 'single-family residential zoning district' for state ADU protections has not been reviewed by BuildCheck."
+  },
+  {
+   "code": "GFA_FROM_ASSESSOR",
+   "severity": "warning",
+   "text": "Principal GFA came from an assessor record, which is not regulatory gross floor area. Indicative only: within_state_size_threshold (indicative threshold 900 sq ft)."
+  }
+ ],
+ "missing": [
+  "Cambridge overlay districts, historic/conservation districts and flood zones are not yet queried.",
+  "Existing accessory structures, setbacks, lot coverage, deed restrictions and utility capacity are not in the public datasets used."
+ ],
+ "zoning": {
+  "source_id": "cambridge_zoning",
+  "vintage": "2026-12-02",
+  "vintage_note": "Socrata rowsUpdatedAt; the portal notes this may not reflect the actual edit date of the zoning data.",
+  "retrieved_at": "2026-12-05T23:27:34+00:00",
+  "query_urls": [
+   "https://data.cambridgema.gov/resource/yc3q-q3hf.geojson?%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-71.0818181504989+42.3719297008323%2C+-71.0818830559418+42.3716617305142%2C+-71.0819768630343+42.371673733765%2C+-71.0819131005959+42.3719424213154%2C+-71.0818181504989+42.3719297008323%29%29%27%29&%24limit=50"
+  ],
+  "base": [
+   {
+    "layer": "zoning",
+    "code": "C-1",
+    "attributes": {
+     "zone_type": "C-1",
+     "zcode": "35",
+     "pud_type": null
+    },
+    "share": 1.0,
+    "record_id": "35",
+    "interior_point_inside": null
+   }
+  ],
+  "overlays": {},
+  "multiple_districts": false,
+  "sliver_threshold": 0.01
+ },
+ "screening": {
+  "state_size_threshold_sqft": null,
+  "size_screen": "unknown",
+  "eligibility": "not_determined",
+  "note": "Use regulatory gross floor area, not assessor living area. Local rules may be more permissive. Other conditions apply.",
+  "source": "https://www.mass.gov/regulations/760-cmr-7100-protected-use-accessory-dwelling-units",
+  "principal_gfa_provenance": "assessor_record",
+  "basis": "assessor_area_not_regulatory",
+  "indicative_result": "within_state_size_threshold",
+  "indicative_threshold_sqft": 900
+ },
+ "rules": {
+  "state": [
+   {
+    "id": "STATE-SIZE",
+    "source_id": "ma_adu",
+    "verified": false,
+    "applied": true,
+    "text": "A protected use ADU may not exceed one-half of the gross floor area of the principal dwelling or 900 square feet, whichever is smaller (paraphrase carried from handoff screening helper)."
+   },
+   {
+    "id": "STATE-DISTRICT",
+    "source_id": "ma_adu",
+    "verified": false,
+    "applied": false,
+    "text": "State protections apply to ADUs in single-family residential zoning districts. Whether this parcel's district qualifies is not determined by BuildCheck (paraphrase, requires review)."
+   },
+   {
+    "id": "STATE-ONE-PER-LOT",
+    "source_id": "ma_adu",
+    "verified": false,
+    "applied": false,
+    "text": "State protection covers one ADU per lot; additional ADUs depend on local zoning (paraphrase, requires review)."
+   },
+   {
+    "id": "STATE-LOCAL-REGS",
+    "source_id": "ma_faq",
+    "verified": false,
+    "applied": false,
+    "text": "Municipalities may still apply some reasonable regulations (for example site plan review, dimensional, design, historic-district and health/septic requirements) within limits set by the regulation (paraphrase, requires review)."
+   }
+  ],
+  "local": [
+   {
+    "id": "CAMBRIDGE-ADU",
+    "source_id": "cambridge_zoning_ordinance",
+    "verified": false,
+    "applied": false,
+    "text": "Cambridge's local ADU provisions (Cambridge Zoning Ordinance) have not yet been reviewed by BuildCheck. Local rules may be more permissive than state minimums."
+   }
+  ]
+ },
+ "next_steps": [
+  "Confirm the zoning district with the Cambridge Community Development Department (zoning staff).",
+  "Ask Cambridge Inspectional Services which permits an ADU of this type requires.",
+  "Have the principal dwelling's gross floor area measured as defined in 760 CMR 71.00 (assessor living area is not the regulatory figure).",
+  "Check the deed and any recorded restrictions, easements or condominium documents at the Middlesex South Registry of Deeds.",
+  "For anything other than an internal conversion, confirm setbacks and lot coverage with a surveyor or architect."
+ ],
+ "resolution": {
+  "status": "resolved",
+  "reason": "exact address point inside one parcel with matching assessor address",
+  "loc_id": "F_769147_2960788",
+  "point": {
+   "x": -71.081881,
+   "y": 42.371842
+  },
+  "candidates": [
+   {
+    "match_addr": "90 GORE STREET, CAMBRIDGE, MA, 02141",
+    "score": 100,
+    "type": "PointAddress",
+    "city": "CAMBRIDGE",
+    "x": -71.081880541092,
+    "y": 42.371842042719
+   },
+   {
+    "match_addr": "90 GORE STREET, #1, CAMBRIDGE, MA, 02141",
+    "score": 100,
+    "type": "Subaddress",
+    "city": "CAMBRIDGE",
+    "x": -71.081880541092,
+    "y": 42.371842042719
+   }
+  ],
+  "notes": [],
+  "query_urls": [
+   "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/MASSGIS_POINTS_PRO/GeocodeServer/findAddressCandidates?Address=90+GORE+ST&City=Cambridge&Region=MA&outSR=4326&outFields=Match_addr%2CAddr_type%2CScore%2CCity%2CPostal%2CAddNum%2CStPreDir%2CStName%2CStType%2CStDir%2CSubAddr&maxLocations=10&f=json",
+   "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.081881%2C42.371842&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json"
+  ]
+ },
+ "ledger": [
+  {
+   "method": "GET",
+   "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/MASSGIS_POINTS_PRO/GeocodeServer/findAddressCandidates?Address=90+GORE+ST&City=Cambridge&Region=MA&outSR=4326&outFields=Match_addr%2CAddr_type%2CScore%2CCity%2CPostal%2CAddNum%2CStPreDir%2CStName%2CStType%2CStDir%2CSubAddr&maxLocations=10&f=json",
+   "retrieved_at": "2026-12-05T23:23:33+00:00",
+   "status": 200,
+   "sha256": "8b9397c0b5432000fefc797f0abedf28f483a2841c34415bf1a65ac0a165e6af",
+   "key": "9c2f98e492b4dcbd58d4dc2f",
+   "replayed": true
+  },
+  {
+   "method": "GET",
+   "url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.081881%2C42.371842&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-05T23:23:33+00:00",
+   "status": 200,
+   "sha256": "7a0b278dd0622fb0a24fa970d558a101c639eefa7f0b4f881dc7e20692de0ad6",
+   "key": "5eee621e6ed6016b8a7a8aa7",
+   "replayed": true
+  },
+  {
+   "method": "GET",
+   "url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0?f=json",
+   "retrieved_at": "2026-12-05T23:24:58+00:00",
+   "status": 200,
+   "sha256": "dc3d6262222bce032ae0b2a3ec3ada51418e152e28c3628c6813b8c3334db67e",
+   "key": "2f1144adfc2842e77b6e1956",
+   "replayed": true
+  },
+  {
+   "method": "GET",
+   "url": "https://data.cambridgema.gov/api/views/yc3q-q3hf.json",
+   "retrieved_at": "2026-12-05T23:24:56+00:00",
+   "status": 200,
+   "sha256": "b3e6090c04528cb9794404a49d0f31bd959165393a335cbdefb5d65079a8b806",
+   "key": "845a56a51874670e75ed6149",
+   "replayed": true
+  },
+  {
+   "method": "GET",
+   "url": "https://data.cambridgema.gov/resource/yc3q-q3hf.geojson?%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-71.0818181504989+42.3719297008323%2C+-71.0818830559418+42.3716617305142%2C+-71.0819768630343+42.371673733765%2C+-71.0819131005959+42.3719424213154%2C+-71.0818181504989+42.3719297008323%29%29%27%29&%24limit=50",
+   "retrieved_at": "2026-12-05T23:23:34+00:00",
+   "status": 200,
+   "sha256": "17bcdc8b9d03423768798eda006e703ef7af8f0d0ddd1f784a4abfd07b97b788",
+   "key": "229d1d8a98ad736f5d153aa5",
+   "replayed": true
+  }
+ ],
+ "sources": {
+  "cambridge_zoning": {
+   "id": "cambridge_zoning",
+   "name": "Community Development Department Zoning Districts",
+   "publisher": "City of Cambridge GIS",
+   "url": "https://www.cambridgema.gov/gis/gisdatadictionary/cdd/cdd_zoningdistricts",
+   "dataset": "https://data.cambridgema.gov/Planning/Community-Development-Department-Zoning-Districts/yc3q-q3hf",
+   "endpoint": "https://data.cambridgema.gov/resource/yc3q-q3hf.geojson",
+   "metadata_endpoint": "https://data.cambridgema.gov/api/views/yc3q-q3hf.json",
+   "verified_at": "2026-12-05",
+   "status": "Socrata spatial query verified (intersects); 260 polygons; fields zone_type, zcode, pud_type; rowsUpdatedAt 2026-12-02. Official layer differs from assessor ZONING attribute (e.g. 90 Gore St: official CAM-6, assessor C-1).",
+   "license_status": "PDDL per handoff",
+   "terms_note": "Handoff records PDDL as confirmed. Socrata API metadata exposes no licence field (license=null), and cambridgema.gov refuses automated access, so not re-verified on 2026-12-05."
+  },
+  "cambridge_zoning_ordinance": {
+   "id": "cambridge_zoning_ordinance",
+   "name": "Cambridge Zoning Ordinance",
+   "publisher": "City of Cambridge Community Development Department",
+   "url": "https://www.cambridgema.gov/CDD/zoninganddevelopment/zoning",
+   "status": "identified; automated retrieval refused; local ADU rules pending human review"
+  },
+  "ma_address_locator": {
+   "id": "ma_address_locator",
+   "name": "MassGIS address point geocoder (MASSGIS_POINTS_PRO)",
+   "publisher": "MassGIS",
+   "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/MASSGIS_POINTS_PRO/GeocodeServer",
+   "endpoint": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/MASSGIS_POINTS_PRO/GeocodeServer/findAddressCandidates",
+   "verified_at": "2026-12-05",
+   "status": "verified live; returns rooftop PointAddress/Subaddress candidates. Fuzzy-matches misspellings (score <100) and may return another town (e.g. '1 Main St, Newton' -> Watertown), so only exact, same-town point matches are accepted.",
+   "license_status": "unverified",
+   "terms_note": "No copyright/licence text in service metadata. Reuse terms to be confirmed with MassGIS."
+  },
+  "ma_adu": {
+   "id": "ma_adu",
+   "name": "760 CMR 71.00: Protected Use Accessory Dwelling Units",
+   "publisher": "Executive Office of Housing and Livable Communities",
+   "url": "https://www.mass.gov/regulations/760-cmr-7100-protected-use-accessory-dwelling-units",
+   "status": "official regulation; reviewed at source discovery level only. Automated retrieval refused by mass.gov (403) on 2026-12-05; text must be verified by a human reviewer.",
+   "license_status": "public law"
+  },
+  "ma_faq": {
+   "id": "ma_faq",
+   "name": "Accessory Dwelling Unit (ADU) FAQs",
+   "publisher": "Executive Office of Housing and Livable Communities",
+   "url": "https://www.mass.gov/info-details/accessory-dwelling-unit-adu-faqs",
+   "status": "official guidance; handoff states updated October 14 2026 (not re-verified: automated retrieval refused)",
+   "license_status": "public guidance"
+  },
+  "ma_parcels": {
+   "id": "ma_parcels",
+   "name": "Massachusetts Property Tax Parcels (MassGIS Level 3 parcels joined to assessor records)",
+   "publisher": "MassGIS (Bureau of Geographic Information)",
+   "url": "https://www.mass.gov/info-details/massgis-data-property-tax-parcels",
+   "endpoint": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0",
+   "item": "https://www.arcgis.com/home/item.html?id=73d4c766167848b795f1048cad3919c7",
+   "verified_at": "2026-12-05",
+   "status": "endpoint verified live; ArcGIS item created 2026-04-02 (matches April 2026 URL change), modified 2026-11-27; Newton FY2026, Cambridge FY2027 assessor data",
+   "license_status": "unverified",
+   "terms_note": "ArcGIS item licenseInfo states only: parcel mapping 'is a representation of property boundaries, not an authoritative source'. No explicit reuse licence in item metadata. mass.gov terms pages refuse automated access; commercial reuse must be confirmed by a human.",
+   "query_notes": "Spatial (point/polygon intersects) queries return in ~1s. Attribute-only WHERE filters (SITE_ADDR, TOWN_ID+USE_CODE) over ~2.3M rows timed out (>40s) on 2026-12-05, so the engine never relies on them. maxRecordCount 2000."
+  }
+ },
+ "limitations": [
+  "This is public-record research, not a legal opinion, engineering assessment, survey or permit decision.",
+  "BuildCheck does not determine eligibility or approve any project. Only the municipality can do that.",
+  "Assessor parcel maps represent property boundaries approximately and are not an authoritative boundary record (MassGIS); the registry of deeds and a licensed surveyor are authoritative.",
+  "Assessor living or building area is not the regulatory gross floor area used by 760 CMR 71.00.",
+  "Absence of an overlay or constraint in a GIS layer is not proof that none applies.",
+  "Rule paraphrases marked 'unverified' have not yet been checked against the official text.",
+  "Data reflects the sources on the retrieval dates shown in the source ledger."
+ ],
+ "review": {
+  "status": "pending",
+  "reviewer": null,
+  "reviewed_at": null,
+  "minutes": null,
+  "checklist": [
+   "Parcel and address match confirmed on the MassGIS property viewer.",
+   "Zoning district(s) confirmed against the municipality's adopted zoning map.",
+   "Every unverified rule paraphrase checked against official text, or removed.",
+   "No statement implies approval or eligibility.",
+   "Missing-data items are accurate and customer inputs are reflected correctly.",
+   "Review time recorded."
+  ]
+ }
+}

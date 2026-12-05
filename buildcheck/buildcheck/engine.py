@@ -367,11 +367,4 @@ LIMITATIONS = [
     "Data reflects the sources on the retrieval dates shown in the source ledger.",
 ]
 
-REVIEW_CHECKLIST = [
-    "Parcel and address match confirmed on the MassGIS property viewer.",
-    "Zoning district(s) confirmed against the municipality's adopted zoning map.",
-    "Every unverified rule paraphrase checked against official text, or removed.",
-    "No statement implies approval or eligibility.",
-    "Missing-data items are accurate and customer inputs are reflected correctly.",
-    "Review time recorded.",
-]
+from .review import CHECKLIST as REVIEW_CHECKLIST  # noqa: E402

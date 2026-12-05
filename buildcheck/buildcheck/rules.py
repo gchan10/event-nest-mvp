@@ -1,9 +1,9 @@
 """Deterministic state screening and rule references. No approval or eligibility conclusions.
 
 Rule text status:
-* ``verified`` means a human compared the paraphrase with the official text and recorded it here.
-  Until then every rule carries ``verified: False`` and the report says so.
-* Local rules are listed as references only. No local exception is applied automatically.
+Rule content (state and municipal pathways) lives in versioned JSON under rules/ and is
+evaluated by ruleset.py. This module keeps input validation, the state arithmetic wrapper and
+municipal next steps.
 """
 from __future__ import annotations
 
@@ -11,36 +11,6 @@ from .screening import state_size_screen
 
 PROJECT_TYPES = ("detached", "attached", "internal")
 GFA_PROVENANCE = ("owner_measured", "architect_plans", "permit_record", "assessor_record", "other")
-
-STATE_RULES = [
-    {"id": "STATE-SIZE", "source_id": "ma_adu", "verified": False, "applied": True,
-     "text": "A protected use ADU may not exceed one-half of the gross floor area of the principal "
-             "dwelling or 900 square feet, whichever is smaller (paraphrase carried from handoff "
-             "screening helper)."},
-    {"id": "STATE-DISTRICT", "source_id": "ma_adu", "verified": False, "applied": False,
-     "text": "State protections apply to ADUs in single-family residential zoning districts. Whether "
-             "this parcel's district qualifies is not determined by BuildCheck (paraphrase, requires review)."},
-    {"id": "STATE-ONE-PER-LOT", "source_id": "ma_adu", "verified": False, "applied": False,
-     "text": "State protection covers one ADU per lot; additional ADUs depend on local zoning "
-             "(paraphrase, requires review)."},
-    {"id": "STATE-LOCAL-REGS", "source_id": "ma_faq", "verified": False, "applied": False,
-     "text": "Municipalities may still apply some reasonable regulations (for example site plan review, "
-             "dimensional, design, historic-district and health/septic requirements) within limits set by "
-             "the regulation (paraphrase, requires review)."},
-]
-
-LOCAL_RULES = {
-    "NEWTON": [
-        {"id": "NEWTON-ADU", "source_id": "newton_adu", "verified": False, "applied": False,
-         "text": "Newton's local ADU provisions (Newton Zoning Ordinance, Chapter 30) have not yet been "
-                 "reviewed by BuildCheck. Local rules may be more permissive than state minimums."},
-    ],
-    "CAMBRIDGE": [
-        {"id": "CAMBRIDGE-ADU", "source_id": "cambridge_zoning_ordinance", "verified": False, "applied": False,
-         "text": "Cambridge's local ADU provisions (Cambridge Zoning Ordinance) have not yet been reviewed "
-                 "by BuildCheck. Local rules may be more permissive than state minimums."},
-    ],
-}
 
 NEXT_STEPS = {
     "NEWTON": [

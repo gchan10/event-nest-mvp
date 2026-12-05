@@ -80,15 +80,28 @@
 {% endfor %}
 </table>
 
-<h2>Rules referenced</h2>
+<h2>Rule pathways (size arithmetic and conditions only)</h2>
+<p class="small muted">Each pathway shows whether the proposed size fits that pathway's size limit and the status of its other conditions. No pathway result is a determination of eligibility.</p>
+{% for rs in r.rulesets %}
+<p><strong>{{ rs.ruleset_id }}</strong> v{{ rs.version }} · <span class="tag{% if rs.status == 'approved' %} ok{% endif %}">{{ rs.status|replace('_',' ') }}</span>{% if rs.effective_date %} · effective {{ rs.effective_date }}{% endif %}
+{% if rs.verification.notes %}<br><span class="small muted">{{ rs.verification.notes }}</span>{% endif %}</p>
+{% set pws = r.pathways|selectattr('ruleset_id','equalto',rs.ruleset_id)|list %}
+{% if pws %}
 <table>
-<tr><th style="width:18%">Rule</th><th>Summary</th><th style="width:20%">Status</th></tr>
-{% for rule in r.rules.state + r.rules.local %}
-<tr><td><code>{{ rule.id }}</code></td>
-<td>{{ rule.text }} <div class="src"><a href="{{ r.sources[rule.source_id].url if rule.source_id in r.sources else '#' }}">{{ r.sources[rule.source_id].name if rule.source_id in r.sources else rule.source_id }}</a></div></td>
-<td>{% if rule.verified %}<span class="tag ok">verified</span>{% else %}<span class="tag">unverified paraphrase</span>{% endif %}{% if rule.applied %} <span class="small muted">applied in screen</span>{% endif %}</td></tr>
+<tr><th style="width:24%">Pathway</th><th style="width:22%">Size</th><th>Conditions / exceptions</th></tr>
+{% for pw in pws %}
+<tr><td><strong>{{ pw.name }}</strong><div class="small muted">{{ pw.review }}</div>
+  {% if not pw.project_type_covered %}<div class="small conflict">Does not cover project type '{{ r.request.project_type }}'</div>{% endif %}
+  <div class="src"><a href="{{ pw.citation.url }}">{{ pw.citation.label }}</a></div></td>
+<td>{% if pw.size.result == 'unknown' %}<span class="unknown">unknown</span>{% else %}{{ pw.size.result }} {{ "{:,.0f}".format(pw.size.limit_sqft) }} sq ft limit{% endif %}
+  <div class="small muted">{{ pw.size.basis }}{% if pw.size.indicative_limit_sqft %}; indicative only: {{ pw.size.indicative_result }} {{ "{:,.0f}".format(pw.size.indicative_limit_sqft) }} sq ft{% endif %}{% if pw.size.note %}; {{ pw.size.note }}{% endif %}</div></td>
+<td class="small"><ul style="margin:0;padding-left:16px">{% for c in pw.conditions %}<li><strong>{{ c.status|replace('_',' ') }}</strong>: {{ c.text }} <span class="muted">({{ c.detail }})</span></li>{% endfor %}
+{% for e in pw.exceptions %}<li><strong>{{ e.status|replace('_',' ') }}</strong>: {{ e.text }}{% if e.detail %} <span class="muted">({{ e.detail }})</span>{% endif %}</li>{% endfor %}</ul></td></tr>
 {% endfor %}
 </table>
+{% else %}<p class="small unknown">No pathways configured for this jurisdiction.</p>{% endif %}
+{% if rs.requirements %}<ul class="small">{% for q in rs.requirements %}<li>{{ q.text }} <span class="muted">[{{ q.citation }}, unverified research]</span></li>{% endfor %}</ul>{% endif %}
+{% endfor %}
 
 <h2>Missing information</h2>
 <ul>{% for m in r.missing %}<li>{{ m }}</li>{% endfor %}</ul>
@@ -98,10 +111,10 @@
 
 <h2>Source ledger</h2>
 <table>
-<tr><th>Source</th><th>Licence / terms status</th></tr>
+<tr><th>Source</th><th>Reuse terms and attribution</th></tr>
 {% for sid, s in r.sources.items() %}
 <tr><td><strong>{{ s.name }}</strong><div class="src">{{ s.publisher }} · <a href="{{ s.url }}">{{ s.url }}</a>{% if s.endpoint %}<br>endpoint: {{ s.endpoint }}{% endif %}</div></td>
-<td class="small">{{ s.license_status }}{% if s.terms_note %}<div class="muted">{{ s.terms_note }}</div>{% endif %}</td></tr>
+<td class="small"><strong>commercial reuse: {{ (s.commercial_reuse or 'unknown')|replace('_',' ') }}</strong>{% if s.license %} ({{ s.license }}){% endif %}{% if s.reuse_basis %}<div class="muted">{{ s.reuse_basis }}</div>{% endif %}{% if s.attribution %}<div class="muted">Attribution: {{ s.attribution }}</div>{% endif %}{% if s.disclaimer %}<div class="muted">Disclaimer: {{ s.disclaimer }}</div>{% endif %}</td></tr>
 {% endfor %}
 </table>
 <p class="small muted">Requests made for this report ({{ r.ledger|length }}):</p>

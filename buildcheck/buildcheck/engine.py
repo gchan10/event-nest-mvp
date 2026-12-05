@@ -6,7 +6,7 @@ from dataclasses import asdict
 from datetime import date, datetime, timezone
 
 from . import parcels as parcels_mod
-from . import rules, zoning
+from . import rules, ruleset, zoning
 from .address import AddressError, municipality_gate, split_assessor_street
 from .http import Fetcher, SourceError
 from .provenance import CONFLICT, KNOWN, Fact, load_sources
@@ -68,7 +68,7 @@ def research(address: str, municipality: str, project_type: str, proposed_gfa=No
     report = {"meta": {"engine_version": ENGINE_VERSION, "generated_at": f.now_iso(),
                        "status": None, "report_id": None},
               "request": req, "facts": [], "issues": [], "missing": [], "zoning": None,
-              "screening": None, "rules": {"state": rules.STATE_RULES, "local": []},
+              "screening": None, "rulesets": [], "pathways": [], "overlay_hits": {},
               "next_steps": [], "resolution": None, "ledger": [], "sources": {},
               "limitations": LIMITATIONS,
               "review": {"status": "pending", "reviewer": None, "reviewed_at": None, "minutes": None,
@@ -85,8 +85,8 @@ def research(address: str, municipality: str, project_type: str, proposed_gfa=No
                 uniq.append(i)
         report["issues"] = uniq
         report["ledger"] = [asdict(e) for e in f.ledger]
-        used = {x.get("source_id") for x in report["facts"]} | {r["source_id"] for r in report["rules"]["state"]} \
-            | {r["source_id"] for r in report["rules"]["local"]}
+        used = {x.get("source_id") for x in report["facts"]} \
+            | {c["source_id"] for rs in report["rulesets"] for c in rs["citations"]}
         if report["zoning"]:
             used.add(report["zoning"]["source_id"])
         if report["resolution"]:
@@ -101,7 +101,13 @@ def research(address: str, municipality: str, project_type: str, proposed_gfa=No
     except (ValueError, AddressError) as e:
         report["issues"].append({"code": "INPUT_REJECTED", "severity": "blocker", "text": str(e)})
         return finish("rejected")
-    report["rules"]["local"] = rules.LOCAL_RULES.get(muni, [])
+    try:
+        state_rs, local_rs = ruleset.load("MA"), ruleset.load(muni)
+    except ruleset.RulesetError as e:
+        report["issues"].append({"code": "RULESET_INVALID", "severity": "blocker", "text": f"Ruleset invalid: {e}"})
+        return finish("rejected")
+    report["rulesets"] = [_rs_summary(rs) for rs in (state_rs, local_rs) if rs]
+    report["_rulesets_full"] = [rs for rs in (state_rs, local_rs) if rs]
 
     # 2. Parcel resolution.
     try:
@@ -282,9 +288,39 @@ def research(address: str, municipality: str, project_type: str, proposed_gfa=No
     return _complete(report, muni, proposed_gfa, principal_gfa, principal_gfa_provenance, finish, z)
 
 
+def _rs_summary(rs: dict) -> dict:
+    return {k: rs[k] for k in ("ruleset_id", "jurisdiction", "level", "version", "effective_date", "status",
+                               "approved_for_release", "verification", "citations", "requirements")}
+
+
 def _complete(report, muni, proposed_gfa, principal_gfa, prov, finish, z):
     scr = rules.size_screen(proposed_gfa, principal_gfa, prov)
     report["screening"] = scr
+    ctx = {"overlays": report.get("overlay_hits", {}),
+           "districts": ", ".join(str(h.code) for h in z.material_base) if z else None}
+    full = report.pop("_rulesets_full", [])
+    for rs in full:
+        report["pathways"].extend(ruleset.evaluate(rs, report["request"]["project_type"], proposed_gfa,
+                                                   principal_gfa, prov, ctx))
+    local = next((rs for rs in full if rs["level"] == "municipal"), None)
+    if local is None or local["status"] == "not_configured":
+        report["issues"].append({"code": "LOCAL_RULES_NOT_CONFIGURED", "severity": "high",
+                                 "text": f"Local ADU rules for {muni.title()} are not configured in BuildCheck; only "
+                                         "state provisions are summarised. Local rules may be more permissive."})
+    for rs in full:
+        if rs["status"] != "approved":
+            report["issues"].append({"code": f"RULESET_UNRECONCILED_{rs['ruleset_id']}", "severity": "warning",
+                                     "text": f"{rs['ruleset_id']} v{rs['version']} is '{rs['status']}': source-supported "
+                                             "research, not a reconciled ruleset. Reviewer must verify."})
+    for pw in report["pathways"]:
+        if pw["level"] != "municipal" or not pw["project_type_covered"]:
+            continue
+        sz = pw["size"]
+        if sz["result"] == "within" and scr["size_screen"] in ("above_state_size_threshold", "unknown"):
+            report["issues"].append({"code": f"LOCAL_PATHWAY_SIZE_{pw['pathway_id']}", "severity": "info",
+                                     "text": f"Proposed size is within the {sz['limit_sqft']:,.0f} sq ft size limit of "
+                                             f"'{pw['name']}' ({pw['review']}). Size is one of several conditions; "
+                                             "others are unverified or not encoded."})
     if principal_gfa is None:
         report["missing"].append("Principal dwelling gross floor area (regulatory definition) not supplied; "
                                  "size screen is unknown. Assessor areas are not substituted.")
@@ -293,7 +329,7 @@ def _complete(report, muni, proposed_gfa, principal_gfa, prov, finish, z):
     if scr["basis"] == "assessor_area_not_regulatory":
         report["issues"].append({"code": "GFA_FROM_ASSESSOR", "severity": "warning",
                                  "text": "Principal GFA came from an assessor record, which is not regulatory gross "
-                                         f"floor area. Indicative only: {scr['indicative_result']} "
+                                         f"floor area. Indicative only: {scr['indicative_result'].replace('_', ' ')} "
                                          f"(indicative threshold {scr['indicative_threshold_sqft']} sq ft)."})
     if scr["size_screen"] == "above_state_size_threshold":
         report["issues"].append({"code": "ABOVE_STATE_SIZE", "severity": "high",
@@ -327,7 +363,7 @@ LIMITATIONS = [
     "boundary record (MassGIS); the registry of deeds and a licensed surveyor are authoritative.",
     "Assessor living or building area is not the regulatory gross floor area used by 760 CMR 71.00.",
     "Absence of an overlay or constraint in a GIS layer is not proof that none applies.",
-    "Rule paraphrases marked 'unverified' have not yet been checked against the official text.",
+    "Rulesets marked other than 'approved' are source-supported research that has not been reconciled with the complete current regulation or ordinance.",
     "Data reflects the sources on the retrieval dates shown in the source ledger.",
 ]
 

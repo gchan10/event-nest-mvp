@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "ruleset_id": "MA-STATE-ADU",
+  "jurisdiction": "MA",
+  "level": "state",
+  "version": "2026-12-05.1",
+  "effective_date": null,
+  "effective_date_note": "Effective date to be confirmed from the 760 CMR 71.00 text during regulatory review.",
+  "status": "source_supported_unreconciled",
+  "approved_for_release": false,
+  "verification": {
+    "researched_by": "owner research relayed 2026-12-05",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Provisions below are source-supported research, not a reconciled legal ruleset. BuildCheck could not fetch the regulation text (mass.gov refuses automated access)."
+  },
+  "citations": [
+    {"id": "760CMR71", "source_id": "ma_adu", "label": "760 CMR 71.00 (regulation landing page and text)",
+     "url": "https://www.mass.gov/doc/760-cmr-71-protected-use-accessory-dwelling-units/download"},
+    {"id": "760CMR71-03-LII", "source_id": "ma_adu", "label": "760 CMR 71.03 (secondary reference, Cornell LII)",
+     "url": "https://www.law.cornell.edu/regulations/massachusetts/760-CMR-71-03"}
+  ],
+  "pathways": [
+    {
+      "id": "MA-PROTECTED-USE",
+      "name": "State protected-use ADU",
+      "project_types": ["detached", "attached", "internal"],
+      "review": "Protected use under state law; some local regulation may still apply",
+      "size_limit": {"type": "lesser_of", "max_sqft": 900, "max_pct_principal_gfa": 50, "gfa_basis": "regulatory"},
+      "conditions": [
+        {"id": "district_qualifies", "evaluator": "district_classification", "citation": "760CMR71",
+         "text": "State protections depend on the zoning district and applicable statutory conditions, not on the assessor's single-family property classification."},
+        {"id": "regulatory_gfa", "evaluator": "gfa_provenance", "citation": "760CMR71",
+         "text": "The size threshold uses the principal dwelling's regulatory gross floor area; assessor living area is not a substitute."}
+      ],
+      "exceptions": [
+        {"id": "flood_aquifer_special_permit", "citation": "760CMR71",
+         "triggers": ["fema_flood_zones", "city_floodplains", "zone2_wellhead"],
+         "text": "Floodplain and aquifer protection overlays can involve special permit pathways under specified conditions."}
+      ],
+      "citation": "760CMR71"
+    }
+  ],
+  "requirements": [
+    {"id": "owner_occupancy_restricted", "citation": "760CMR71",
+     "text": "State law restricts municipalities from imposing owner-occupancy requirements on protected-use ADUs."},
+    {"id": "parking_restricted", "citation": "760CMR71",
+     "text": "State law restricts parking requirements for protected-use ADUs."},
+    {"id": "local_more_permissive", "citation": "760CMR71",
+     "text": "Municipalities may adopt local regulations that are more permissive than the state protections."}
+  ]
+}

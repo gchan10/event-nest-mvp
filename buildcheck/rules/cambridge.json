@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "ruleset_id": "CAMBRIDGE-ADU",
+  "jurisdiction": "CAMBRIDGE",
+  "level": "municipal",
+  "version": "2026-12-05.1",
+  "effective_date": null,
+  "status": "not_configured",
+  "approved_for_release": false,
+  "verification": {
+    "researched_by": null,
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Current Cambridge ADU provisions have not been reconciled from the current ordinance portal. Outdated pre-reform accessory-apartment rules from historical PDFs must not be implemented."
+  },
+  "citations": [
+    {"id": "CZO-CURRENT", "source_id": "cambridge_zoning_ordinance", "label": "Cambridge Zoning Ordinance (current)",
+     "url": "https://www.cambridgema.gov/cdd/zoninganddevelopment/zoning/ordinance"}
+  ],
+  "pathways": [],
+  "requirements": []
+}

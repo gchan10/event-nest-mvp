@@ -94,15 +94,12 @@ class RecordedNewton(FactInvariants):
         self.assertIn("NOT_SINGLE_FAMILY_USE", codes(r))
         self.assertIn("COMBINED_DISTRICT_CODE", codes(r))
 
-    def test_local_rules_listed_not_applied(self):
+    def test_state_screen_unaffected_by_local_rules(self):
         r = run("96 Olde Field Rd", "Newton", proposed=750, gfa=2000, prov="owner_measured")
-        local = r["rules"]["local"]
-        self.assertEqual([x["id"] for x in local], ["NEWTON-ADU"])
-        self.assertTrue(all(not x["verified"] and not x["applied"] for x in local))
-        # 900 cap from state arithmetic only; no local exception changes it.
         self.assertEqual(r["screening"]["state_size_threshold_sqft"], 900)
         self.assertEqual(r["screening"]["size_screen"], "within_state_size_threshold")
         self.assertEqual(r["screening"]["eligibility"], "not_determined")
+        self.assertTrue(all(p["determination"] == "not_determined" for p in r["pathways"]))
 
 
 class RecordedCambridge(FactInvariants):
@@ -287,7 +284,7 @@ class Inputs(unittest.TestCase):
 class Rendering(unittest.TestCase):
     def test_html_has_guardrails(self):
         html = render_html(run("22 Lake Ave", "Newton", "internal", 600, 2364, "assessor_record"))
-        for s in ["DRAFT, pending human review", "Source ledger", "Limitations", "unverified paraphrase",
+        for s in ["DRAFT, pending human review", "Source ledger", "Limitations", "unverified research",
                   "not a determination"]:
             self.assertIn(s, html)
         text = re.sub(r"<[^>]+>", " ", html).lower()

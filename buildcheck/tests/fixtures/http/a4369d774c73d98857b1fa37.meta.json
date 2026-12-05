@@ -1,0 +1,6 @@
+{
+ "url": "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/7/query?geometry=-71.19118502527274%2C42.3156022139028&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true&f=json",
+ "method": "GET",
+ "status": 200,
+ "retrieved_at": "2026-12-05T23:23:30+00:00"
+}

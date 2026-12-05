@@ -1,5 +1,5 @@
 import unittest
-from screening import state_size_screen
+from buildcheck.screening import state_size_screen
 class TestScreen(unittest.TestCase):
     def test_cap(self): self.assertEqual(state_size_screen(2400,900)['state_size_threshold_sqft'],900)
     def test_half(self): self.assertEqual(state_size_screen(1200,700)['size_screen'],'above_state_size_threshold')

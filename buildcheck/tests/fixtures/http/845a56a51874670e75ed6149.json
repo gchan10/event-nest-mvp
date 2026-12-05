@@ -1,0 +1,345 @@
+{
+  "id" : "yc3q-q3hf",
+  "name" : "Community Development Department Zoning Districts",
+  "assetType" : "dataset",
+  "attribution" : "Cambridge GIS",
+  "attributionLink" : "https://www.cambridgema.gov/GIS/gisdatadictionary/CDD/CDD_ZoningDistricts",
+  "averageRating" : 0,
+  "category" : "Planning",
+  "createdAt" : 1643301793,
+  "description" : "View full metadata\nhttps://www.cambridgema.gov/GIS/gisdatadictionary/CDD/CDD_ZoningDistricts\n\nDescription\nThis polygon layer contains the City of Cambridge's zoning districts governing land and building use.\n\nAbout Edit Dates\nThis data is automatically updated on a set schedule. The Socrata edit date may not reflect the actual edit dates in the data. For more details please see the update date on the full metadata page or view the edit date within the data rows.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 318,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 38141368,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1643301977,
+  "publicationGroup" : 18578597,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1796188052,
+  "rowsUpdatedBy" : "tqpm-4m48",
+  "tableId" : 18578597,
+  "totalTimesRated" : 0,
+  "viewCount" : 915,
+  "viewLastModified" : 1796188051,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1656002710,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 4788962,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1656002710,
+    "targetAudience" : "public",
+    "workflowId" : 2110,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1656002710,
+      "failureCount" : 0,
+      "startedAt" : 1656002710,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "xktk-j6qj",
+      "displayName" : "Josh Wolff"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 554913106,
+    "name" : "Geometry",
+    "dataTypeName" : "multipolygon",
+    "description" : "",
+    "fieldName" : "the_geom",
+    "position" : 1,
+    "renderTypeName" : "multipolygon",
+    "tableColumnId" : 140675030,
+    "format" : { }
+  }, {
+    "id" : 554913107,
+    "name" : "Zone Type",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "zone_type",
+    "position" : 2,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140675031,
+    "cachedContents" : {
+      "non_null" : "260",
+      "largest" : "SD-9",
+      "null" : "0",
+      "top" : [ {
+        "item" : "OS",
+        "count" : "56"
+      }, {
+        "item" : "BA",
+        "count" : "24"
+      }, {
+        "item" : "C-1",
+        "count" : "21"
+      }, {
+        "item" : "C-2",
+        "count" : "19"
+      }, {
+        "item" : "C-3",
+        "count" : "13"
+      }, {
+        "item" : "C-2B",
+        "count" : "12"
+      }, {
+        "item" : "IA-1",
+        "count" : "10"
+      }, {
+        "item" : "BA-1",
+        "count" : "9"
+      }, {
+        "item" : "O-1",
+        "count" : "7"
+      }, {
+        "item" : "C-3B",
+        "count" : "7"
+      }, {
+        "item" : "BB",
+        "count" : "6"
+      }, {
+        "item" : "C-2A",
+        "count" : "6"
+      }, {
+        "item" : "C-1A",
+        "count" : "5"
+      }, {
+        "item" : "O-2",
+        "count" : "4"
+      }, {
+        "item" : "O-3",
+        "count" : "4"
+      }, {
+        "item" : "O-3A",
+        "count" : "3"
+      }, {
+        "item" : "CAM-6",
+        "count" : "3"
+      }, {
+        "item" : "MAS-6",
+        "count" : "2"
+      }, {
+        "item" : "BA-2",
+        "count" : "2"
+      }, {
+        "item" : "SD-11",
+        "count" : "2"
+      } ],
+      "smallest" : "ASD",
+      "count" : "260",
+      "cardinality" : "260"
+    },
+    "format" : { }
+  }, {
+    "id" : 554913108,
+    "name" : "Zone Code",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "zcode",
+    "position" : 3,
+    "renderTypeName" : "number",
+    "tableColumnId" : 140675032,
+    "cachedContents" : {
+      "non_null" : "260",
+      "largest" : "292",
+      "null" : "0",
+      "top" : [ {
+        "item" : "35",
+        "count" : "19"
+      }, {
+        "item" : "198",
+        "count" : "10"
+      }, {
+        "item" : "133",
+        "count" : "7"
+      }, {
+        "item" : "161",
+        "count" : "6"
+      }, {
+        "item" : "44",
+        "count" : "5"
+      }, {
+        "item" : "168",
+        "count" : "5"
+      }, {
+        "item" : "7",
+        "count" : "4"
+      }, {
+        "item" : "280",
+        "count" : "4"
+      }, {
+        "item" : "209",
+        "count" : "4"
+      }, {
+        "item" : "281",
+        "count" : "3"
+      }, {
+        "item" : "164",
+        "count" : "3"
+      }, {
+        "item" : "234",
+        "count" : "3"
+      }, {
+        "item" : "216",
+        "count" : "3"
+      }, {
+        "item" : "291",
+        "count" : "3"
+      }, {
+        "item" : "147",
+        "count" : "3"
+      }, {
+        "item" : "219",
+        "count" : "3"
+      }, {
+        "item" : "8",
+        "count" : "2"
+      }, {
+        "item" : "211",
+        "count" : "2"
+      }, {
+        "item" : "201",
+        "count" : "2"
+      }, {
+        "item" : "206",
+        "count" : "2"
+      } ],
+      "smallest" : "0",
+      "count" : "260",
+      "cardinality" : "260"
+    },
+    "format" : { }
+  }, {
+    "id" : 554913111,
+    "name" : "PUD Type",
+    "dataTypeName" : "text",
+    "description" : "Planning Unit Development District",
+    "fieldName" : "pud_type",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140675035,
+    "cachedContents" : {
+      "non_null" : "52",
+      "largest" : "PUD-POR",
+      "null" : "208",
+      "top" : [ {
+        "item" : "PUD-4",
+        "count" : "5"
+      }, {
+        "item" : "MXR",
+        "count" : "5"
+      }, {
+        "item" : "PUD-POR",
+        "count" : "5"
+      }, {
+        "item" : "PUD-4A",
+        "count" : "4"
+      }, {
+        "item" : "PUD-KS/PUD-7",
+        "count" : "4"
+      }, {
+        "item" : "PUD-4C",
+        "count" : "3"
+      }, {
+        "item" : "AOD-Q",
+        "count" : "3"
+      }, {
+        "item" : "PUD-2",
+        "count" : "3"
+      }, {
+        "item" : "PUD-4B",
+        "count" : "3"
+      }, {
+        "item" : "AOD-5",
+        "count" : "2"
+      }, {
+        "item" : "MXR/PUD-5",
+        "count" : "2"
+      }, {
+        "item" : "PUD-1",
+        "count" : "2"
+      }, {
+        "item" : "PUD-5",
+        "count" : "2"
+      }, {
+        "item" : "PUD-KS",
+        "count" : "2"
+      }, {
+        "item" : "PUD-3A",
+        "count" : "1"
+      }, {
+        "item" : "PUD-4/PUD-8",
+        "count" : "1"
+      }, {
+        "item" : "PUD-3",
+        "count" : "1"
+      }, {
+        "item" : "PUD-6",
+        "count" : "1"
+      }, {
+        "item" : "AOD-6",
+        "count" : "1"
+      }, {
+        "item" : "PUD-3/PUD-CDK",
+        "count" : "1"
+      } ],
+      "smallest" : "AOD-5",
+      "count" : "260",
+      "cardinality" : "260"
+    },
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "custom_fields" : {
+      "Maintenance Plan" : {
+        "Estimated Update Frequency" : "As Needed"
+      }
+    },
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "tqpm-4m48",
+    "displayName" : "Katie Grillo",
+    "profileImageUrlLarge" : "/api/users/tqpm-4m48/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/tqpm-4m48/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/tqpm-4m48/profile_images/TINY",
+    "screenName" : "Katie Grillo",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "tqpm-4m48",
+    "displayName" : "Katie Grillo",
+    "profileImageUrlLarge" : "/api/users/tqpm-4m48/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/tqpm-4m48/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/tqpm-4m48/profile_images/TINY",
+    "screenName" : "Katie Grillo",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "tags" : [ "gis", "map", "zoning", "housing and development", "community development department - cdd" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

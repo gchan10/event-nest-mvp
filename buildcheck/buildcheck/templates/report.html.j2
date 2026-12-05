@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuildCheck ADU research: {{ r.request.address }}, {{ r.request.municipality }}</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#dde2ea; --bg:#f6f7f9; --high:#b4361f; --warn:#9a6700; --info:#2b5fad; --block:#7a0f0f; }
+  * { box-sizing: border-box; }
+  body { font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); margin: 0; background: #fff; }
+  main { max-width: 900px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; } h2 { font-size: 18px; margin: 32px 0 8px; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .banner { border: 2px solid var(--block); background: #fdf1f0; padding: 10px 14px; border-radius: 6px; font-weight: 600; margin: 16px 0; }
+  .banner.ok { border-color: #2f6f3e; background: #eef7f0; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th { background: var(--bg); font-weight: 600; }
+  .muted { color: var(--muted); } .small { font-size: 12px; }
+  .unknown { color: var(--warn); font-style: italic; } .conflict { color: var(--high); font-weight: 600; }
+  .sev { display: inline-block; min-width: 64px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+  .sev-blocker { color: var(--block); } .sev-high { color: var(--high); } .sev-warning { color: var(--warn); } .sev-info { color: var(--info); }
+  ul.issues { list-style: none; padding: 0; } ul.issues li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .kv { display: grid; grid-template-columns: 220px 1fr; gap: 4px 12px; }
+  .src { font-size: 11.5px; color: var(--muted); word-break: break-all; }
+  code { font-size: 12px; background: var(--bg); padding: 1px 4px; border-radius: 3px; }
+  .tag { font-size: 11px; padding: 1px 6px; border-radius: 10px; background: #fff3d6; color: var(--warn); font-weight: 600; }
+  .tag.ok { background: #e6f2e9; color: #2f6f3e; }
+  @media print { main { padding: 0; } h2 { break-after: avoid; } tr, li { break-inside: avoid; } }
+</style>
+</head>
+<body><main>
+<h1>ADU public-record research</h1>
+<p class="sub">{{ r.request.address }}, {{ r.request.municipality|title }}, Massachusetts · Report {{ r.meta.report_id }} · generated {{ r.meta.generated_at }} · engine {{ r.meta.engine_version }}</p>
+
+{% if r.review.status != 'approved' %}
+<div class="banner">DRAFT, pending human review. Not for delivery to a customer.</div>
+{% else %}
+<div class="banner ok">Reviewed by {{ r.review.reviewer }} on {{ r.review.reviewed_at }}.</div>
+{% endif %}
+
+<p><strong>What this is:</strong> a summary of public records about this property and the rules that may matter for an accessory dwelling unit (ADU). <strong>It is not a determination that an ADU is allowed or eligible</strong>, and it is not legal, engineering or permitting advice. Only the municipality can decide.</p>
+
+<h2>Project as submitted</h2>
+<div class="kv">
+  <div class="muted">Project type</div><div>{{ r.request.project_type }}</div>
+  <div class="muted">Proposed ADU size</div><div>{% if r.request.proposed_gfa_sqft %}{{ "{:,}".format(r.request.proposed_gfa_sqft) }} sq ft{% else %}<span class="unknown">not provided</span>{% endif %}</div>
+  <div class="muted">Principal dwelling GFA</div><div>{% if r.request.principal_gfa_sqft %}{{ "{:,}".format(r.request.principal_gfa_sqft) }} sq ft <span class="muted">(source: {{ r.request.principal_gfa_provenance }})</span>{% else %}<span class="unknown">not provided</span>{% endif %}</div>
+  <div class="muted">Parcel match</div><div>{{ r.resolution.status if r.resolution else 'not attempted' }}{% if r.resolution %} <span class="muted">({{ r.resolution.reason }})</span>{% endif %}</div>
+</div>
+{% if r.resolution and r.resolution.notes %}<ul class="small">{% for n in r.resolution.notes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+
+<h2>Potential issues to look into</h2>
+{% if r.issues %}
+<ul class="issues">
+{% for i in r.issues %}<li><span class="sev sev-{{ i.severity }}">{{ i.severity }}</span> {{ i.text }} <span class="muted small">[{{ i.code }}]</span></li>{% endfor %}
+</ul>
+{% else %}<p class="muted">None identified from the data available.</p>{% endif %}
+
+{% if r.screening %}
+<h2>State size screen (arithmetic only)</h2>
+<div class="kv">
+  <div class="muted">Result</div><div>{% if r.screening.size_screen == 'unknown' %}<span class="unknown">unknown</span>{% else %}{{ r.screening.size_screen|replace('_',' ') }}{% endif %}</div>
+  <div class="muted">State size threshold</div><div>{% if r.screening.state_size_threshold_sqft %}{{ "%g"|format(r.screening.state_size_threshold_sqft) }} sq ft{% else %}<span class="unknown">unknown</span>{% endif %}</div>
+  {% if r.screening.indicative_result %}<div class="muted">Indicative only</div><div>{{ r.screening.indicative_result|replace('_',' ') }} (threshold {{ "%g"|format(r.screening.indicative_threshold_sqft) }} sq ft, from assessor area)</div>{% endif %}
+  <div class="muted">Eligibility</div><div>not determined</div>
+</div>
+<p class="small muted">{{ r.screening.note }} Rule: <a href="{{ r.screening.source }}">760 CMR 71.00</a>.</p>
+{% endif %}
+
+<h2>Property facts</h2>
+<table>
+<tr><th style="width:34%">Fact</th><th>Value</th><th style="width:28%">Source</th></tr>
+{% for x in r.facts %}
+<tr>
+  <td>{{ x.label }}</td>
+  <td>{% if x.status == 'unknown' %}<span class="unknown">Unknown: {{ x.note }}</span>{% elif x.status == 'conflict' %}<span class="conflict">{{ x.value }}</span> <span class="muted small">(conflict{% if x.note %}: {{ x.note }}{% endif %})</span>{% else %}{% if x.value is number and ('area' in x.key) %}{{ "{:,}".format(x.value) }}{% else %}{{ x.value }}{% endif %}{% if x.note %}<div class="muted small">{{ x.note }}</div>{% endif %}{% endif %}</td>
+  <td class="src">{{ (r.sources[x.source_id].publisher.split(' (')[0]) if x.source_id in r.sources else (x.source_id or '') }}{% if x.record_id %} · record {{ x.record_id }}{% endif %}{% if x.retrieved_at %} · retrieved {{ x.retrieved_at[:10] }}{% endif %}{% if x.vintage %} · {{ 'vintage unknown' if x.vintage == 'unknown' else x.vintage }}{% endif %}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Rules referenced</h2>
+<table>
+<tr><th style="width:18%">Rule</th><th>Summary</th><th style="width:20%">Status</th></tr>
+{% for rule in r.rules.state + r.rules.local %}
+<tr><td><code>{{ rule.id }}</code></td>
+<td>{{ rule.text }} <div class="src"><a href="{{ r.sources[rule.source_id].url if rule.source_id in r.sources else '#' }}">{{ r.sources[rule.source_id].name if rule.source_id in r.sources else rule.source_id }}</a></div></td>
+<td>{% if rule.verified %}<span class="tag ok">verified</span>{% else %}<span class="tag">unverified paraphrase</span>{% endif %}{% if rule.applied %} <span class="small muted">applied in screen</span>{% endif %}</td></tr>
+{% endfor %}
+</table>
+
+<h2>Missing information</h2>
+<ul>{% for m in r.missing %}<li>{{ m }}</li>{% endfor %}</ul>
+
+<h2>Suggested next steps with the municipality</h2>
+<ol>{% for s in r.next_steps %}<li>{{ s }}</li>{% endfor %}</ol>
+
+<h2>Source ledger</h2>
+<table>
+<tr><th>Source</th><th>Licence / terms status</th></tr>
+{% for sid, s in r.sources.items() %}
+<tr><td><strong>{{ s.name }}</strong><div class="src">{{ s.publisher }} · <a href="{{ s.url }}">{{ s.url }}</a>{% if s.endpoint %}<br>endpoint: {{ s.endpoint }}{% endif %}</div></td>
+<td class="small">{{ s.license_status }}{% if s.terms_note %}<div class="muted">{{ s.terms_note }}</div>{% endif %}</td></tr>
+{% endfor %}
+</table>
+<p class="small muted">Requests made for this report ({{ r.ledger|length }}):</p>
+<table class="small">
+<tr><th>Retrieved (UTC)</th><th>Request</th><th>Status</th><th>SHA-256 (first 12)</th></tr>
+{% for e in r.ledger %}<tr><td>{{ e.retrieved_at }}</td><td class="src">{{ e.method }} {{ e.url[:220] }}{% if e.url|length > 220 %}…{% endif %}</td><td>{{ e.status }}</td><td><code>{{ (e.sha256 or '')[:12] }}</code></td></tr>{% endfor %}
+</table>
+
+<h2>Limitations</h2>
+<ul>{% for l in r.limitations %}<li>{{ l }}</li>{% endfor %}</ul>
+
+<h2>Reviewer checklist</h2>
+<ul>{% for c in r.review.checklist %}<li>☐ {{ c }}</li>{% endfor %}</ul>
+</main></body></html>

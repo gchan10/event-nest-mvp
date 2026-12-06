@@ -54,6 +54,57 @@ class Schema(unittest.TestCase):
     def test_lesser_of_needs_pct(self):
         self._bad(lambda rs: rs["pathways"][0]["size_limit"].update(max_pct_principal_gfa=None), "max_pct")
 
+    def test_schema_version(self):
+        for j in ("MA", "NEWTON", "CAMBRIDGE"):
+            self.assertEqual(ruleset.load(j)["schema_version"], "1.1")
+
+    def test_not_encoded_requires_suppression(self):
+        def m(rs):
+            p = next(x for x in rs["pathways"] if x["id"] == "NEWTON-CONDITIONAL-1200")
+            p["customer_display"] = "full"
+        self._bad(m, "must be suppressed")
+
+    def test_suppressed_needs_reason(self):
+        def m(rs):
+            p = next(x for x in rs["pathways"] if x["id"] == "NEWTON-CONDITIONAL-1200")
+            p["suppression_reason"] = ""
+        self._bad(m, "suppression_reason")
+
+    def test_exception_kind_required(self):
+        rs = copy.deepcopy(ruleset.load("MA"))
+        rs["pathways"][0]["exceptions"][0].pop("kind")
+        with self.assertRaisesRegex(ruleset.RulesetError, "needs kind"):
+            ruleset.validate(rs)
+
+    def test_findings_need_provenance(self):
+        rs = copy.deepcopy(ruleset.load("MA"))
+        rs["findings"][0]["provenance"] = ""
+        with self.assertRaisesRegex(ruleset.RulesetError, "provenance"):
+            ruleset.validate(rs)
+
+
+class ResearchFindings(unittest.TestCase):
+    def test_state_regulation_date_and_findings(self):
+        rs = ruleset.load("MA")
+        self.assertEqual(rs["regulation_date"], "2025-01-31")
+        self.assertEqual({f["id"] for f in rs["findings"]},
+                         {"regulation_date", "sfrzd_definition", "flood_not_self_executing"})
+        self.assertTrue(all("not professional approval" in f["provenance"] for f in rs["findings"]))
+        exc = rs["pathways"][0]["exceptions"][0]
+        self.assertEqual(exc["kind"], "mapped_exposure_only")
+        self.assertIn("does not by itself establish", exc["text"])
+
+    def test_newton_conditional_has_50pct_and_is_suppressed(self):
+        rs = ruleset.load("NEWTON")
+        c = next(p for p in rs["pathways"] if p["id"] == "NEWTON-CONDITIONAL-1200")
+        self.assertEqual(c["size_limit"]["type"], "lesser_of")
+        self.assertEqual((c["size_limit"]["max_sqft"], c["size_limit"]["max_pct_principal_gfa"]), (1200, 50))
+        self.assertEqual(c["customer_display"], "suppressed")
+        self.assertEqual(next(p for p in rs["pathways"] if p["id"] == "NEWTON-SP-1500")["customer_display"],
+                         "suppressed")
+        self.assertEqual(next(p for p in rs["pathways"] if p["id"] == "NEWTON-STANDARD")["customer_display"], "full")
+        self.assertIn("conditional_existing_structure", {f["id"] for f in rs["findings"]})
+
 
 class NewtonPathways(unittest.TestCase):
     def test_standard_pathway_more_permissive_than_state(self):
@@ -75,21 +126,27 @@ class NewtonPathways(unittest.TestCase):
         for ptype, covered in (("internal", True), ("detached", True), ("attached", False)):
             p = pw(run("96 Olde Field Rd", "Newton", ptype, 1150, 3000, "architect_plans"), "NEWTON-CONDITIONAL-1200")
             self.assertEqual(p["project_type_covered"], covered, ptype)
-            self.assertEqual((p["size"]["limit_sqft"], p["size"]["result"]), (1200, "within"))
+            # Suppressed: no numerical comparison is made until qualifying conditions are reconciled.
+            self.assertEqual((p["size"]["limit_sqft"], p["size"]["result"]), (None, "not_compared"))
+            self.assertEqual(p["customer_display"], "suppressed")
+            self.assertTrue(p["suppression_reason"])
             self.assertEqual(cond(p, "qualifying_conditions")["status"], "not_evaluated")
 
     def test_special_permit_1500_detached_only(self):
         r = run("96 Olde Field Rd", "Newton", "detached", 1400, 3000, "architect_plans")
         sp = pw(r, "NEWTON-SP-1500")
         self.assertTrue(sp["project_type_covered"])
-        self.assertEqual(sp["size"]["result"], "within")
+        self.assertEqual(sp["size"]["result"], "not_compared")
         self.assertIn("Special permit", sp["review"])
-        self.assertEqual(pw(r, "NEWTON-CONDITIONAL-1200")["size"]["result"], "above")
+        self.assertEqual(pw(r, "NEWTON-CONDITIONAL-1200")["size"]["result"], "not_compared")
         self.assertFalse(pw(run("96 Olde Field Rd", "Newton", "internal", 1400), "NEWTON-SP-1500")["project_type_covered"])
 
     def test_above_all_pathways(self):
         r = run("96 Olde Field Rd", "Newton", "detached", 1600, 4000, "architect_plans")
-        self.assertTrue(all(p["size"]["result"] == "above" for p in r["pathways"]))
+        shown = [p for p in r["pathways"] if p["customer_display"] == "full"]
+        self.assertEqual({p["pathway_id"] for p in shown}, {"MA-PROTECTED-USE", "NEWTON-STANDARD"})
+        self.assertTrue(all(p["size"]["result"] == "above" for p in shown))
+        self.assertTrue(all(p["size"]["result"] == "not_compared" for p in r["pathways"] if p not in shown))
         self.assertFalse(any(i["code"].startswith("LOCAL_PATHWAY_SIZE") for i in r["issues"]))
 
     def test_missing_gfa_leaves_share_based_limits_unknown(self):
@@ -98,10 +155,9 @@ class NewtonPathways(unittest.TestCase):
             self.assertEqual(pw(r, pid)["size"]["result"], "unknown", pid)
             self.assertIsNone(pw(r, pid)["size"]["limit_sqft"])
         self.assertEqual(cond(pw(r, "MA-PROTECTED-USE"), "regulatory_gfa")["status"], "unknown")
-        # Absolute caps can still be compared, but carry the unreconciled-share note.
+        # Suppressed pathways are never compared, even against their absolute cap.
         c = pw(r, "NEWTON-CONDITIONAL-1200")["size"]
-        self.assertEqual(c["result"], "within")
-        self.assertIn("not been reconciled", c["note"])
+        self.assertEqual((c["result"], c["limit_sqft"]), ("not_compared", None))
 
     def test_assessor_gfa_is_indicative_only(self):
         std = pw(run("22 Lake Ave", "Newton", "internal", 600, 2364, "assessor_record"), "NEWTON-STANDARD")
@@ -125,11 +181,13 @@ class NewtonPathways(unittest.TestCase):
     def test_floodplain_triggers_state_exception(self):
         r = run("96 Olde Field Rd", "Newton", "detached", 700)
         e = next(x for x in pw(r, "MA-PROTECTED-USE")["exceptions"] if x["id"] == "flood_aquifer_special_permit")
-        self.assertEqual(e["status"], "triggered")
+        # Mapped exposure only: a FEMA intersection does not establish that a special permit is required.
+        self.assertEqual((e["status"], e["kind"]), ("mapped_exposure", "mapped_exposure_only"))
         self.assertIn("AE", e["detail"])
+        self.assertIn("has not been verified", e["detail"])
         self.assertTrue(any("FEMA Flood Insurance Rate Map" in s for s in r["next_steps"]))
         e2 = next(x for x in pw(run("22 Lake Ave", "Newton"), "MA-PROTECTED-USE")["exceptions"])
-        self.assertEqual(e2["status"], "not_triggered_in_published_data")
+        self.assertEqual(e2["status"], "not_mapped_in_published_data")
 
     def test_newton_requirements_cited(self):
         r = run("96 Olde Field Rd", "Newton")

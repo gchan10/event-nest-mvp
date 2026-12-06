@@ -12,11 +12,13 @@ from pathlib import Path
 from .provenance import load_sources
 
 RULES_DIR = Path(__file__).resolve().parent.parent / "rules"
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"
 STATUSES = ("draft", "not_configured", "source_supported_unreconciled", "reviewed", "approved", "retired")
 EVALUATORS = ("district_classification", "gfa_provenance", "not_in_public_data", "not_evaluated",
               "not_encoded", "overlay_or_unknown")
 SIZE_TYPES = ("lesser_of", "absolute")
+DISPLAY = ("full", "suppressed")  # suppressed: no size comparison is computed or shown to customers
+EXCEPTION_KINDS = ("mapped_exposure_only",)
 PROJECT_TYPES = ("detached", "attached", "internal")
 REGULATORY_PROVENANCE = ("owner_measured", "architect_plans", "permit_record")
 FILES = {"MA": "ma_state.json", "NEWTON": "newton.json", "CAMBRIDGE": "cambridge.json"}
@@ -64,9 +66,22 @@ def validate(rs: dict, sources: dict | None = None) -> dict:
         for c in p["conditions"]:
             if c["evaluator"] not in EVALUATORS:
                 raise RulesetError(f"{p['id']}: unknown evaluator {c['evaluator']}")
+        if p.get("customer_display") not in DISPLAY:
+            raise RulesetError(f"{p['id']}: customer_display must be one of {DISPLAY}")
+        if any(c["evaluator"] == "not_encoded" for c in p["conditions"]) and p["customer_display"] != "suppressed":
+            # A size comparison must never stand in for unreconciled qualifying conditions.
+            raise RulesetError(f"{p['id']}: a pathway with not_encoded conditions must be suppressed")
+        if p["customer_display"] == "suppressed" and not p.get("suppression_reason"):
+            raise RulesetError(f"{p['id']}: suppressed pathway needs suppression_reason")
+        for e in p["exceptions"]:
+            if e.get("kind") not in EXCEPTION_KINDS:
+                raise RulesetError(f"{p['id']}: exception {e.get('id')} needs kind in {EXCEPTION_KINDS}")
     for r in rs["requirements"]:
         if r.get("citation") not in cites:
             raise RulesetError(f"{where}: uncited requirement {r.get('id')}")
+    for fd in rs.get("findings", []):
+        if fd.get("citation") not in cites or not fd.get("provenance"):
+            raise RulesetError(f"{where}: research finding {fd.get('id')} needs a citation and provenance")
     if rs["status"] in ("reviewed", "approved", "source_supported_unreconciled") and not rs["pathways"]:
         raise RulesetError(f"{where}: status {rs['status']} needs at least one pathway")
     return rs
@@ -83,6 +98,10 @@ def _size(p: dict, proposed, gfa, prov) -> dict:
     sl = p["size_limit"]
     out = {"type": sl["type"], "max_sqft": sl["max_sqft"], "max_pct_principal_gfa": sl.get("max_pct_principal_gfa"),
            "limit_sqft": None, "result": "unknown", "basis": None, "note": sl.get("note")}
+    if p["customer_display"] == "suppressed":
+        out["result"] = "not_compared"
+        out["basis"] = f"size comparison withheld: {p['suppression_reason']}"
+        return out
     if sl["type"] == "absolute":
         out["limit_sqft"] = sl["max_sqft"]
         out["basis"] = "absolute cap"
@@ -143,12 +162,14 @@ def evaluate(rs: dict, project_type: str, proposed, gfa, prov, ctx: dict) -> lis
         exc = []
         for e in p["exceptions"]:
             hit = [h for o in e.get("triggers", []) for h in ctx.get("overlays", {}).get(o, [])]
-            exc.append({"id": e["id"], "text": e["text"], "citation": e["citation"],
-                        "status": "triggered" if hit else "not_triggered_in_published_data",
-                        "detail": ", ".join(map(str, hit)) or None})
+            exc.append({"id": e["id"], "text": e["text"], "citation": e["citation"], "kind": e["kind"],
+                        "status": "mapped_exposure" if hit else "not_mapped_in_published_data",
+                        "detail": (f"parcel intersects {', '.join(map(str, hit))}; whether a municipal overlay "
+                                   "requirement applies has not been verified") if hit else None})
         out.append({
             "ruleset_id": rs["ruleset_id"], "ruleset_version": rs["version"], "ruleset_status": rs["status"],
             "pathway_id": p["id"], "name": p["name"], "level": rs["level"], "review": p["review"],
+            "customer_display": p["customer_display"], "suppression_reason": p.get("suppression_reason"),
             "project_type_covered": project_type in p["project_types"],
             "size": _size(p, proposed, gfa, prov),
             "conditions": [_condition(c, ctx) for c in p["conditions"]],

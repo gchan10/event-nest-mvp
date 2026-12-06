@@ -1,9 +1,9 @@
 {
  "meta": {
-  "engine_version": "0.2.0",
-  "generated_at": "2026-12-06T00:05:40+00:00",
+  "engine_version": "0.3.0",
+  "generated_at": "2026-12-06T01:47:37+00:00",
   "status": "draft_pending_review",
-  "report_id": "7c3b9d8e4f5a"
+  "report_id": "1e5c5d9c7291"
  },
  "request": {
   "address": "90 Gore St",
@@ -203,7 +203,7 @@
    "status": "known",
    "source_id": "cambridge_zoning",
    "query_url": "https://data.cambridgema.gov/resource/yc3q-q3hf.geojson?%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-71.0818181504989+42.3719297008323%2C+-71.0818830559418+42.3716617305142%2C+-71.0819768630343+42.371673733765%2C+-71.0819131005959+42.3719424213154%2C+-71.0818181504989+42.3719297008323%29%29%27%29&%24limit=50",
-   "retrieved_at": "2026-12-06T00:05:40+00:00",
+   "retrieved_at": "2026-12-06T01:47:37+00:00",
    "record_id": "35",
    "vintage": "2026-12-02",
    "note": "Socrata rowsUpdatedAt; the portal notes this may not reflect the actual edit date. Cambridge GIS metadata reports a modification date of 2026-10-05.",
@@ -216,7 +216,7 @@
    "status": "known",
    "source_id": "cambridge_overlays",
    "query_url": "https://data.cambridgema.gov/resource/bxi3-5pn3.geojson?%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-71.0818181504989+42.3719297008323%2C+-71.0818830559418+42.3716617305142%2C+-71.0819768630343+42.371673733765%2C+-71.0819131005959+42.3719424213154%2C+-71.0818181504989+42.3719297008323%29%29%27%29&%24limit=50",
-   "retrieved_at": "2026-12-06T00:05:40+00:00",
+   "retrieved_at": "2026-12-06T01:47:37+00:00",
    "record_id": null,
    "vintage": null,
    "note": "absence in a GIS layer is not a legal determination",
@@ -229,7 +229,7 @@
    "status": "known",
    "source_id": "cambridge_historic",
    "query_url": "https://data.cambridgema.gov/resource/s26k-kx4t.geojson?%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-71.0818181504989+42.3719297008323%2C+-71.0818830559418+42.3716617305142%2C+-71.0819768630343+42.371673733765%2C+-71.0819131005959+42.3719424213154%2C+-71.0818181504989+42.3719297008323%29%29%27%29&%24limit=50",
-   "retrieved_at": "2026-12-06T00:05:40+00:00",
+   "retrieved_at": "2026-12-06T01:47:37+00:00",
    "record_id": null,
    "vintage": null,
    "note": "absence in a GIS layer is not a legal determination",
@@ -242,7 +242,7 @@
    "status": "known",
    "source_id": "cambridge_ncd",
    "query_url": "https://data.cambridgema.gov/resource/njvn-npey.geojson?%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-71.0818181504989+42.3719297008323%2C+-71.0818830559418+42.3716617305142%2C+-71.0819768630343+42.371673733765%2C+-71.0819131005959+42.3719424213154%2C+-71.0818181504989+42.3719297008323%29%29%27%29&%24limit=50",
-   "retrieved_at": "2026-12-06T00:05:40+00:00",
+   "retrieved_at": "2026-12-06T01:47:37+00:00",
    "record_id": null,
    "vintage": null,
    "note": "absence in a GIS layer is not a legal determination",
@@ -255,7 +255,7 @@
    "status": "known",
    "source_id": "cambridge_landmarks",
    "query_url": "https://data.cambridgema.gov/resource/9vpk-eve9.geojson?%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-71.0818181504989+42.3719297008323%2C+-71.0818830559418+42.3716617305142%2C+-71.0819768630343+42.371673733765%2C+-71.0819131005959+42.3719424213154%2C+-71.0818181504989+42.3719297008323%29%29%27%29&%24limit=50",
-   "retrieved_at": "2026-12-06T00:05:40+00:00",
+   "retrieved_at": "2026-12-06T01:47:37+00:00",
    "record_id": null,
    "vintage": null,
    "note": "absence in a GIS layer is not a legal determination",
@@ -268,7 +268,7 @@
    "status": "known",
    "source_id": "ma_nfhl",
    "query_url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer/0/query (POST, parcel polygon intersects)",
-   "retrieved_at": "2026-12-06T00:05:40+00:00",
+   "retrieved_at": "2026-12-06T01:47:37+00:00",
    "record_id": null,
    "vintage": null,
    "note": "absence in a GIS layer is not a legal determination",
@@ -281,7 +281,7 @@
    "status": "known",
    "source_id": "ma_zone2",
    "query_url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0/query (POST, parcel polygon intersects)",
-   "retrieved_at": "2026-12-06T00:05:40+00:00",
+   "retrieved_at": "2026-12-06T01:47:37+00:00",
    "record_id": null,
    "vintage": null,
    "note": "absence in a GIS layer is not a legal determination",
@@ -297,17 +297,17 @@
   {
    "code": "DISTRICT_CLASSIFICATION_UNREVIEWED",
    "severity": "high",
-   "text": "Whether this zoning district is a 'single-family residential zoning district' for state ADU protections has not been reviewed by BuildCheck."
+   "text": "Whether this zoning district is a 'single-family residential zoning district' for state ADU protections (a district where single-family homes are allowed by right or by special permit, per researched 760 CMR 71.02) has not been confirmed against the local use regulations."
+  },
+  {
+   "code": "ADDRESS_UNIT_DESIGNATION",
+   "severity": "warning",
+   "text": "State address-point records list a unit designation at this address (90 GORE STREET, #1, CAMBRIDGE, MA, 02141). Confirm how many dwelling units already exist on the property."
   },
   {
    "code": "RULESET_UNRECONCILED_MA-STATE-ADU",
    "severity": "warning",
-   "text": "MA-STATE-ADU v2026-12-05.1 is 'source_supported_unreconciled': source-supported research, not a reconciled ruleset. Reviewer must verify."
-  },
-  {
-   "code": "RULESET_UNRECONCILED_CAMBRIDGE-ADU",
-   "severity": "warning",
-   "text": "CAMBRIDGE-ADU v2026-12-05.1 is 'not_configured': no rule pathways are configured yet. Reviewer must verify."
+   "text": "MA-STATE-ADU v2026-12-06.1 is 'source_supported_unreconciled': source-supported research, not a reconciled ruleset. Reviewer must verify."
   },
   {
    "code": "GFA_FROM_ASSESSOR",
@@ -322,7 +322,7 @@
   "source_id": "cambridge_zoning",
   "vintage": "2026-12-02",
   "vintage_note": "Socrata rowsUpdatedAt; the portal notes this may not reflect the actual edit date. Cambridge GIS metadata reports a modification date of 2026-10-05.",
-  "retrieved_at": "2026-12-06T00:05:40+00:00",
+  "retrieved_at": "2026-12-06T01:47:37+00:00",
   "query_urls": [
    "https://data.cambridgema.gov/resource/yc3q-q3hf.geojson?%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-71.0818181504989+42.3719297008323%2C+-71.0818830559418+42.3716617305142%2C+-71.0819768630343+42.371673733765%2C+-71.0819131005959+42.3719424213154%2C+-71.0818181504989+42.3719297008323%29%29%27%29&%24limit=50",
    "https://data.cambridgema.gov/resource/bxi3-5pn3.geojson?%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-71.0818181504989+42.3719297008323%2C+-71.0818830559418+42.3716617305142%2C+-71.0819768630343+42.371673733765%2C+-71.0819131005959+42.3719424213154%2C+-71.0818181504989+42.3719297008323%29%29%27%29&%24limit=50",
@@ -373,25 +373,31 @@
    "ruleset_id": "MA-STATE-ADU",
    "jurisdiction": "MA",
    "level": "state",
-   "version": "2026-12-05.1",
+   "version": "2026-12-06.1",
    "effective_date": null,
    "status": "source_supported_unreconciled",
    "approved_for_release": false,
    "verification": {
-    "researched_by": "owner research relayed 2026-12-05",
+    "researched_by": "owner research relayed 2026-12-05 and 2026-12-06",
     "reviewed_by": null,
     "reviewed_at": null,
-    "notes": "Provisions below are source-supported research, not a reconciled legal ruleset. BuildCheck could not fetch the regulation text (mass.gov refuses automated access)."
+    "notes": "Source-supported research, not a reconciled legal ruleset and not professional approval. BuildCheck could not fetch the regulation text (mass.gov refuses automated access; the Cornell LII host is outside this environment's network)."
    },
    "citations": [
     {
      "id": "760CMR71",
      "source_id": "ma_adu",
      "label": "760 CMR 71.00 (regulation landing page and text)",
-     "url": "https://www.mass.gov/doc/760-cmr-71-protected-use-accessory-dwelling-units/download"
+     "url": "https://www.mass.gov/regulations/760-CMR-7100-protected-use-accessory-dwelling-units"
     },
     {
-     "id": "760CMR71-03-LII",
+     "id": "760CMR71-02",
+     "source_id": "ma_adu",
+     "label": "760 CMR 71.02 Definitions (secondary reference, Cornell LII)",
+     "url": "https://www.law.cornell.edu/regulations/massachusetts/760-CMR-71-02"
+    },
+    {
+     "id": "760CMR71-03",
      "source_id": "ma_adu",
      "label": "760 CMR 71.03 (secondary reference, Cornell LII)",
      "url": "https://www.law.cornell.edu/regulations/massachusetts/760-CMR-71-03"
@@ -400,12 +406,12 @@
    "requirements": [
     {
      "id": "owner_occupancy_restricted",
-     "citation": "760CMR71",
+     "citation": "760CMR71-03",
      "text": "State law restricts municipalities from imposing owner-occupancy requirements on protected-use ADUs."
     },
     {
      "id": "parking_restricted",
-     "citation": "760CMR71",
+     "citation": "760CMR71-03",
      "text": "State law restricts parking requirements for protected-use ADUs."
     },
     {
@@ -443,12 +449,14 @@
  "pathways": [
   {
    "ruleset_id": "MA-STATE-ADU",
-   "ruleset_version": "2026-12-05.1",
+   "ruleset_version": "2026-12-06.1",
    "ruleset_status": "source_supported_unreconciled",
    "pathway_id": "MA-PROTECTED-USE",
    "name": "State protected-use ADU",
    "level": "state",
    "review": "Protected use under state law; some local regulation may still apply",
+   "customer_display": "full",
+   "suppression_reason": null,
    "project_type_covered": true,
    "size": {
     "type": "lesser_of",
@@ -464,15 +472,15 @@
    "conditions": [
     {
      "id": "district_qualifies",
-     "text": "State protections depend on the zoning district and applicable statutory conditions, not on the assessor's single-family property classification.",
-     "citation": "760CMR71",
+     "text": "State protections apply in a single-family residential zoning district: per the researched 760 CMR 71.02 definition, one where single-family dwellings are allowed by right or by special permit (not the assessor's property classification).",
+     "citation": "760CMR71-02",
      "status": "needs_review",
      "detail": "Official district(s): C-1. District classification for state protections has not been reviewed."
     },
     {
      "id": "regulatory_gfa",
      "text": "The size threshold uses the principal dwelling's regulatory gross floor area; assessor living area is not a substitute.",
-     "citation": "760CMR71",
+     "citation": "760CMR71-02",
      "status": "not_regulatory",
      "detail": "GFA source 'assessor_record' is not regulatory GFA"
     }
@@ -480,9 +488,10 @@
    "exceptions": [
     {
      "id": "flood_aquifer_special_permit",
-     "text": "Floodplain and aquifer protection overlays can involve special permit pathways under specified conditions.",
-     "citation": "760CMR71",
-     "status": "not_triggered_in_published_data",
+     "text": "A municipality may require a special permit for ADUs in certain floodplain or aquifer protection overlay districts under specified conditions. A mapped FEMA flood zone or water-supply area does not by itself establish that a municipal zoning special permit is required; that depends on the municipality's own adopted overlay provisions, which BuildCheck has not verified.",
+     "citation": "760CMR71-03",
+     "kind": "mapped_exposure_only",
+     "status": "not_mapped_in_published_data",
      "detail": null
     }
    ],
@@ -490,7 +499,7 @@
     "id": "760CMR71",
     "source_id": "ma_adu",
     "label": "760 CMR 71.00 (regulation landing page and text)",
-    "url": "https://www.mass.gov/doc/760-cmr-71-protected-use-accessory-dwelling-units/download"
+    "url": "https://www.mass.gov/regulations/760-CMR-7100-protected-use-accessory-dwelling-units"
    },
    "determination": "not_determined"
   }
@@ -756,8 +765,11 @@
    "publisher": "Executive Office of Housing and Livable Communities",
    "url": "https://www.mass.gov/regulations/760-CMR-7100-protected-use-accessory-dwelling-units",
    "document": "https://www.mass.gov/doc/760-cmr-71-protected-use-accessory-dwelling-units/download",
-   "secondary": "https://www.law.cornell.edu/regulations/massachusetts/760-CMR-71-03",
-   "status": "official regulation. Key provisions relayed by owner research 2026-12-05; BuildCheck could not fetch the text (mass.gov 403; cornell host not allowed).",
+   "secondary": [
+    "https://www.law.cornell.edu/regulations/massachusetts/760-CMR-71-02",
+    "https://www.law.cornell.edu/regulations/massachusetts/760-CMR-71-03"
+   ],
+   "status": "official regulation, dated 31 January 2025 (relayed). Key provisions relayed by owner research 2026-12-05 and 2026-12-06; BuildCheck could not fetch the text (mass.gov 403; Cornell LII host outside this environment's network).",
    "commercial_reuse": "not_applicable",
    "reuse_basis": "public law"
   },
@@ -862,12 +874,103 @@
    }
   ]
  },
+ "lot_area": {
+  "assessor_sqft": 2614,
+  "mapped_sqft": 2557,
+  "difference_pct": -2.2,
+  "tolerance_pct": 5.0
+ },
+ "map": {
+  "window": [
+   -71.08293401795137,
+   42.37148085616761,
+   -71.08086099558184,
+   42.37212329566199
+  ],
+  "parcel": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      -71.081818,
+      42.37193
+     ],
+     [
+      -71.081883,
+      42.371662
+     ],
+     [
+      -71.081955,
+      42.371671
+     ],
+     [
+      -71.081977,
+      42.371674
+     ],
+     [
+      -71.081913,
+      42.371942
+     ],
+     [
+      -71.081818,
+      42.37193
+     ]
+    ]
+   ]
+  },
+  "features": [
+   {
+    "layer": "zoning",
+    "code": "C-1",
+    "floodway": false,
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -71.080861,
+        42.371524
+       ],
+       [
+        -71.082934,
+        42.371787
+       ],
+       [
+        -71.082934,
+        42.372123
+       ],
+       [
+        -71.080861,
+        42.372123
+       ],
+       [
+        -71.080861,
+        42.371524
+       ]
+      ]
+     ]
+    }
+   }
+  ],
+  "retrieved_at": "2026-12-06T01:47:37+00:00",
+  "sources": {
+   "parcel": "ma_parcels",
+   "zoning": "cambridge_zoning",
+   "cambridge_zoning_overlays": "cambridge_overlays",
+   "local_historic_districts": "cambridge_historic",
+   "neighborhood_conservation_districts": "cambridge_ncd",
+   "historic_landmarks": "cambridge_landmarks",
+   "fema_flood_zones": "ma_nfhl",
+   "zone2_wellhead": "ma_zone2"
+  },
+  "note": "Only features that intersect the parcel were retrieved; surrounding parcels, streets and districts are not shown. Parcel lines are approximate assessor mapping, not a survey."
+ },
  "interpretation": {
   "provider": "template",
   "status": "ok",
   "errors": [],
   "evidence_version": "1.0",
-  "evidence_sha256": "af73aac33c1635e31e9f8cdf4145ed1825c02c011c3bd11eb6ece3b5d53f0d81",
+  "evidence_sha256": "36cdd93ccf4b9118f9e9cb3db064c9eda6bf0b6c747f2b6b5bb9c66aa071f2d9",
   "output": {
    "summary_points": [
     {
@@ -891,7 +994,7 @@
      ]
     },
     {
-     "text": "Whether this zoning district is a 'single-family residential zoning district' for state ADU protections has not been reviewed by BuildCheck.",
+     "text": "Whether this zoning district is a 'single-family residential zoning district' for state ADU protections (a district where single-family homes are allowed by right or by special permit, per researched 760 CMR 71.02) has not been confirmed against the local use regulations.",
      "cites": [
       "I2"
      ]
@@ -906,7 +1009,7 @@
    ],
    "questions_for_municipality": [
     {
-     "text": "Please confirm how this applies to the property: State protections depend on the zoning district and applicable statutory conditions, not on the assessor's single-family property classification. Status: needs review; Official district(s): C-1. District classification for state protections has not been reviewed.",
+     "text": "Please confirm how this applies to the property: State protections apply in a single-family residential zoning district: per the researched 760 CMR 71.02 definition, one where single-family dwellings are allowed by right or by special permit (not the assessor's property classification). Status: needs review; Official district(s): C-1. District classification for state protections has not been reviewed.",
      "cites": [
       "R1"
      ]
@@ -920,13 +1023,7 @@
      ]
     },
     {
-     "text": "MA-STATE-ADU v2026-12-05.1 is 'source_supported_unreconciled': source-supported research, not a reconciled ruleset. Reviewer must verify.",
-     "cites": [
-      "I3"
-     ]
-    },
-    {
-     "text": "CAMBRIDGE-ADU v2026-12-05.1 is 'not_configured': no rule pathways are configured yet. Reviewer must verify.",
+     "text": "MA-STATE-ADU v2026-12-06.1 is 'source_supported_unreconciled': source-supported research, not a reconciled ruleset. Reviewer must verify.",
      "cites": [
       "I4"
      ]
@@ -940,8 +1037,7 @@
    "F2": "Assessor parcel ID",
    "I1": "LOCAL_RULES_NOT_CONFIGURED",
    "I2": "DISTRICT_CLASSIFICATION_UNREVIEWED",
-   "I3": "RULESET_UNRECONCILED_MA-STATE-ADU",
-   "I4": "RULESET_UNRECONCILED_CAMBRIDGE-ADU",
+   "I4": "RULESET_UNRECONCILED_MA-STATE-ADU",
    "M1": "Missing information",
    "P1": "State protected-use ADU",
    "Q1": "Customer inputs",

@@ -63,18 +63,24 @@ class TemplateOutput(unittest.TestCase):
 
     def test_size_points_say_comparison_only(self):
         r = run(*CASES[0])
-        pts = [p["text"] for p in r["interpretation"]["output"]["summary_points"] if "size figure" in p["text"]]
-        self.assertEqual(len(pts), 4)
+        out = r["interpretation"]["output"]["summary_points"]
+        pts = [p["text"] for p in out if "size figure" in p["text"]]
+        self.assertEqual(len(pts), 2)  # state and Newton standard; both shown pathways
         self.assertTrue(all("no determination has been made" in t for t in pts))
-        self.assertTrue(any("1,500 sq ft" in t and "within" in t for t in pts))
+        # Pathways with unreconciled qualifying conditions get no numerical comparison at all.
+        held = [p["text"] for p in out if "no size comparison is made" in p["text"]]
+        self.assertEqual(len(held), 2)
+        self.assertFalse(any("1,500" in t or "1,200" in t for t in held))
 
     def test_not_found_has_no_interpretation(self):
         self.assertIsNone(run("33 Schol St", "Newton")["interpretation"])
 
-    def test_rendered(self):
-        html = render_html(run(*CASES[1]))
-        self.assertIn("<h2>Summary</h2>", html)
-        self.assertIn("Questions to ask the municipality", html)
+    def test_kept_in_json_not_customer_report(self):
+        r = run(*CASES[1])
+        self.assertEqual(r["interpretation"]["status"], "ok")  # audit trail in the JSON report
+        html = render_html(r)
+        self.assertNotIn("Questions to ask the municipality", html)  # customer report uses the presentation layer
+        self.assertIn("Most important finding", html)
 
 
 class Validator(Fixture):

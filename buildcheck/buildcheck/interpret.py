@@ -55,6 +55,9 @@ _URL = re.compile(r"https?://|www\.", re.I)
 _REQUIREMENT = re.compile(
     r"\b(must|required?|requires|requirements?|shall|prohibit\w*|not allowed|restrict\w*|limit\w*|maximum|"
     r"minimum|at most|up to|no more than|special permit)\b", re.I)
+# The state definition of a "single-family residential zoning district" (760 CMR 71.02, as researched) describes
+# districts, not the customer's project, so this exact phrase is masked before the outcome-language scan.
+_DEFINITION = re.compile(r"single-family (?:homes|dwellings) are allowed by right or by special permit", re.I)
 BANNED = [
     (re.compile(r"\beligib\w*", re.I), "eligibility language"),
     (re.compile(r"\b(?:is|are|will be|would be|has been|have been|be)\s+(?:approved|permitted|allowed|"
@@ -209,9 +212,10 @@ def validate(output, evidence: dict) -> list[str]:
                 errs.append(f"{where}: requirement-like statement cites no rule, pathway or requirement evidence")
             if _URL.search(text):
                 errs.append(f"{where}: contains a URL")
+            scan = _DEFINITION.sub("<definition>", text)
             for rx, why in BANNED:
-                if rx.search(text):
-                    errs.append(f"{where}: {why} ('{rx.search(text).group(0)}')")
+                if rx.search(scan):
+                    errs.append(f"{where}: {why} ('{rx.search(scan).group(0)}')")
     return errs
 
 
@@ -255,18 +259,25 @@ class TemplateProvider:
             if p["size_result"] in ("within", "above"):
                 text = (f"{p['label']}: the proposed {p['proposed']} is {p['size_result']} the {p['figure']} size figure "
                         f"computed for this pathway. This is a size comparison only; no determination has been made.")
+            elif p["size_result"] == "not_compared":
+                text = (f"{p['label']}: no size comparison is made because this pathway's qualifying conditions have "
+                        "not been reconciled.")
             else:
                 text = f"{p['label']}: the size comparison is unknown because required inputs are missing or unverified."
             summary.append({"text": text, "cites": [p["id"], inputs["id"]]})
 
         seen = set()
         for r in items:
-            if r["kind"] == "rule" and r["status"] in ("unknown", "needs_review", "triggered", "not_evaluated"):
+            if r["kind"] == "rule" and r["status"] in ("unknown", "needs_review", "triggered", "not_evaluated",
+                                                         "mapped_exposure"):
                 key = r["label"].split(" ", 1)[1]
                 if key in seen:
                     continue
                 seen.add(key)
-                questions.append({"text": f"Please confirm how this applies to the property: {r['text']}",
+                q = f"Please confirm how this applies to the property: {r['text']}"
+                if len(q) > MAX_TEXT:
+                    q = q[:MAX_TEXT - 1].rsplit(" ", 1)[0] + "…"
+                questions.append({"text": q,
                                   "cites": [r["id"]]})
 
         for m in items:

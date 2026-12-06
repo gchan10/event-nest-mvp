@@ -8,6 +8,8 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from . import presentation
+
 TEMPLATES = Path(__file__).parent / "templates"
 PDF_SCRIPT = Path(__file__).parent / "html_to_pdf.cjs"
 
@@ -15,7 +17,8 @@ _env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoesc
 
 
 def render_html(report: dict) -> str:
-    return _env.get_template("report.html.j2").render(r=report)
+    """Customer report: four core pages plus a technical appendix, built by the presentation layer."""
+    return _env.get_template("report.html.j2").render(view=presentation.build(report))
 
 
 def write_outputs(report: dict, out_dir: Path, stem: str, pdf: bool = False) -> dict[str, Path]:

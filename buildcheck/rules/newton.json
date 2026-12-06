@@ -1,86 +1,197 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "ruleset_id": "NEWTON-ADU",
   "jurisdiction": "NEWTON",
   "level": "municipal",
-  "version": "2026-12-05.1",
+  "version": "2026-12-06.1",
   "effective_date": null,
   "effective_date_note": "Adoption/amendment dates of Sec. 6.7.1 to be confirmed when the current ordinance is reconciled.",
   "status": "source_supported_unreconciled",
   "approved_for_release": false,
   "verification": {
-    "researched_by": "owner research relayed 2026-12-05",
+    "researched_by": "owner research relayed 2026-12-05 and 2026-12-06",
     "reviewed_by": null,
     "reviewed_at": null,
-    "notes": "Source-supported research only. The complete current ordinance, amendments and exceptions have not been reconciled. Conditions for the 1,200 and 1,500 sq ft pathways are not yet encoded."
+    "notes": "Source-supported research only; not professional approval. The complete current ordinance, amendments and exceptions have not been reconciled. Qualifying conditions for the conditional (up to 1,200 sq ft) and special-permit (up to 1,500 sq ft) pathways are not encoded, so those pathways are suppressed from customer reports."
   },
   "citations": [
-    {"id": "NZO-6.7.1", "source_id": "newton_zo_671", "label": "Newton Zoning Ordinance Ch. 30, Sec. 6.7.1",
-     "url": "https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=135"},
-    {"id": "NEWTON-ADU-GUIDE", "source_id": "newton_adu", "label": "Newton ADU guidance",
-     "url": "https://www.newtonma.gov/government/planning/zoning-and-development/zoning-updates/accessory-dwelling-units-adu"}
+    {
+      "id": "NZO-6.7.1",
+      "source_id": "newton_zo_671",
+      "label": "Newton Zoning Ordinance Ch. 30, Sec. 6.7.1",
+      "url": "https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=135"
+    },
+    {
+      "id": "NZO-6.7.1-P136",
+      "source_id": "newton_zo_671",
+      "label": "Newton Zoning Ordinance Ch. 30, Sec. 6.7.1 (p. 136)",
+      "url": "https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=136"
+    },
+    {
+      "id": "NEWTON-ADU-GUIDE",
+      "source_id": "newton_adu",
+      "label": "Newton ADU guidance",
+      "url": "https://www.newtonma.gov/government/planning/zoning-and-development/zoning-updates/accessory-dwelling-units-adu"
+    }
   ],
   "pathways": [
     {
       "id": "NEWTON-STANDARD",
       "name": "Newton standard local ADU pathway",
-      "project_types": ["detached", "attached", "internal"],
+      "project_types": [
+        "detached",
+        "attached",
+        "internal"
+      ],
       "review": "Standard local pathway (review type to be confirmed against Sec. 6.7.1)",
-      "size_limit": {"type": "lesser_of", "max_sqft": 1000, "max_pct_principal_gfa": 50, "gfa_basis": "regulatory"},
+      "size_limit": {
+        "type": "lesser_of",
+        "max_sqft": 1000,
+        "max_pct_principal_gfa": 50,
+        "gfa_basis": "regulatory"
+      },
       "conditions": [
-        {"id": "lawful_occupancy", "evaluator": "not_in_public_data", "citation": "NZO-6.7.1",
-         "text": "Lawful occupancy requirements apply; lawful status of the existing dwelling is not available from public GIS data."},
-        {"id": "height_setbacks", "evaluator": "not_evaluated", "citation": "NZO-6.7.1",
-         "text": "Separate height and setback requirements apply."},
-        {"id": "historic_structure", "evaluator": "overlay_or_unknown", "overlays": ["local_historic_districts"], "citation": "NZO-6.7.1",
-         "text": "Historic structure and historic district requirements may apply."}
+        {
+          "id": "lawful_occupancy",
+          "evaluator": "not_in_public_data",
+          "citation": "NZO-6.7.1",
+          "text": "Lawful occupancy requirements apply; lawful status of the existing dwelling is not available from public GIS data."
+        },
+        {
+          "id": "height_setbacks",
+          "evaluator": "not_evaluated",
+          "citation": "NZO-6.7.1",
+          "text": "Separate height and setback requirements apply."
+        },
+        {
+          "id": "historic_structure",
+          "evaluator": "overlay_or_unknown",
+          "overlays": [
+            "local_historic_districts"
+          ],
+          "citation": "NZO-6.7.1",
+          "text": "Historic structure and historic district requirements may apply."
+        }
       ],
       "exceptions": [],
-      "citation": "NZO-6.7.1"
+      "citation": "NZO-6.7.1",
+      "customer_display": "full"
     },
     {
       "id": "NEWTON-CONDITIONAL-1200",
       "name": "Newton conditional pathway (certain internal and detached ADUs)",
-      "project_types": ["internal", "detached"],
-      "review": "Conditional pathway (qualifying conditions not yet encoded)",
-      "size_limit": {"type": "absolute", "max_sqft": 1200, "max_pct_principal_gfa": null, "gfa_basis": "regulatory",
-                     "note": "Whether a share-of-principal-GFA limit also applies has not been reconciled."},
+      "project_types": [
+        "internal",
+        "detached"
+      ],
+      "review": "Conditional pathway (qualifying conditions not yet reconciled)",
+      "size_limit": {
+        "type": "lesser_of",
+        "max_sqft": 1200,
+        "max_pct_principal_gfa": 50,
+        "gfa_basis": "regulatory",
+        "note": "Relayed research reports a 50% GFA limitation applies; the full conditions are not reconciled."
+      },
       "conditions": [
-        {"id": "qualifying_conditions", "evaluator": "not_encoded", "citation": "NZO-6.7.1",
-         "text": "Only certain internal and detached ADUs qualify; the qualifying conditions in Sec. 6.7.1 are not yet encoded."},
-        {"id": "lawful_occupancy", "evaluator": "not_in_public_data", "citation": "NZO-6.7.1",
-         "text": "Lawful occupancy requirements apply; lawful status of the existing dwelling is not available from public GIS data."},
-        {"id": "historic_structure", "evaluator": "overlay_or_unknown", "overlays": ["local_historic_districts"], "citation": "NZO-6.7.1",
-         "text": "Historic structure and historic district requirements may apply."}
+        {
+          "id": "qualifying_conditions",
+          "evaluator": "not_encoded",
+          "citation": "NZO-6.7.1-P136",
+          "text": "Certain detached ADUs between 1,000 and 1,200 sq ft must meet existing-structure conditions; the complete qualifying conditions in Sec. 6.7.1 are not yet reconciled."
+        },
+        {
+          "id": "lawful_occupancy",
+          "evaluator": "not_in_public_data",
+          "citation": "NZO-6.7.1",
+          "text": "Lawful occupancy requirements apply; lawful status of the existing dwelling is not available from public GIS data."
+        },
+        {
+          "id": "historic_structure",
+          "evaluator": "overlay_or_unknown",
+          "overlays": [
+            "local_historic_districts"
+          ],
+          "citation": "NZO-6.7.1",
+          "text": "Historic structure and historic district requirements may apply."
+        }
       ],
       "exceptions": [],
-      "citation": "NZO-6.7.1"
+      "citation": "NZO-6.7.1-P136",
+      "customer_display": "suppressed",
+      "suppression_reason": "qualifying conditions (including existing-structure conditions) not reconciled"
     },
     {
       "id": "NEWTON-SP-1500",
       "name": "Newton special permit pathway (detached ADUs)",
-      "project_types": ["detached"],
+      "project_types": [
+        "detached"
+      ],
       "review": "Special permit (discretionary)",
-      "size_limit": {"type": "absolute", "max_sqft": 1500, "max_pct_principal_gfa": null, "gfa_basis": "regulatory",
-                     "note": "Whether a share-of-principal-GFA limit also applies has not been reconciled."},
+      "size_limit": {
+        "type": "absolute",
+        "max_sqft": 1500,
+        "max_pct_principal_gfa": null,
+        "gfa_basis": "regulatory",
+        "note": "Whether a share-of-principal-GFA limit also applies has not been reconciled."
+      },
       "conditions": [
-        {"id": "special_permit_findings", "evaluator": "not_encoded", "citation": "NZO-6.7.1",
-         "text": "Requires a discretionary special permit; findings and conditions are not encoded."},
-        {"id": "lawful_occupancy", "evaluator": "not_in_public_data", "citation": "NZO-6.7.1",
-         "text": "Lawful occupancy requirements apply; lawful status of the existing dwelling is not available from public GIS data."},
-        {"id": "historic_structure", "evaluator": "overlay_or_unknown", "overlays": ["local_historic_districts"], "citation": "NZO-6.7.1",
-         "text": "Historic structure and historic district requirements may apply."}
+        {
+          "id": "special_permit_findings",
+          "evaluator": "not_encoded",
+          "citation": "NZO-6.7.1",
+          "text": "Requires a discretionary special permit; findings and conditions are not encoded."
+        },
+        {
+          "id": "lawful_occupancy",
+          "evaluator": "not_in_public_data",
+          "citation": "NZO-6.7.1",
+          "text": "Lawful occupancy requirements apply; lawful status of the existing dwelling is not available from public GIS data."
+        },
+        {
+          "id": "historic_structure",
+          "evaluator": "overlay_or_unknown",
+          "overlays": [
+            "local_historic_districts"
+          ],
+          "citation": "NZO-6.7.1",
+          "text": "Historic structure and historic district requirements may apply."
+        }
       ],
       "exceptions": [],
-      "citation": "NZO-6.7.1"
+      "citation": "NZO-6.7.1",
+      "customer_display": "suppressed",
+      "suppression_reason": "special-permit findings and criteria not reconciled"
     }
   ],
   "requirements": [
-    {"id": "no_additional_parking", "citation": "NEWTON-ADU-GUIDE",
-     "text": "Newton does not require additional parking for an ADU."},
-    {"id": "short_term_rental_restricted", "citation": "NEWTON-ADU-GUIDE",
-     "text": "Newton restricts short-term rental of ADUs."},
-    {"id": "other_standards", "citation": "NZO-6.7.1",
-     "text": "Separate height, setback, lawful occupancy, historic structure and other requirements apply."}
+    {
+      "id": "no_additional_parking",
+      "citation": "NEWTON-ADU-GUIDE",
+      "text": "Newton does not require additional parking for an ADU."
+    },
+    {
+      "id": "short_term_rental_restricted",
+      "citation": "NEWTON-ADU-GUIDE",
+      "text": "Newton restricts short-term rental of ADUs."
+    },
+    {
+      "id": "other_standards",
+      "citation": "NZO-6.7.1",
+      "text": "Separate height, setback, lawful occupancy, historic structure and other requirements apply."
+    }
+  ],
+  "findings": [
+    {
+      "id": "conditional_50pct",
+      "citation": "NZO-6.7.1-P136",
+      "provenance": "owner-relayed research (ChatGPT review), 2026-12-06; not independently fetched by BuildCheck; not professional approval",
+      "text": "The ordinance includes a 50% GFA limitation for the conditional pathway."
+    },
+    {
+      "id": "conditional_existing_structure",
+      "citation": "NZO-6.7.1-P136",
+      "provenance": "owner-relayed research (ChatGPT review), 2026-12-06; not independently fetched by BuildCheck; not professional approval",
+      "text": "Certain detached ADUs between 1,000 and 1,200 sq ft are subject to existing-structure conditions."
+    }
   ]
 }

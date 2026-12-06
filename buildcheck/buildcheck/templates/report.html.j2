@@ -1,145 +1,227 @@
+{%- set c = view -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BuildCheck ADU research: {{ r.request.address }}, {{ r.request.municipality }}</title>
+<title>ADU Property Assessment: {{ c.address }}</title>
 <style>
-  :root { --ink:#1d2433; --muted:#5b6475; --line:#dde2ea; --bg:#f6f7f9; --high:#b4361f; --warn:#9a6700; --info:#2b5fad; --block:#7a0f0f; }
+  @page { size: Letter; margin: 0.5in 0.55in 0.62in; }
+  :root { --ink:#17202e; --muted:#5a6475; --line:#dfe3ea; --soft:#f5f6f8; --accent:#1f4e5f; --flood:#2f6db5;
+          --hist:#8a6a2f; --amber:#8a5a00; --amberbg:#fdf6e7; --green:#2f6f4e; }
   * { box-sizing: border-box; }
-  body { font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); margin: 0; background: #fff; }
-  main { max-width: 900px; margin: 0 auto; padding: 32px 24px 64px; }
-  h1 { font-size: 26px; margin: 0 0 4px; } h2 { font-size: 18px; margin: 32px 0 8px; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
-  .sub { color: var(--muted); margin: 0 0 16px; }
-  .banner { border: 2px solid var(--block); background: #fdf1f0; padding: 10px 14px; border-radius: 6px; font-weight: 600; margin: 16px 0; }
-  .banner.ok { border-color: #2f6f3e; background: #eef7f0; }
-  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
-  th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--line); }
-  th { background: var(--bg); font-weight: 600; }
-  .muted { color: var(--muted); } .small { font-size: 12px; }
-  .unknown { color: var(--warn); font-style: italic; } .conflict { color: var(--high); font-weight: 600; }
-  .sev { display: inline-block; min-width: 64px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
-  .sev-blocker { color: var(--block); } .sev-high { color: var(--high); } .sev-warning { color: var(--warn); } .sev-info { color: var(--info); }
-  ul.issues { list-style: none; padding: 0; } ul.issues li { padding: 6px 0; border-bottom: 1px solid var(--line); }
-  .kv { display: grid; grid-template-columns: 220px 1fr; gap: 4px 12px; }
-  .src { font-size: 11.5px; color: var(--muted); word-break: break-all; }
-  code { font-size: 12px; background: var(--bg); padding: 1px 4px; border-radius: 3px; }
-  .tag { font-size: 11px; padding: 1px 6px; border-radius: 10px; background: #fff3d6; color: var(--warn); font-weight: 600; }
-  .tag.ok { background: #e6f2e9; color: #2f6f3e; }
-  @media print { main { padding: 0; } h2 { break-after: avoid; } tr, li { break-inside: avoid; } }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: var(--ink); background: #e9ecf0;
+         font: 10.2pt/1.42 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .page { background: #fff; max-width: 8.5in; margin: 18px auto; padding: 0.45in 0.5in; }
+  @media print { body { background: #fff; } .page { margin: 0; padding: 0; max-width: none; break-after: page; }
+                 .page:last-child { break-after: auto; } .keep { break-inside: avoid; } }
+  h1 { font-size: 21pt; line-height: 1.15; margin: 2px 0 4px; letter-spacing: -.01em; }
+  h2 { font-size: 13.5pt; margin: 0 0 8px; color: var(--accent); letter-spacing: -.005em; }
+  h3 { font-size: 10.5pt; margin: 12px 0 5px; }
+  p { margin: 0 0 6px; }
+  a { color: var(--accent); }
+  .eyebrow { font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .topbar { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--accent);
+            padding-bottom: 6px; margin-bottom: 12px; }
+  .chip { display: inline-block; font-size: 7.6pt; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+          padding: 2px 7px; border-radius: 10px; background: var(--amberbg); color: var(--amber); border: 1px solid #ecd9a8; }
+  .chip.ok { background: #e8f3ec; color: var(--green); border-color: #bcd9c7; }
+  .project { color: var(--muted); font-size: 9.6pt; margin-bottom: 12px; }
+  .project b { color: var(--ink); font-weight: 600; }
+  .headline { border-left: 5px solid var(--accent); background: var(--soft); padding: 11px 14px; margin: 0 0 12px; }
+  .headline.flood { border-color: var(--flood); background: #eef4fb; }
+  .headline.historic { border-color: var(--hist); background: #f8f3ea; }
+  .headline.incomplete { border-color: var(--amber); background: var(--amberbg); }
+  .headline .t { font-size: 13.2pt; font-weight: 700; line-height: 1.25; margin-bottom: 5px; }
+  .headline .why { margin-top: 6px; } .headline .why b { color: var(--accent); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .lists { grid-template-columns: 1fr 1fr 1.2fr; font-size: 9.1pt; }
+  .box { border: 1px solid var(--line); border-radius: 6px; padding: 9px 11px; }
+  .box h3 { margin-top: 0; font-size: 9.6pt; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  ul.tight { margin: 0; padding-left: 15px; } ul.tight li { margin: 0 0 4px; }
+  ol.steps { margin: 0; padding-left: 18px; } ol.steps li { margin: 0 0 6px; }
+  .kv { display: grid; grid-template-columns: 112px 1fr; gap: 3px 10px; font-size: 9.6pt; }
+  .kv div:nth-child(odd) { color: var(--muted); }
+  .col-confirmed h3 { color: var(--green); } .col-constraints h3 { color: var(--flood); } .col-open h3 { color: var(--amber); }
+  .small { font-size: 8.4pt; color: var(--muted); }
+  .disclaimer { margin-top: 12px; font-size: 8.2pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; }
+  .map { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 4px; font-size: 8.6pt; }
+  .legend span.sw { display: inline-block; width: 18px; height: 11px; vertical-align: -1px; margin-right: 5px; border: 1.2px solid; }
+  .bar { display: flex; height: 26px; border-radius: 3px; overflow: hidden; border: 1px solid #b9c7d8; margin: 6px 0 4px; }
+  .bar div { display: flex; align-items: center; justify-content: center; font-size: 8.6pt; font-weight: 700; color: #fff; white-space: nowrap; }
+  .seg-ae { background: #9fc2e7; color: #0f2c4f !important; }
+  .seg-fw { background: repeating-linear-gradient(45deg, #1d4f8f 0 3px, #5d8fcc 3px 7px); }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th, td { text-align: left; vertical-align: top; padding: 5px 7px; border-bottom: 1px solid var(--line); }
+  th { background: var(--soft); font-weight: 600; font-size: 8.4pt; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .badge { display: inline-block; font-size: 7.4pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+           padding: 1px 6px; border-radius: 9px; white-space: nowrap; }
+  .b-researched { background: #e7eef8; color: #24508a; } .b-confirm { background: var(--amberbg); color: var(--amber); }
+  .b-calculated { background: #e8f3ec; color: var(--green); } .b-indicative, .b-needs_input { background: var(--amberbg); color: var(--amber); }
+  .explain { background: var(--soft); border-radius: 6px; padding: 9px 12px; margin: 0 0 10px; }
+  .dept { border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; margin-bottom: 6px; font-size: 9.4pt; }
+  #p4 .phase, #p4 ul.tight { font-size: 9.1pt; }
+  .dept .n { font-weight: 700; } .dept .r { font-size: 8.6pt; color: var(--muted); }
+  .dept ol { margin: 5px 0 0; padding-left: 18px; } .dept li { margin-bottom: 3px; }
+  .phase h3 { margin-top: 0; font-size: 9.4pt; } .phase { border-top: 3px solid var(--accent); padding-top: 6px; }
+  table.layers td { padding: 2px 5px; font-size: 8.4pt; }
+  .appendix { font-size: 8.6pt; } .appendix table { font-size: 7.9pt; } .appendix h2 { font-size: 12pt; }
+  .appendix h3 { font-size: 9.4pt; margin-top: 14px; } .url { word-break: break-all; color: var(--muted); }
+  .unavailable { border: 2px solid var(--amber); background: var(--amberbg); padding: 14px; border-radius: 6px; }
 </style>
 </head>
-<body><main>
-<h1>ADU public-record research</h1>
-<p class="sub">{{ r.request.address }}, {{ r.request.municipality|title }}, Massachusetts · Report {{ r.meta.report_id }} · generated {{ r.meta.generated_at }} · engine {{ r.meta.engine_version }}</p>
+<body>
 
-{% if r.review.status != 'approved' %}
-<div class="banner">DRAFT, pending human review. Not for delivery to a customer.</div>
-{% else %}
-<div class="banner ok">Reviewed by {{ r.review.reviewer }} on {{ r.review.reviewed_at }}.</div>
+{# ============================== PAGE 1: EXECUTIVE PROPERTY ASSESSMENT ============================== #}
+<section class="page" id="p1">
+  <div class="topbar"><div class="eyebrow">BuildCheck · ADU Property Assessment</div>
+    <div>{% if c.reviewed %}<span class="chip ok">Reviewed by {{ c.review.reviewer }}{% if c.review.reviewed_at %} · {{ c.review.reviewed_at[:10] }}{% endif %}</span>{% else %}<span class="chip">Sample · not yet professionally reviewed</span>{% endif %}</div></div>
+  <h1>{{ c.address }}</h1>
+  <div class="project">Proposed: <b>{{ c.project.type }}</b> · Size <b>{{ c.project.proposed }}</b> · Main house floor area <b>{{ c.project.principal_gfa }}</b> · Prepared {{ c.generated }}</div>
+
+  {% if c.unavailable %}
+  <div class="unavailable"><p><strong>{{ c.unavailable.message }}</strong></p><p>{{ c.unavailable.detail }}</p></div>
+  {% else %}
+  <div class="headline {{ c.headline.tone }} keep">
+    <div class="eyebrow">Most important finding</div>
+    <div class="t">{{ c.headline.title }}</div>
+    <p>{{ c.headline.body }}</p>
+    <p class="why"><b>Why it matters.</b> {{ c.headline.why }}</p>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><h3>Property at a glance</h3>
+      <div class="kv">
+        <div>Zoning</div><div><b>{{ c.zoning.label }}</b></div>
+        <div>Zoning source</div><div>{{ c.zoning.source }}</div>
+        {% for f in c.appendix.facts if f.label.startswith('Year built') %}<div>Year built</div><div>{{ f.value }}</div>{% endfor %}
+        {% for f in c.appendix.facts if f.label.startswith('Lot size') %}<div>Lot size</div><div>{{ f.value }}</div>{% endfor %}
+        {% for f in c.appendix.facts if f.label.startswith('Mapped parcel area') %}<div>Mapped area</div><div>about {{ "{:,}".format(f.value) }} sq ft</div>{% endfor %}
+      </div>
+    </div>
+    <div class="box"><h3>Your first three steps</h3>
+      <ol class="steps">{% for s in c.next_steps %}<li>{{ s }}</li>{% endfor %}</ol>
+    </div>
+  </div>
+
+  <div class="grid3 lists" style="margin-top:12px">
+    <div class="box col-confirmed"><h3>Confirmed in public records</h3><ul class="tight">{% for x in c.lists.confirmed %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    <div class="box col-constraints"><h3>Potential constraints</h3><ul class="tight">{% for x in c.lists.constraints %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    <div class="box col-open"><h3>Open questions</h3><ul class="tight">{% for x in c.lists.unresolved %}<li>{{ x }}</li>{% endfor %}</ul></div>
+  </div>
+  {% endif %}
+  <p class="disclaimer">This report summarizes public records and researched rules. It does not determine whether an ADU is allowed, is not legal, engineering or survey advice, and does not replace the city's review. Sources, record IDs and retrieval dates are in the Technical Appendix.</p>
+</section>
+
+{% if not c.unavailable %}
+{# ============================== PAGE 2: PROPERTY AND SITE MAP ============================== #}
+<section class="page" id="p2">
+  <div class="topbar"><div class="eyebrow">Property and site map</div><div class="small">{{ c.address }}</div></div>
+  {% if c.map %}
+  <div class="map">{{ c.map.svg|safe }}</div>
+  <div class="legend">{% for l in c.map.legend %}<span><span class="sw" style="background:{{ l.fill if l.fill != 'none' else 'transparent' }};border-color:{{ l.stroke }};{% if l.dash %}border-style:dashed;{% endif %}{% if l.thick %}border-width:2.4px;{% endif %}"></span>{{ l.label }}</span>{% endfor %}</div>
+  <p class="small">{{ c.map.note }} The mapped parcel area is not a measure of where, or how large, a building could be.
+  Map data retrieved {{ c.map.date }}. Data: {{ c.map.attribution }} (full attribution in the appendix).</p>
+  {% endif %}
+
+  {% if c.flood %}
+  <h3>How the lot falls within the FEMA flood zones</h3>
+  <div class="bar">{% for s in c.flood.segments %}<div class="{{ 'seg-fw' if s.floodway else 'seg-ae' }}" style="width:{{ (s.share*100)|round(2) }}%">{{ s.pct }}</div>{% endfor %}</div>
+  <ul class="tight" style="font-size:9pt">{% for s in c.flood.segments %}<li><b>{{ s.label }}: {{ s.pct }} of the lot.</b> {% if s.floodway %}The stream channel and adjacent land that must be kept open to carry the base (1%-annual-chance) flood; floodways usually carry the strictest floodplain limits.{% else %}Special Flood Hazard Area: mapped as having a 1% or greater chance of flooding in any year, with a base flood elevation determined.{% endif %}</li>{% endfor %}</ul>
+  <p class="small">Together, {{ c.flood.sfha_pct }} of the mapped lot is in the Special Flood Hazard Area. These percentages describe the lot, not a building footprint: what matters is where an ADU would sit and its elevation. FEMA map panel series {{ c.flood.dfirm }}, version {{ c.flood.version }}. The effective Flood Insurance Rate Map and any Letters of Map Change at the <a href="https://msc.fema.gov/portal/home">FEMA Flood Map Service Center</a> are authoritative.</p>
+  {% endif %}
+
+  <div class="grid2" style="margin-top:6px">
+  {% if c.lot %}<div class="box keep"><h3>Lot area: two public figures</h3>
+    <div class="kv"><div>Assessor record</div><div><b>{{ c.lot.assessor }} sq ft</b></div>
+    <div>Mapped outline</div><div><b>about {{ c.lot.mapped }} sq ft</b></div>
+    <div>Difference</div><div>{% if c.lot.flagged %}<b style="color:var(--amber)">{{ c.lot.diff }}</b>{% else %}{{ c.lot.diff }}{% endif %}</div></div>
+    <p class="small" style="margin-top:5px">{{ c.lot.note }}</p></div>{% endif %}
+  <div class="box keep"><h3>Map layers checked (share of lot)</h3>
+    <table class="layers">{% for l in c.layers %}<tr><td style="width:48%">{{ l.name }}</td><td>{% if l.found %}<b>{{ l.result }}</b>{% else %}<span class="small">{{ l.result }}</span>{% endif %}</td></tr>{% endfor %}</table>
+    <p class="small" style="margin-top:4px">"None mapped" means the published layer showed nothing on this lot. It does not establish that no restriction applies.</p></div>
+  </div>
+
+  <p class="small" style="margin-top:6px">Zoning source: {{ c.zoning.source }}.{% if c.zoning.boundary_contacts %} The {{ c.zoning.boundary_contacts|join(', ') }} district boundary touches the lot line (about 0% of the lot).{% endif %} District names follow the city's naming; what each district permits has not been confirmed for this report.</p>
+</section>
+
+{# ============================== PAGE 3: PROJECT REQUIREMENTS ============================== #}
+<section class="page" id="p3">
+  <div class="topbar"><div class="eyebrow">Project requirements</div><div class="small">{{ c.address }}</div></div>
+  <div class="explain keep"><b>What "gross floor area" means here.</b> ADU size limits are measured against the main house's
+  gross floor area as the state regulation defines it. That is a regulatory measurement, not the "living area" on a tax bill
+  or listing. {% if c.project.gfa_regulatory %}You supplied a figure from a regulatory source ({{ c.project.principal_gfa }}); BuildCheck has not verified it.{% else %}You have not supplied a regulatory figure yet. A designer or surveyor can measure it; plans from a past permit may also show it.{% endif %}</div>
+
+  <h3>Size limits{% if c.requirements.regulation_date %} <span class="small">(state regulation 760 CMR 71.00, dated {{ c.requirements.regulation_date }})</span>{% endif %}</h3>
+  <table class="keep"><tr><th style="width:22%">Rule</th><th style="width:28%">Formula</th><th>Your project</th></tr>
+  {% for row in c.requirements.rows %}<tr><td><b>{{ row.name }}</b><div class="small"><a href="{{ row.url }}">{{ row.source }}</a></div></td><td>{{ row.formula }}</td>
+  <td><span class="badge b-{{ row.kind }}">{{ {'calculated':'Calculated','indicative':'Indicative only','needs_input':'Needs your input'}[row.kind] }}</span> {{ row.calc }}</td></tr>{% endfor %}
+  </table>
+  {% if c.requirements.suppressed %}<p class="small" style="margin-top:6px">Not compared: {% for s in c.requirements.suppressed %}{{ s.name }}{% if not loop.last %}; {% endif %}{% endfor %}. Their qualifying conditions have not yet been reconciled, so this report does not compare your project against them. Meeting a size figure alone would not show that a project qualifies.</p>{% endif %}
+
+  <h3>Which districts the state protections cover</h3>
+  <p>{{ c.requirements.sfrzd }} <span class="badge b-confirm">Confirm with city</span></p>
+
+  <h3>Other requirements</h3>
+  <table class="keep"><tr><th style="width:22%">Topic</th><th style="width:16%">Status</th><th>What we found</th></tr>
+  {% for t in c.requirements.topics %}<tr><td><b>{{ t.topic }}</b></td><td><span class="badge b-{{ t.status }}">{{ 'Researched' if t.status == 'researched' else 'Confirm with city' }}</span></td><td>{{ t.text }}</td></tr>{% endfor %}
+  </table>
+  <p class="small" style="margin-top:6px"><b>Researched</b> means drawn from official sources by BuildCheck; no requirement in this report has yet been reviewed by a licensed professional. <b>Confirm with city</b> means the answer depends on local provisions or site details that BuildCheck has not verified.</p>
+</section>
+
+{# ============================== PAGE 4: PERSONALIZED ACTION PLAN ============================== #}
+<section class="page" id="p4">
+  <div class="topbar"><div class="eyebrow">Your action plan</div><div class="small">{{ c.address }}</div></div>
+  <h3 style="margin-top:0">Who to contact, in this order</h3>
+  {% for d in c.plan.departments %}<div class="dept keep"><div class="n">{{ loop.index }}. {{ d.name }}</div><div class="r">{{ d.role }} · <a href="{{ d.url }}">{{ d.url }}</a></div>
+  <ol>{% for q in d.questions %}<li>{{ q }}</li>{% endfor %}</ol></div>{% endfor %}
+  {% if c.plan.fema %}<p class="small">Flood maps: check the effective map for this address at the <a href="{{ c.plan.fema }}">FEMA Flood Map Service Center</a>.</p>{% endif %}
+
+  <div class="grid3" style="margin-top:8px">
+    <div class="phase"><h3>Before design</h3><ul class="tight">{% for x in c.plan.before_design %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    <div class="phase"><h3>Before permit submission</h3><ul class="tight">{% for x in c.plan.before_permit %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    <div class="phase"><h3>Before construction</h3><ul class="tight">{% for x in c.plan.before_construction %}<li>{{ x }}</li>{% endfor %}</ul></div>
+  </div>
+  <h3>Documents to gather</h3>
+  <ul class="tight">{% for x in c.plan.documents %}<li>{{ x }}</li>{% endfor %}</ul>
+  <p class="disclaimer">Department names and links are from the cities' public websites; contact details can change. BuildCheck is not affiliated with any municipality.</p>
+</section>
 {% endif %}
 
-<p><strong>What this is:</strong> a summary of public records about this property and the rules that may matter for an accessory dwelling unit (ADU). <strong>It is not a determination that an ADU is allowed or eligible</strong>, and it is not legal, engineering or permitting advice. Only the municipality can decide.</p>
+{# ============================== TECHNICAL APPENDIX ============================== #}
+<section class="page appendix" id="appendix">
+  <div class="topbar"><div class="eyebrow">Technical appendix · evidence and sources</div><div class="small">Report {{ c.report_id }}</div></div>
+  <h3 style="margin-top:0">A. Property facts and where each came from</h3>
+  <table><tr><th style="width:22%">Fact</th><th style="width:20%">Value</th><th style="width:18%">Source</th><th style="width:12%">Record ID</th><th style="width:12%">Retrieved (UTC)</th><th>Data currency / note</th></tr>
+  {% for f in c.appendix.facts %}<tr><td>{{ f.label }}</td><td>{{ f.value }}</td><td>{{ f.source }}</td><td>{{ f.record or '—' }}</td><td>{{ f.retrieved }}</td><td>{{ f.currency or '' }}{% if f.note %}{% if f.currency %}; {% endif %}{{ f.note }}{% endif %}</td></tr>{% endfor %}
+  </table>
 
-<h2>Project as submitted</h2>
-<div class="kv">
-  <div class="muted">Project type</div><div>{{ r.request.project_type }}</div>
-  <div class="muted">Proposed ADU size</div><div>{% if r.request.proposed_gfa_sqft %}{{ "{:,}".format(r.request.proposed_gfa_sqft) }} sq ft{% else %}<span class="unknown">not provided</span>{% endif %}</div>
-  <div class="muted">Principal dwelling GFA</div><div>{% if r.request.principal_gfa_sqft %}{{ "{:,}".format(r.request.principal_gfa_sqft) }} sq ft <span class="muted">(source: {{ r.request.principal_gfa_provenance }})</span>{% else %}<span class="unknown">not provided</span>{% endif %}</div>
-  <div class="muted">Parcel match</div><div>{{ r.resolution.status if r.resolution else 'not attempted' }}{% if r.resolution %} <span class="muted">({{ r.resolution.reason }})</span>{% endif %}</div>
-</div>
-{% if r.resolution and r.resolution.notes %}<ul class="small">{% for n in r.resolution.notes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+  <h3>B. Rule sources and research status</h3>
+  {% for rr in c.appendix.rules %}<p><b>{{ rr.juris }}.</b> {{ rr.status }}{% if rr.date %} Regulation dated {{ rr.date }}.{% endif %}
+  {% for s in rr.sources %}<br><a href="{{ s.url }}">{{ s.label }}</a>{% endfor %}
+  {% if rr.findings %}<br><span class="small">Research findings recorded (pending professional review): {{ rr.findings|join(' ') }}</span>{% endif %}</p>{% endfor %}
 
-{% set it = r.get('interpretation') %}
-{% if it and it.output %}
-<h2>Summary</h2>
-<p class="small muted">Drafted from the structured evidence in this report ({{ it.provider }}{% if it.status == 'fallback' %}; {{ it.attempted_provider }} output was rejected by validation and the deterministic template was used{% endif %}). Each point lists the evidence it relies on.</p>
-<ul>{% for p in it.output.summary_points %}<li>{{ p.text }} <span class="muted small">[{% for c in p.cites %}{{ it.cite_labels[c] }}{% if not loop.last %}; {% endif %}{% endfor %}]</span></li>{% endfor %}</ul>
-{% if it.output.questions_for_municipality %}<h3>Questions to ask the municipality</h3>
-<ul>{% for p in it.output.questions_for_municipality %}<li>{{ p.text }} <span class="muted small">[{% for c in p.cites %}{{ it.cite_labels[c] }}{% if not loop.last %}; {% endif %}{% endfor %}]</span></li>{% endfor %}</ul>{% endif %}
-{% if it.output.caveats %}<h3>Caveats</h3>
-<ul>{% for p in it.output.caveats %}<li>{{ p.text }} <span class="muted small">[{% for c in p.cites %}{{ it.cite_labels[c] }}{% if not loop.last %}; {% endif %}{% endfor %}]</span></li>{% endfor %}</ul>{% endif %}
-{% endif %}
+  <h3>C. Data notes and unresolved conflicts</h3>
+  <ul class="tight">{% for n in c.appendix.notes %}<li>{{ n }}</li>{% endfor %}</ul>
 
-<h2>Potential issues to look into</h2>
-{% if r.issues %}
-<ul class="issues">
-{% for i in r.issues %}<li><span class="sev sev-{{ i.severity }}">{{ i.severity }}</span> {{ i.text }} <span class="muted small">[{{ i.code }}]</span></li>{% endfor %}
-</ul>
-{% else %}<p class="muted">None identified from the data available.</p>{% endif %}
+  <h3>D. Limitations</h3>
+  <ul class="tight">{% for n in c.appendix.limitations %}<li>{{ n }}</li>{% endfor %}</ul>
 
-{% if r.screening %}
-<h2>State size screen (arithmetic only)</h2>
-<div class="kv">
-  <div class="muted">Result</div><div>{% if r.screening.size_screen == 'unknown' %}<span class="unknown">unknown</span>{% else %}{{ r.screening.size_screen|replace('_',' ') }}{% endif %}</div>
-  <div class="muted">State size threshold</div><div>{% if r.screening.state_size_threshold_sqft %}{{ "%g"|format(r.screening.state_size_threshold_sqft) }} sq ft{% else %}<span class="unknown">unknown</span>{% endif %}</div>
-  {% if r.screening.indicative_result %}<div class="muted">Indicative only</div><div>{{ r.screening.indicative_result|replace('_',' ') }} (threshold {{ "%g"|format(r.screening.indicative_threshold_sqft) }} sq ft, from assessor area)</div>{% endif %}
-  <div class="muted">Eligibility</div><div>not determined</div>
-</div>
-<p class="small muted">{{ r.screening.note }} Rule: <a href="{{ r.screening.source }}">760 CMR 71.00</a>.</p>
-{% endif %}
+  <h3>E. Method</h3>
+  <p>{{ c.appendix.method }}</p>
 
-<h2>Property facts</h2>
-<table>
-<tr><th style="width:34%">Fact</th><th>Value</th><th style="width:28%">Source</th></tr>
-{% for x in r.facts %}
-<tr>
-  <td>{{ x.label }}</td>
-  <td>{% if x.status == 'unknown' %}<span class="unknown">Unknown: {{ x.note }}</span>{% elif x.status == 'conflict' %}<span class="conflict">{{ x.value }}</span> <span class="muted small">(conflict{% if x.note %}: {{ x.note }}{% endif %})</span>{% else %}{% if x.value is number and ('area' in x.key) %}{{ "{:,}".format(x.value) }}{% else %}{{ x.value }}{% endif %}{% if x.note %}<div class="muted small">{{ x.note }}</div>{% endif %}{% endif %}</td>
-  <td class="src">{{ (r.sources[x.source_id].publisher.split(' (')[0]) if x.source_id in r.sources else (x.source_id or '') }}{% if x.record_id %} · record {{ x.record_id }}{% endif %}{% if x.retrieved_at %} · retrieved {{ x.retrieved_at[:10] }}{% endif %}{% if x.vintage %} · {{ 'vintage unknown' if x.vintage == 'unknown' else x.vintage }}{% endif %}</td>
-</tr>
-{% endfor %}
-</table>
+  <h3>F. Data sources, attribution and disclaimers</h3>
+  <table><tr><th style="width:26%">Source</th><th style="width:30%">Attribution</th><th>Disclaimer / link</th></tr>
+  {% for s in c.appendix.sources %}<tr><td>{{ s.name }}<div class="small">{{ s.publisher or '' }}</div></td><td>{{ s.attribution or '—' }}</td><td>{{ s.disclaimer or '' }}<div class="url">{{ s.url or '' }}</div></td></tr>{% endfor %}
+  </table>
 
-<h2>Rule pathways (size arithmetic and conditions only)</h2>
-<p class="small muted">Each pathway shows whether the proposed size fits that pathway's size limit and the status of its other conditions. No pathway result is a determination of eligibility.</p>
-{% for rs in r.rulesets %}
-<p><strong>{{ rs.ruleset_id }}</strong> v{{ rs.version }} · <span class="tag{% if rs.status == 'approved' %} ok{% endif %}">{{ rs.status|replace('_',' ') }}</span>{% if rs.effective_date %} · effective {{ rs.effective_date }}{% endif %}
-{% if rs.verification.notes %}<br><span class="small muted">{{ rs.verification.notes }}</span>{% endif %}</p>
-{% set pws = r.pathways|selectattr('ruleset_id','equalto',rs.ruleset_id)|list %}
-{% if pws %}
-<table>
-<tr><th style="width:24%">Pathway</th><th style="width:22%">Size</th><th>Conditions / exceptions</th></tr>
-{% for pw in pws %}
-<tr><td><strong>{{ pw.name }}</strong><div class="small muted">{{ pw.review }}</div>
-  {% if not pw.project_type_covered %}<div class="small conflict">Does not cover project type '{{ r.request.project_type }}'</div>{% endif %}
-  <div class="src"><a href="{{ pw.citation.url }}">{{ pw.citation.label }}</a></div></td>
-<td>{% if pw.size.result == 'unknown' %}<span class="unknown">unknown</span>{% else %}{{ pw.size.result }} {{ "{:,.0f}".format(pw.size.limit_sqft) }} sq ft limit{% endif %}
-  <div class="small muted">{{ pw.size.basis }}{% if pw.size.indicative_limit_sqft %}; indicative only: {{ pw.size.indicative_result }} {{ "{:,.0f}".format(pw.size.indicative_limit_sqft) }} sq ft{% endif %}{% if pw.size.note %}; {{ pw.size.note }}{% endif %}</div></td>
-<td class="small"><ul style="margin:0;padding-left:16px">{% for c in pw.conditions %}<li><strong>{{ c.status|replace('_',' ') }}</strong>: {{ c.text }} <span class="muted">({{ c.detail }})</span></li>{% endfor %}
-{% for e in pw.exceptions %}<li><strong>{{ e.status|replace('_',' ') }}</strong>: {{ e.text }}{% if e.detail %} <span class="muted">({{ e.detail }})</span>{% endif %}</li>{% endfor %}</ul></td></tr>
-{% endfor %}
-</table>
-{% else %}<p class="small unknown">No pathways configured for this jurisdiction.</p>{% endif %}
-{% if rs.requirements %}<ul class="small">{% for q in rs.requirements %}<li>{{ q.text }} <span class="muted">[{{ q.citation }}, unverified research]</span></li>{% endfor %}</ul>{% endif %}
-{% endfor %}
-
-<h2>Missing information</h2>
-<ul>{% for m in r.missing %}<li>{{ m }}</li>{% endfor %}</ul>
-
-<h2>Suggested next steps with the municipality</h2>
-<ol>{% for s in r.next_steps %}<li>{{ s }}</li>{% endfor %}</ol>
-
-<h2>Source ledger</h2>
-<table>
-<tr><th>Source</th><th>Reuse terms and attribution</th></tr>
-{% for sid, s in r.sources.items() %}
-<tr><td><strong>{{ s.name }}</strong><div class="src">{{ s.publisher }} · <a href="{{ s.url }}">{{ s.url }}</a>{% if s.endpoint %}<br>endpoint: {{ s.endpoint }}{% endif %}</div></td>
-<td class="small"><strong>commercial reuse: {{ (s.commercial_reuse or 'unknown')|replace('_',' ') }}</strong>{% if s.license %} ({{ s.license }}){% endif %}{% if s.reuse_basis %}<div class="muted">{{ s.reuse_basis }}</div>{% endif %}{% if s.attribution %}<div class="muted">Attribution: {{ s.attribution }}</div>{% endif %}{% if s.disclaimer %}<div class="muted">Disclaimer: {{ s.disclaimer }}</div>{% endif %}</td></tr>
-{% endfor %}
-</table>
-<p class="small muted">Requests made for this report ({{ r.ledger|length }}):</p>
-<table class="small">
-<tr><th>Retrieved (UTC)</th><th>Request</th><th>Status</th><th>SHA-256 (first 12)</th></tr>
-{% for e in r.ledger %}<tr><td>{{ e.retrieved_at }}</td><td class="src">{{ e.method }} {{ e.url[:220] }}{% if e.url|length > 220 %}…{% endif %}</td><td>{{ e.status }}</td><td><code>{{ (e.sha256 or '')[:12] }}</code></td></tr>{% endfor %}
-</table>
-
-<h2>Limitations</h2>
-<ul>{% for l in r.limitations %}<li>{{ l }}</li>{% endfor %}</ul>
-
-<h2>Reviewer checklist</h2>
-<ul>{% for c in r.review.checklist %}<li>{% if r.review.checked and r.review.checked[c.id] %}☑{% else %}☐{% endif %} {{ c.text }}</li>{% endfor %}</ul>
-{% if r.review.reviewer %}<p class="small">Review: <strong>{{ r.review.status|replace('_',' ') }}</strong> by {{ r.review.reviewer }} · {{ r.review.minutes }} min · {{ r.review.reviewed_at }}</p>
-{% if r.review.corrections %}<p class="small">Corrections:</p><ul class="small">{% for c in r.review.corrections %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
-{% if r.review.unresolved %}<p class="small">Unresolved:</p><ul class="small">{% for c in r.review.unresolved %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}{% endif %}
-</main></body></html>
+  <h3>G. Every data request made for this report</h3>
+  <table><tr><th style="width:4%">#</th><th style="width:7%">Method</th><th>Request</th><th style="width:15%">Retrieved (UTC)</th><th style="width:6%">Status</th><th style="width:12%">Response hash</th></tr>
+  {% for e in c.appendix.ledger %}<tr><td>{{ loop.index }}</td><td>{{ e.method }}</td><td class="url">{{ e.url }}</td><td>{{ e.retrieved }}</td><td>{{ e.status }}</td><td class="url">{{ e.hash }}</td></tr>{% endfor %}
+  </table>
+</section>
+</body>
+</html>

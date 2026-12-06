@@ -5,6 +5,10 @@ const { chromium } = require('playwright');
   const browser = await chromium.launch();
   const page = await browser.newPage();
   await page.goto('file://' + input, { waitUntil: 'load' });
-  await page.pdf({ path: output, format: 'Letter', margin: { top: '0.6in', bottom: '0.6in', left: '0.6in', right: '0.6in' }, printBackground: true });
+  const footer = '<div style="font:7.5px Helvetica,Arial,sans-serif;color:#6b7280;width:100%;padding:0 0.55in;' +
+    'display:flex;justify-content:space-between"><span>BuildCheck ADU Property Assessment · public-record research, ' +
+    'not a determination</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>';
+  await page.pdf({ path: output, format: 'Letter', preferCSSPageSize: true, printBackground: true,
+                   displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: footer });
   await browser.close();
 })().catch((e) => { console.error(e); process.exit(1); });

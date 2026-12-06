@@ -142,7 +142,9 @@ class Reviews(Tmp):
         review.record(p, self.reviews, reviewer="Rev", minutes=9, checked=review.CHECK_IDS, decision="approved")
         html = p.with_suffix(".html").read_text()
         self.assertIn("Reviewed by Rev", html)
-        self.assertIn("☑", html)
+        # The reviewer checklist is an internal record kept in the JSON, not shown to the customer.
+        self.assertNotIn("☑", html)
+        self.assertEqual(json.loads(p.read_text())["review"]["reviewer"], "Rev")
 
 
 if __name__ == "__main__":

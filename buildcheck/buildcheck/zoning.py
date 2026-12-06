@@ -85,6 +85,7 @@ class ZoningResult:
     vintage: str | None = None
     vintage_note: str | None = None
     retrieved_at: str | None = None
+    map_geoms: list = field(default_factory=list)  # (layer, code, shapely geometry WGS84) for the site map
 
     @property
     def material_base(self) -> list[ZoneHit]:
@@ -184,6 +185,8 @@ def _arcgis_hits(f: Fetcher, spec: OverlaySpec, pg, pm, lat0, res: "ZoningResult
     for ft in data.get("features", []):
         at = {k: v for k, v in ft["attributes"].items() if not k.lower().startswith("shape")}
         zg = esri_to_shapely(ft["geometry"]) if ft.get("geometry") else None
+        if zg is not None:
+            res.map_geoms.append((spec.name, spec.code(at), zg))
         hits.append(ZoneHit(spec.name, spec.code(at), at, _share(pm, zg, lat0),
                             str(at.get("OBJECTID")) if at.get("OBJECTID") is not None else None))
     hits = _merge(hits)
@@ -207,6 +210,8 @@ def _socrata_hits(f: Fetcher, spec: OverlaySpec, pg, pm, lat0, res: "ZoningResul
     for ft in data.get("features", []):
         props = ft.get("properties", {})
         zg = shape(ft["geometry"]) if ft.get("geometry") else None
+        if zg is not None:
+            res.map_geoms.append((spec.name, spec.code(props), zg))
         hits.append(ZoneHit(spec.name, spec.code(props), props, _share(pm, zg, lat0),
                             props.get("zcode") or props.get("ordnum") or props.get("name")))
     return _merge(hits)
@@ -225,8 +230,8 @@ def newton(f: Fetcher, parcel_geom: dict) -> ZoningResult:
     lat0 = pg.centroid.y
     pm = to_local_metres(pg, lat0)
     res = ZoningResult(source_id="newton_zoning", retrieved_at=f.now_iso())
-    res.vintage_note = ("Newton's Zoning service publishes no edit date and sampled features have LastEdit "
-                        "null; data vintage unknown. Confirm against the official zoning map.")
+    res.vintage_note = ("Newton's zoning map service publishes no edit date, and the sampled features carry no "
+                        "last-edited date, so the data vintage is unknown. Confirm against the official zoning map.")
     base = OverlaySpec("zoning", "Zoning", "newton_zoning", "arcgis", f"{NEWTON_MS}/5/query", lambda a: a.get("Zoning"))
     res.base = _arcgis_hits(f, base, pg, pm, lat0, res)
     _overlays(f, NEWTON_OVERLAYS + STATEWIDE_OVERLAYS, pg, pm, lat0, res)

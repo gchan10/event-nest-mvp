@@ -1,9 +1,9 @@
 {
  "meta": {
-  "engine_version": "0.2.0",
-  "generated_at": "2026-12-06T00:05:39+00:00",
+  "engine_version": "0.3.0",
+  "generated_at": "2026-12-06T01:47:36+00:00",
   "status": "draft_pending_review",
-  "report_id": "7e0fbfe3b2c9"
+  "report_id": "3d17469a9f32"
  },
  "request": {
   "address": "96 Olde Field Rd",
@@ -203,10 +203,10 @@
    "status": "known",
    "source_id": "newton_zoning",
    "query_url": "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/5/query (POST, parcel polygon intersects)",
-   "retrieved_at": "2026-12-06T00:05:39+00:00",
+   "retrieved_at": "2026-12-06T01:47:36+00:00",
    "record_id": "3380,3589",
    "vintage": "unknown",
-   "note": "Newton's Zoning service publishes no edit date and sampled features have LastEdit null; data vintage unknown. Confirm against the official zoning map.",
+   "note": "Newton's zoning map service publishes no edit date, and the sampled features carry no last-edited date, so the data vintage is unknown. Confirm against the official zoning map.",
    "flags": []
   },
   {
@@ -216,7 +216,7 @@
    "status": "known",
    "source_id": "newton_zoning",
    "query_url": "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/2/query (POST, parcel polygon intersects)",
-   "retrieved_at": "2026-12-06T00:05:39+00:00",
+   "retrieved_at": "2026-12-06T01:47:36+00:00",
    "record_id": null,
    "vintage": "unknown",
    "note": "absence in a GIS layer is not a legal determination",
@@ -229,7 +229,7 @@
    "status": "known",
    "source_id": "newton_zoning",
    "query_url": "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/6/query (POST, parcel polygon intersects)",
-   "retrieved_at": "2026-12-06T00:05:39+00:00",
+   "retrieved_at": "2026-12-06T01:47:36+00:00",
    "record_id": null,
    "vintage": "unknown",
    "note": "absence in a GIS layer is not a legal determination",
@@ -242,7 +242,7 @@
    "status": "known",
    "source_id": "newton_zoning",
    "query_url": "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/1/query (POST, parcel polygon intersects)",
-   "retrieved_at": "2026-12-06T00:05:39+00:00",
+   "retrieved_at": "2026-12-06T01:47:36+00:00",
    "record_id": null,
    "vintage": "unknown",
    "note": "absence in a GIS layer is not a legal determination",
@@ -255,7 +255,7 @@
    "status": "known",
    "source_id": "ma_nfhl",
    "query_url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer/0/query (POST, parcel polygon intersects)",
-   "retrieved_at": "2026-12-06T00:05:39+00:00",
+   "retrieved_at": "2026-12-06T01:47:36+00:00",
    "record_id": "16596,16594",
    "vintage": null,
    "note": null,
@@ -268,7 +268,7 @@
    "status": "known",
    "source_id": "ma_zone2",
    "query_url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0/query (POST, parcel polygon intersects)",
-   "retrieved_at": "2026-12-06T00:05:39+00:00",
+   "retrieved_at": "2026-12-06T01:47:36+00:00",
    "record_id": null,
    "vintage": null,
    "note": "absence in a GIS layer is not a legal determination",
@@ -284,7 +284,7 @@
   {
    "code": "DISTRICT_CLASSIFICATION_UNREVIEWED",
    "severity": "high",
-   "text": "Whether this zoning district is a 'single-family residential zoning district' for state ADU protections has not been reviewed by BuildCheck."
+   "text": "Whether this zoning district is a 'single-family residential zoning district' for state ADU protections (a district where single-family homes are allowed by right or by special permit, per researched 760 CMR 71.02) has not been confirmed against the local use regulations."
   },
   {
    "code": "ZONING_VINTAGE_UNKNOWN",
@@ -294,12 +294,12 @@
   {
    "code": "RULESET_UNRECONCILED_MA-STATE-ADU",
    "severity": "warning",
-   "text": "MA-STATE-ADU v2026-12-05.1 is 'source_supported_unreconciled': source-supported research, not a reconciled ruleset. Reviewer must verify."
+   "text": "MA-STATE-ADU v2026-12-06.1 is 'source_supported_unreconciled': source-supported research, not a reconciled ruleset. Reviewer must verify."
   },
   {
    "code": "RULESET_UNRECONCILED_NEWTON-ADU",
    "severity": "warning",
-   "text": "NEWTON-ADU v2026-12-05.1 is 'source_supported_unreconciled': source-supported research, not a reconciled ruleset. Reviewer must verify."
+   "text": "NEWTON-ADU v2026-12-06.1 is 'source_supported_unreconciled': source-supported research, not a reconciled ruleset. Reviewer must verify."
   },
   {
    "code": "PRIOR_FY_ASSESSOR",
@@ -310,16 +310,6 @@
    "code": "ZONING_SLIVER",
    "severity": "info",
    "text": "Minor overlap(s) under 1% of parcel area with SR2; likely a mapping artefact, reviewer to confirm."
-  },
-  {
-   "code": "LOCAL_PATHWAY_SIZE_NEWTON-CONDITIONAL-1200",
-   "severity": "info",
-   "text": "Proposed size is within the 1,200 sq ft size limit of 'Newton conditional pathway (certain internal and detached ADUs)' (Conditional pathway (qualifying conditions not yet encoded)). Size is one of several conditions; others are unverified or not encoded."
-  },
-  {
-   "code": "LOCAL_PATHWAY_SIZE_NEWTON-SP-1500",
-   "severity": "info",
-   "text": "Proposed size is within the 1,500 sq ft size limit of 'Newton special permit pathway (detached ADUs)' (Special permit (discretionary)). Size is one of several conditions; others are unverified or not encoded."
   }
  ],
  "missing": [
@@ -329,8 +319,8 @@
  "zoning": {
   "source_id": "newton_zoning",
   "vintage": null,
-  "vintage_note": "Newton's Zoning service publishes no edit date and sampled features have LastEdit null; data vintage unknown. Confirm against the official zoning map.",
-  "retrieved_at": "2026-12-06T00:05:39+00:00",
+  "vintage_note": "Newton's zoning map service publishes no edit date, and the sampled features carry no last-edited date, so the data vintage is unknown. Confirm against the official zoning map.",
+  "retrieved_at": "2026-12-06T01:47:36+00:00",
   "query_urls": [
    "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/5/query (POST, parcel polygon intersects)",
    "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/2/query (POST, parcel polygon intersects)",
@@ -456,25 +446,31 @@
    "ruleset_id": "MA-STATE-ADU",
    "jurisdiction": "MA",
    "level": "state",
-   "version": "2026-12-05.1",
+   "version": "2026-12-06.1",
    "effective_date": null,
    "status": "source_supported_unreconciled",
    "approved_for_release": false,
    "verification": {
-    "researched_by": "owner research relayed 2026-12-05",
+    "researched_by": "owner research relayed 2026-12-05 and 2026-12-06",
     "reviewed_by": null,
     "reviewed_at": null,
-    "notes": "Provisions below are source-supported research, not a reconciled legal ruleset. BuildCheck could not fetch the regulation text (mass.gov refuses automated access)."
+    "notes": "Source-supported research, not a reconciled legal ruleset and not professional approval. BuildCheck could not fetch the regulation text (mass.gov refuses automated access; the Cornell LII host is outside this environment's network)."
    },
    "citations": [
     {
      "id": "760CMR71",
      "source_id": "ma_adu",
      "label": "760 CMR 71.00 (regulation landing page and text)",
-     "url": "https://www.mass.gov/doc/760-cmr-71-protected-use-accessory-dwelling-units/download"
+     "url": "https://www.mass.gov/regulations/760-CMR-7100-protected-use-accessory-dwelling-units"
     },
     {
-     "id": "760CMR71-03-LII",
+     "id": "760CMR71-02",
+     "source_id": "ma_adu",
+     "label": "760 CMR 71.02 Definitions (secondary reference, Cornell LII)",
+     "url": "https://www.law.cornell.edu/regulations/massachusetts/760-CMR-71-02"
+    },
+    {
+     "id": "760CMR71-03",
      "source_id": "ma_adu",
      "label": "760 CMR 71.03 (secondary reference, Cornell LII)",
      "url": "https://www.law.cornell.edu/regulations/massachusetts/760-CMR-71-03"
@@ -483,12 +479,12 @@
    "requirements": [
     {
      "id": "owner_occupancy_restricted",
-     "citation": "760CMR71",
+     "citation": "760CMR71-03",
      "text": "State law restricts municipalities from imposing owner-occupancy requirements on protected-use ADUs."
     },
     {
      "id": "parking_restricted",
-     "citation": "760CMR71",
+     "citation": "760CMR71-03",
      "text": "State law restricts parking requirements for protected-use ADUs."
     },
     {
@@ -502,15 +498,15 @@
    "ruleset_id": "NEWTON-ADU",
    "jurisdiction": "NEWTON",
    "level": "municipal",
-   "version": "2026-12-05.1",
+   "version": "2026-12-06.1",
    "effective_date": null,
    "status": "source_supported_unreconciled",
    "approved_for_release": false,
    "verification": {
-    "researched_by": "owner research relayed 2026-12-05",
+    "researched_by": "owner research relayed 2026-12-05 and 2026-12-06",
     "reviewed_by": null,
     "reviewed_at": null,
-    "notes": "Source-supported research only. The complete current ordinance, amendments and exceptions have not been reconciled. Conditions for the 1,200 and 1,500 sq ft pathways are not yet encoded."
+    "notes": "Source-supported research only; not professional approval. The complete current ordinance, amendments and exceptions have not been reconciled. Qualifying conditions for the conditional (up to 1,200 sq ft) and special-permit (up to 1,500 sq ft) pathways are not encoded, so those pathways are suppressed from customer reports."
    },
    "citations": [
     {
@@ -518,6 +514,12 @@
      "source_id": "newton_zo_671",
      "label": "Newton Zoning Ordinance Ch. 30, Sec. 6.7.1",
      "url": "https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=135"
+    },
+    {
+     "id": "NZO-6.7.1-P136",
+     "source_id": "newton_zo_671",
+     "label": "Newton Zoning Ordinance Ch. 30, Sec. 6.7.1 (p. 136)",
+     "url": "https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=136"
     },
     {
      "id": "NEWTON-ADU-GUIDE",
@@ -548,12 +550,14 @@
  "pathways": [
   {
    "ruleset_id": "MA-STATE-ADU",
-   "ruleset_version": "2026-12-05.1",
+   "ruleset_version": "2026-12-06.1",
    "ruleset_status": "source_supported_unreconciled",
    "pathway_id": "MA-PROTECTED-USE",
    "name": "State protected-use ADU",
    "level": "state",
    "review": "Protected use under state law; some local regulation may still apply",
+   "customer_display": "full",
+   "suppression_reason": null,
    "project_type_covered": true,
    "size": {
     "type": "lesser_of",
@@ -567,15 +571,15 @@
    "conditions": [
     {
      "id": "district_qualifies",
-     "text": "State protections depend on the zoning district and applicable statutory conditions, not on the assessor's single-family property classification.",
-     "citation": "760CMR71",
+     "text": "State protections apply in a single-family residential zoning district: per the researched 760 CMR 71.02 definition, one where single-family dwellings are allowed by right or by special permit (not the assessor's property classification).",
+     "citation": "760CMR71-02",
      "status": "needs_review",
      "detail": "Official district(s): SR3. District classification for state protections has not been reviewed."
     },
     {
      "id": "regulatory_gfa",
      "text": "The size threshold uses the principal dwelling's regulatory gross floor area; assessor living area is not a substitute.",
-     "citation": "760CMR71",
+     "citation": "760CMR71-02",
      "status": "unknown",
      "detail": "principal GFA not supplied"
     }
@@ -583,28 +587,31 @@
    "exceptions": [
     {
      "id": "flood_aquifer_special_permit",
-     "text": "Floodplain and aquifer protection overlays can involve special permit pathways under specified conditions.",
-     "citation": "760CMR71",
-     "status": "triggered",
-     "detail": "AE (Special Flood Hazard Area), AE FLOODWAY (Special Flood Hazard Area)"
+     "text": "A municipality may require a special permit for ADUs in certain floodplain or aquifer protection overlay districts under specified conditions. A mapped FEMA flood zone or water-supply area does not by itself establish that a municipal zoning special permit is required; that depends on the municipality's own adopted overlay provisions, which BuildCheck has not verified.",
+     "citation": "760CMR71-03",
+     "kind": "mapped_exposure_only",
+     "status": "mapped_exposure",
+     "detail": "parcel intersects AE (Special Flood Hazard Area), AE FLOODWAY (Special Flood Hazard Area); whether a municipal overlay requirement applies has not been verified"
     }
    ],
    "citation": {
     "id": "760CMR71",
     "source_id": "ma_adu",
     "label": "760 CMR 71.00 (regulation landing page and text)",
-    "url": "https://www.mass.gov/doc/760-cmr-71-protected-use-accessory-dwelling-units/download"
+    "url": "https://www.mass.gov/regulations/760-CMR-7100-protected-use-accessory-dwelling-units"
    },
    "determination": "not_determined"
   },
   {
    "ruleset_id": "NEWTON-ADU",
-   "ruleset_version": "2026-12-05.1",
+   "ruleset_version": "2026-12-06.1",
    "ruleset_status": "source_supported_unreconciled",
    "pathway_id": "NEWTON-STANDARD",
    "name": "Newton standard local ADU pathway",
    "level": "municipal",
    "review": "Standard local pathway (review type to be confirmed against Sec. 6.7.1)",
+   "customer_display": "full",
+   "suppression_reason": null,
    "project_type_covered": true,
    "size": {
     "type": "lesser_of",
@@ -649,27 +656,29 @@
   },
   {
    "ruleset_id": "NEWTON-ADU",
-   "ruleset_version": "2026-12-05.1",
+   "ruleset_version": "2026-12-06.1",
    "ruleset_status": "source_supported_unreconciled",
    "pathway_id": "NEWTON-CONDITIONAL-1200",
    "name": "Newton conditional pathway (certain internal and detached ADUs)",
    "level": "municipal",
-   "review": "Conditional pathway (qualifying conditions not yet encoded)",
+   "review": "Conditional pathway (qualifying conditions not yet reconciled)",
+   "customer_display": "suppressed",
+   "suppression_reason": "qualifying conditions (including existing-structure conditions) not reconciled",
    "project_type_covered": true,
    "size": {
-    "type": "absolute",
+    "type": "lesser_of",
     "max_sqft": 1200,
-    "max_pct_principal_gfa": null,
-    "limit_sqft": 1200,
-    "result": "within",
-    "basis": "absolute cap",
-    "note": "Whether a share-of-principal-GFA limit also applies has not been reconciled."
+    "max_pct_principal_gfa": 50,
+    "limit_sqft": null,
+    "result": "not_compared",
+    "basis": "size comparison withheld: qualifying conditions (including existing-structure conditions) not reconciled",
+    "note": "Relayed research reports a 50% GFA limitation applies; the full conditions are not reconciled."
    },
    "conditions": [
     {
      "id": "qualifying_conditions",
-     "text": "Only certain internal and detached ADUs qualify; the qualifying conditions in Sec. 6.7.1 are not yet encoded.",
-     "citation": "NZO-6.7.1",
+     "text": "Certain detached ADUs between 1,000 and 1,200 sq ft must meet existing-structure conditions; the complete qualifying conditions in Sec. 6.7.1 are not yet reconciled.",
+     "citation": "NZO-6.7.1-P136",
      "status": "not_evaluated",
      "detail": "condition not yet encoded; requires review"
     },
@@ -690,29 +699,31 @@
    ],
    "exceptions": [],
    "citation": {
-    "id": "NZO-6.7.1",
+    "id": "NZO-6.7.1-P136",
     "source_id": "newton_zo_671",
-    "label": "Newton Zoning Ordinance Ch. 30, Sec. 6.7.1",
-    "url": "https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=135"
+    "label": "Newton Zoning Ordinance Ch. 30, Sec. 6.7.1 (p. 136)",
+    "url": "https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=136"
    },
    "determination": "not_determined"
   },
   {
    "ruleset_id": "NEWTON-ADU",
-   "ruleset_version": "2026-12-05.1",
+   "ruleset_version": "2026-12-06.1",
    "ruleset_status": "source_supported_unreconciled",
    "pathway_id": "NEWTON-SP-1500",
    "name": "Newton special permit pathway (detached ADUs)",
    "level": "municipal",
    "review": "Special permit (discretionary)",
+   "customer_display": "suppressed",
+   "suppression_reason": "special-permit findings and criteria not reconciled",
    "project_type_covered": true,
    "size": {
     "type": "absolute",
     "max_sqft": 1500,
     "max_pct_principal_gfa": null,
-    "limit_sqft": 1500,
-    "result": "within",
-    "basis": "absolute cap",
+    "limit_sqft": null,
+    "result": "not_compared",
+    "basis": "size comparison withheld: special-permit findings and criteria not reconciled",
     "note": "Whether a share-of-principal-GFA limit also applies has not been reconciled."
    },
    "conditions": [
@@ -764,7 +775,7 @@
   "Have the principal dwelling's gross floor area measured as defined in 760 CMR 71.00 (assessor living area is not the regulatory figure).",
   "Check the deed and any recorded restrictions, easements or condominium documents at the Middlesex South Registry of Deeds.",
   "For anything other than an internal conversion, confirm setbacks and lot coverage with a surveyor or architect.",
-  "Check the effective FEMA Flood Insurance Rate Map (FEMA Flood Map Service Center) and ask the city about floodplain ordinance requirements; an elevation certificate from a surveyor may be needed."
+  "Check the effective FEMA Flood Insurance Rate Map (FEMA Flood Map Service Center) and ask the city which floodplain provisions, if any, apply to the proposed location; a surveyor's elevation information may be requested."
  ],
  "resolution": {
   "status": "resolved",
@@ -896,8 +907,11 @@
    "publisher": "Executive Office of Housing and Livable Communities",
    "url": "https://www.mass.gov/regulations/760-CMR-7100-protected-use-accessory-dwelling-units",
    "document": "https://www.mass.gov/doc/760-cmr-71-protected-use-accessory-dwelling-units/download",
-   "secondary": "https://www.law.cornell.edu/regulations/massachusetts/760-CMR-71-03",
-   "status": "official regulation. Key provisions relayed by owner research 2026-12-05; BuildCheck could not fetch the text (mass.gov 403; cornell host not allowed).",
+   "secondary": [
+    "https://www.law.cornell.edu/regulations/massachusetts/760-CMR-71-02",
+    "https://www.law.cornell.edu/regulations/massachusetts/760-CMR-71-03"
+   ],
+   "status": "official regulation, dated 31 January 2025 (relayed). Key provisions relayed by owner research 2026-12-05 and 2026-12-06; BuildCheck could not fetch the text (mass.gov 403; Cornell LII host outside this environment's network).",
    "commercial_reuse": "not_applicable",
    "reuse_basis": "public law"
   },
@@ -962,7 +976,7 @@
    "name": "Newton Zoning Ordinance, Chapter 30, Section 6.7.1 (Accessory Dwelling Units)",
    "publisher": "City of Newton",
    "url": "https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=135",
-   "status": "official ordinance; provisions relayed by owner research 2026-12-05; complete current text, amendments and exceptions not yet reconciled",
+   "status": "official ordinance; provisions relayed by owner research 2026-12-05 and 2026-12-06 (incl. p.136: conditional-pathway 50% GFA limit and existing-structure conditions); complete current text, amendments and exceptions not yet reconciled",
    "commercial_reuse": "not_applicable",
    "reuse_basis": "public law"
   },
@@ -1041,12 +1055,590 @@
    }
   ]
  },
+ "lot_area": {
+  "assessor_sqft": 12558,
+  "mapped_sqft": 12542,
+  "difference_pct": -0.1,
+  "tolerance_pct": 5.0
+ },
+ "map": {
+  "window": [
+   -71.19234639546382,
+   42.31525434692331,
+   -71.18997967352617,
+   42.3159884610145
+  ],
+  "parcel": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      -71.19091,
+      42.315788
+     ],
+     [
+      -71.190941,
+      42.315713
+     ],
+     [
+      -71.19103,
+      42.315497
+     ],
+     [
+      -71.191035,
+      42.315484
+     ],
+     [
+      -71.191053,
+      42.315441
+     ],
+     [
+      -71.191055,
+      42.315435
+     ],
+     [
+      -71.191075,
+      42.31544
+     ],
+     [
+      -71.191232,
+      42.315477
+     ],
+     [
+      -71.191416,
+      42.31552
+     ],
+     [
+      -71.191412,
+      42.315531
+     ],
+     [
+      -71.191356,
+      42.315673
+     ],
+     [
+      -71.191353,
+      42.315679
+     ],
+     [
+      -71.191351,
+      42.315686
+     ],
+     [
+      -71.191346,
+      42.315699
+     ],
+     [
+      -71.191345,
+      42.315704
+     ],
+     [
+      -71.191342,
+      42.315711
+     ],
+     [
+      -71.191339,
+      42.315722
+     ],
+     [
+      -71.191337,
+      42.315728
+     ],
+     [
+      -71.191336,
+      42.315731
+     ],
+     [
+      -71.191335,
+      42.315737
+     ],
+     [
+      -71.191334,
+      42.31574
+     ],
+     [
+      -71.191333,
+      42.315745
+     ],
+     [
+      -71.191332,
+      42.315749
+     ],
+     [
+      -71.191329,
+      42.315762
+     ],
+     [
+      -71.191327,
+      42.315771
+     ],
+     [
+      -71.191326,
+      42.315775
+     ],
+     [
+      -71.191323,
+      42.315788
+     ],
+     [
+      -71.191323,
+      42.315794
+     ],
+     [
+      -71.191322,
+      42.315797
+     ],
+     [
+      -71.19132,
+      42.315808
+     ],
+     [
+      -71.19091,
+      42.315788
+     ]
+    ]
+   ]
+  },
+  "features": [
+   {
+    "layer": "zoning",
+    "code": "SR3",
+    "floodway": false,
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -71.191516,
+        42.315256
+       ],
+       [
+        -71.191501,
+        42.315306
+       ],
+       [
+        -71.191356,
+        42.315673
+       ],
+       [
+        -71.191335,
+        42.315737
+       ],
+       [
+        -71.19132,
+        42.315808
+       ],
+       [
+        -71.191316,
+        42.315865
+       ],
+       [
+        -71.191317,
+        42.31593
+       ],
+       [
+        -71.191326,
+        42.315988
+       ],
+       [
+        -71.190827,
+        42.315988
+       ],
+       [
+        -71.19113,
+        42.315254
+       ],
+       [
+        -71.191516,
+        42.315256
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "layer": "zoning",
+    "code": "SR2",
+    "floodway": false,
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -71.19113,
+        42.315254
+       ],
+       [
+        -71.190827,
+        42.315988
+       ],
+       [
+        -71.19029,
+        42.315988
+       ],
+       [
+        -71.190354,
+        42.315826
+       ],
+       [
+        -71.190455,
+        42.315546
+       ],
+       [
+        -71.190473,
+        42.315483
+       ],
+       [
+        -71.190494,
+        42.315394
+       ],
+       [
+        -71.190515,
+        42.315254
+       ],
+       [
+        -71.19113,
+        42.315254
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "layer": "fema_flood_zones",
+    "code": "AE (Special Flood Hazard Area)",
+    "floodway": false,
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -71.191342,
+        42.315988
+       ],
+       [
+        -71.191322,
+        42.315892
+       ],
+       [
+        -71.1913,
+        42.315845
+       ],
+       [
+        -71.191285,
+        42.315828
+       ],
+       [
+        -71.19127,
+        42.31582
+       ],
+       [
+        -71.191253,
+        42.315815
+       ],
+       [
+        -71.191223,
+        42.315812
+       ],
+       [
+        -71.191173,
+        42.315819
+       ],
+       [
+        -71.191078,
+        42.315845
+       ],
+       [
+        -71.191044,
+        42.315857
+       ],
+       [
+        -71.191019,
+        42.315871
+       ],
+       [
+        -71.191011,
+        42.315886
+       ],
+       [
+        -71.191016,
+        42.315935
+       ],
+       [
+        -71.191004,
+        42.315988
+       ],
+       [
+        -71.190883,
+        42.315988
+       ],
+       [
+        -71.190902,
+        42.315938
+       ],
+       [
+        -71.190943,
+        42.315764
+       ],
+       [
+        -71.190995,
+        42.315665
+       ],
+       [
+        -71.191028,
+        42.31561
+       ],
+       [
+        -71.19113,
+        42.315406
+       ],
+       [
+        -71.191218,
+        42.315281
+       ],
+       [
+        -71.191249,
+        42.315254
+       ],
+       [
+        -71.192346,
+        42.315254
+       ],
+       [
+        -71.192346,
+        42.315706
+       ],
+       [
+        -71.192324,
+        42.315703
+       ],
+       [
+        -71.192227,
+        42.31573
+       ],
+       [
+        -71.192215,
+        42.315729
+       ],
+       [
+        -71.192106,
+        42.315765
+       ],
+       [
+        -71.192054,
+        42.31577
+       ],
+       [
+        -71.191962,
+        42.315766
+       ],
+       [
+        -71.191926,
+        42.315769
+       ],
+       [
+        -71.191868,
+        42.315794
+       ],
+       [
+        -71.191802,
+        42.315837
+       ],
+       [
+        -71.191744,
+        42.315866
+       ],
+       [
+        -71.191723,
+        42.315872
+       ],
+       [
+        -71.191711,
+        42.31587
+       ],
+       [
+        -71.191709,
+        42.315862
+       ],
+       [
+        -71.191715,
+        42.315849
+       ],
+       [
+        -71.191743,
+        42.315811
+       ],
+       [
+        -71.191744,
+        42.3158
+       ],
+       [
+        -71.191733,
+        42.315784
+       ],
+       [
+        -71.191702,
+        42.315768
+       ],
+       [
+        -71.191629,
+        42.315749
+       ],
+       [
+        -71.191595,
+        42.315743
+       ],
+       [
+        -71.191562,
+        42.315747
+       ],
+       [
+        -71.191551,
+        42.315753
+       ],
+       [
+        -71.191546,
+        42.315762
+       ],
+       [
+        -71.191548,
+        42.315873
+       ],
+       [
+        -71.19157,
+        42.315926
+       ],
+       [
+        -71.191529,
+        42.315919
+       ],
+       [
+        -71.191479,
+        42.315906
+       ],
+       [
+        -71.191459,
+        42.315905
+       ],
+       [
+        -71.191451,
+        42.315911
+       ],
+       [
+        -71.191448,
+        42.315923
+       ],
+       [
+        -71.19145,
+        42.315988
+       ],
+       [
+        -71.191342,
+        42.315988
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "layer": "fema_flood_zones",
+    "code": "AE FLOODWAY (Special Flood Hazard Area)",
+    "floodway": true,
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -71.190716,
+        42.315932
+       ],
+       [
+        -71.190763,
+        42.315818
+       ],
+       [
+        -71.190817,
+        42.315711
+       ],
+       [
+        -71.190918,
+        42.315546
+       ],
+       [
+        -71.190965,
+        42.3154
+       ],
+       [
+        -71.190977,
+        42.315349
+       ],
+       [
+        -71.191014,
+        42.315254
+       ],
+       [
+        -71.191249,
+        42.315254
+       ],
+       [
+        -71.191218,
+        42.315281
+       ],
+       [
+        -71.19113,
+        42.315406
+       ],
+       [
+        -71.191028,
+        42.31561
+       ],
+       [
+        -71.190995,
+        42.315665
+       ],
+       [
+        -71.190943,
+        42.315764
+       ],
+       [
+        -71.190902,
+        42.315938
+       ],
+       [
+        -71.190883,
+        42.315988
+       ],
+       [
+        -71.190699,
+        42.315988
+       ],
+       [
+        -71.190716,
+        42.315932
+       ]
+      ]
+     ]
+    }
+   }
+  ],
+  "retrieved_at": "2026-12-06T01:47:36+00:00",
+  "sources": {
+   "parcel": "ma_parcels",
+   "zoning": "newton_zoning",
+   "village_center_overlay": "newton_zoning",
+   "local_historic_districts": "newton_zoning",
+   "city_floodplains": "newton_zoning",
+   "fema_flood_zones": "ma_nfhl",
+   "zone2_wellhead": "ma_zone2"
+  },
+  "note": "Only features that intersect the parcel were retrieved; surrounding parcels, streets and districts are not shown. Parcel lines are approximate assessor mapping, not a survey."
+ },
  "interpretation": {
   "provider": "template",
   "status": "ok",
   "errors": [],
   "evidence_version": "1.0",
-  "evidence_sha256": "d4f882032236010e30204ff2e0a3edb7cf6d06275b2f813aded33630cadaeb58",
+  "evidence_sha256": "a12f53a1ef84f36116794c18cf29a09582bd187cbc09282ff6cd0c06bebde205",
   "output": {
    "summary_points": [
     {
@@ -1058,7 +1650,7 @@
      ]
     },
     {
-     "text": "Mapped official zoning district(s): SR3 (100% of parcel), SR2 (boundary contact only, ~0% of parcel) (Newton's Zoning service publishes no edit date and sampled features have LastEdit null; data vintage unknown. Confirm against the official zoning map.).",
+     "text": "Mapped official zoning district(s): SR3 (100% of parcel), SR2 (boundary contact only, ~0% of parcel) (Newton's zoning map service publishes no edit date, and the sampled features carry no last-edited date, so the data vintage is unknown. Confirm against the official zoning map.).",
      "cites": [
       "F15"
      ]
@@ -1070,7 +1662,7 @@
      ]
     },
     {
-     "text": "Whether this zoning district is a 'single-family residential zoning district' for state ADU protections has not been reviewed by BuildCheck.",
+     "text": "Whether this zoning district is a 'single-family residential zoning district' for state ADU protections (a district where single-family homes are allowed by right or by special permit, per researched 760 CMR 71.02) has not been confirmed against the local use regulations.",
      "cites": [
       "I2"
      ]
@@ -1090,14 +1682,14 @@
      ]
     },
     {
-     "text": "Newton conditional pathway (certain internal and detached ADUs): the proposed 750 sq ft is within the 1,200 sq ft size figure computed for this pathway. This is a size comparison only; no determination has been made.",
+     "text": "Newton conditional pathway (certain internal and detached ADUs): no size comparison is made because this pathway's qualifying conditions have not been reconciled.",
      "cites": [
       "P3",
       "Q1"
      ]
     },
     {
-     "text": "Newton special permit pathway (detached ADUs): the proposed 750 sq ft is within the 1,500 sq ft size figure computed for this pathway. This is a size comparison only; no determination has been made.",
+     "text": "Newton special permit pathway (detached ADUs): no size comparison is made because this pathway's qualifying conditions have not been reconciled.",
      "cites": [
       "P4",
       "Q1"
@@ -1106,7 +1698,7 @@
    ],
    "questions_for_municipality": [
     {
-     "text": "Please confirm how this applies to the property: State protections depend on the zoning district and applicable statutory conditions, not on the assessor's single-family property classification. Status: needs review; Official district(s): SR3. District classification for state protections has not been reviewed.",
+     "text": "Please confirm how this applies to the property: State protections apply in a single-family residential zoning district: per the researched 760 CMR 71.02 definition, one where single-family dwellings are allowed by right or by special permit (not the assessor's property classification). Status: needs review; Official district(s): SR3. District classification for state protections has not been reviewed.",
      "cites": [
       "R1"
      ]
@@ -1118,7 +1710,7 @@
      ]
     },
     {
-     "text": "Please confirm how this applies to the property: Floodplain and aquifer protection overlays can involve special permit pathways under specified conditions. Status: triggered; AE (Special Flood Hazard Area), AE FLOODWAY (Special Flood Hazard Area).",
+     "text": "Please confirm how this applies to the property: A municipality may require a special permit for ADUs in certain floodplain or aquifer protection overlay districts under specified conditions. A mapped FEMA flood zone or water-supply area does not by itself establish that a municipal zoning special permit is required; that depends on the municipality's own adopted overlay provisions, which BuildCheck has not verified. Status: mapped exposure; parcel intersects AE (Special Flood Hazard Area), AE\u2026",
      "cites": [
       "R3"
      ]
@@ -1142,7 +1734,7 @@
      ]
     },
     {
-     "text": "Please confirm how this applies to the property: Only certain internal and detached ADUs qualify; the qualifying conditions in Sec. 6.7.1 are not yet encoded. Status: not evaluated; condition not yet encoded; requires review.",
+     "text": "Please confirm how this applies to the property: Certain detached ADUs between 1,000 and 1,200 sq ft must meet existing-structure conditions; the complete qualifying conditions in Sec. 6.7.1 are not yet reconciled. Status: not evaluated; condition not yet encoded; requires review.",
      "cites": [
       "R7"
      ]
@@ -1168,13 +1760,13 @@
      ]
     },
     {
-     "text": "MA-STATE-ADU v2026-12-05.1 is 'source_supported_unreconciled': source-supported research, not a reconciled ruleset. Reviewer must verify.",
+     "text": "MA-STATE-ADU v2026-12-06.1 is 'source_supported_unreconciled': source-supported research, not a reconciled ruleset. Reviewer must verify.",
      "cites": [
       "I4"
      ]
     },
     {
-     "text": "NEWTON-ADU v2026-12-05.1 is 'source_supported_unreconciled': source-supported research, not a reconciled ruleset. Reviewer must verify.",
+     "text": "NEWTON-ADU v2026-12-06.1 is 'source_supported_unreconciled': source-supported research, not a reconciled ruleset. Reviewer must verify.",
      "cites": [
       "I5"
      ]

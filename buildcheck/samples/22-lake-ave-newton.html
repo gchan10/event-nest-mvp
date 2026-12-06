@@ -3,309 +3,222 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BuildCheck ADU research: 22 Lake Ave, Newton</title>
+<title>ADU Property Assessment: 22 Lake Ave, Newton, MA</title>
 <style>
-  :root { --ink:#1d2433; --muted:#5b6475; --line:#dde2ea; --bg:#f6f7f9; --high:#b4361f; --warn:#9a6700; --info:#2b5fad; --block:#7a0f0f; }
+  @page { size: Letter; margin: 0.5in 0.55in 0.62in; }
+  :root { --ink:#17202e; --muted:#5a6475; --line:#dfe3ea; --soft:#f5f6f8; --accent:#1f4e5f; --flood:#2f6db5;
+          --hist:#8a6a2f; --amber:#8a5a00; --amberbg:#fdf6e7; --green:#2f6f4e; }
   * { box-sizing: border-box; }
-  body { font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); margin: 0; background: #fff; }
-  main { max-width: 900px; margin: 0 auto; padding: 32px 24px 64px; }
-  h1 { font-size: 26px; margin: 0 0 4px; } h2 { font-size: 18px; margin: 32px 0 8px; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
-  .sub { color: var(--muted); margin: 0 0 16px; }
-  .banner { border: 2px solid var(--block); background: #fdf1f0; padding: 10px 14px; border-radius: 6px; font-weight: 600; margin: 16px 0; }
-  .banner.ok { border-color: #2f6f3e; background: #eef7f0; }
-  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
-  th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--line); }
-  th { background: var(--bg); font-weight: 600; }
-  .muted { color: var(--muted); } .small { font-size: 12px; }
-  .unknown { color: var(--warn); font-style: italic; } .conflict { color: var(--high); font-weight: 600; }
-  .sev { display: inline-block; min-width: 64px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
-  .sev-blocker { color: var(--block); } .sev-high { color: var(--high); } .sev-warning { color: var(--warn); } .sev-info { color: var(--info); }
-  ul.issues { list-style: none; padding: 0; } ul.issues li { padding: 6px 0; border-bottom: 1px solid var(--line); }
-  .kv { display: grid; grid-template-columns: 220px 1fr; gap: 4px 12px; }
-  .src { font-size: 11.5px; color: var(--muted); word-break: break-all; }
-  code { font-size: 12px; background: var(--bg); padding: 1px 4px; border-radius: 3px; }
-  .tag { font-size: 11px; padding: 1px 6px; border-radius: 10px; background: #fff3d6; color: var(--warn); font-weight: 600; }
-  .tag.ok { background: #e6f2e9; color: #2f6f3e; }
-  @media print { main { padding: 0; } h2 { break-after: avoid; } tr, li { break-inside: avoid; } }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: var(--ink); background: #e9ecf0;
+         font: 10.2pt/1.42 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .page { background: #fff; max-width: 8.5in; margin: 18px auto; padding: 0.45in 0.5in; }
+  @media print { body { background: #fff; } .page { margin: 0; padding: 0; max-width: none; break-after: page; }
+                 .page:last-child { break-after: auto; } .keep { break-inside: avoid; } }
+  h1 { font-size: 21pt; line-height: 1.15; margin: 2px 0 4px; letter-spacing: -.01em; }
+  h2 { font-size: 13.5pt; margin: 0 0 8px; color: var(--accent); letter-spacing: -.005em; }
+  h3 { font-size: 10.5pt; margin: 12px 0 5px; }
+  p { margin: 0 0 6px; }
+  a { color: var(--accent); }
+  .eyebrow { font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .topbar { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--accent);
+            padding-bottom: 6px; margin-bottom: 12px; }
+  .chip { display: inline-block; font-size: 7.6pt; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+          padding: 2px 7px; border-radius: 10px; background: var(--amberbg); color: var(--amber); border: 1px solid #ecd9a8; }
+  .chip.ok { background: #e8f3ec; color: var(--green); border-color: #bcd9c7; }
+  .project { color: var(--muted); font-size: 9.6pt; margin-bottom: 12px; }
+  .project b { color: var(--ink); font-weight: 600; }
+  .headline { border-left: 5px solid var(--accent); background: var(--soft); padding: 11px 14px; margin: 0 0 12px; }
+  .headline.flood { border-color: var(--flood); background: #eef4fb; }
+  .headline.historic { border-color: var(--hist); background: #f8f3ea; }
+  .headline.incomplete { border-color: var(--amber); background: var(--amberbg); }
+  .headline .t { font-size: 13.2pt; font-weight: 700; line-height: 1.25; margin-bottom: 5px; }
+  .headline .why { margin-top: 6px; } .headline .why b { color: var(--accent); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .lists { grid-template-columns: 1fr 1fr 1.2fr; font-size: 9.1pt; }
+  .box { border: 1px solid var(--line); border-radius: 6px; padding: 9px 11px; }
+  .box h3 { margin-top: 0; font-size: 9.6pt; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  ul.tight { margin: 0; padding-left: 15px; } ul.tight li { margin: 0 0 4px; }
+  ol.steps { margin: 0; padding-left: 18px; } ol.steps li { margin: 0 0 6px; }
+  .kv { display: grid; grid-template-columns: 112px 1fr; gap: 3px 10px; font-size: 9.6pt; }
+  .kv div:nth-child(odd) { color: var(--muted); }
+  .col-confirmed h3 { color: var(--green); } .col-constraints h3 { color: var(--flood); } .col-open h3 { color: var(--amber); }
+  .small { font-size: 8.4pt; color: var(--muted); }
+  .disclaimer { margin-top: 12px; font-size: 8.2pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; }
+  .map { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 4px; font-size: 8.6pt; }
+  .legend span.sw { display: inline-block; width: 18px; height: 11px; vertical-align: -1px; margin-right: 5px; border: 1.2px solid; }
+  .bar { display: flex; height: 26px; border-radius: 3px; overflow: hidden; border: 1px solid #b9c7d8; margin: 6px 0 4px; }
+  .bar div { display: flex; align-items: center; justify-content: center; font-size: 8.6pt; font-weight: 700; color: #fff; white-space: nowrap; }
+  .seg-ae { background: #9fc2e7; color: #0f2c4f !important; }
+  .seg-fw { background: repeating-linear-gradient(45deg, #1d4f8f 0 3px, #5d8fcc 3px 7px); }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th, td { text-align: left; vertical-align: top; padding: 5px 7px; border-bottom: 1px solid var(--line); }
+  th { background: var(--soft); font-weight: 600; font-size: 8.4pt; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .badge { display: inline-block; font-size: 7.4pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+           padding: 1px 6px; border-radius: 9px; white-space: nowrap; }
+  .b-researched { background: #e7eef8; color: #24508a; } .b-confirm { background: var(--amberbg); color: var(--amber); }
+  .b-calculated { background: #e8f3ec; color: var(--green); } .b-indicative, .b-needs_input { background: var(--amberbg); color: var(--amber); }
+  .explain { background: var(--soft); border-radius: 6px; padding: 9px 12px; margin: 0 0 10px; }
+  .dept { border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; margin-bottom: 6px; font-size: 9.4pt; }
+  #p4 .phase, #p4 ul.tight { font-size: 9.1pt; }
+  .dept .n { font-weight: 700; } .dept .r { font-size: 8.6pt; color: var(--muted); }
+  .dept ol { margin: 5px 0 0; padding-left: 18px; } .dept li { margin-bottom: 3px; }
+  .phase h3 { margin-top: 0; font-size: 9.4pt; } .phase { border-top: 3px solid var(--accent); padding-top: 6px; }
+  table.layers td { padding: 2px 5px; font-size: 8.4pt; }
+  .appendix { font-size: 8.6pt; } .appendix table { font-size: 7.9pt; } .appendix h2 { font-size: 12pt; }
+  .appendix h3 { font-size: 9.4pt; margin-top: 14px; } .url { word-break: break-all; color: var(--muted); }
+  .unavailable { border: 2px solid var(--amber); background: var(--amberbg); padding: 14px; border-radius: 6px; }
 </style>
 </head>
-<body><main>
-<h1>ADU public-record research</h1>
-<p class="sub">22 Lake Ave, Newton, Massachusetts · Report 72f000ad4551 · generated 2026-12-06T00:05:38+00:00 · engine 0.2.0</p>
+<body>
 
 
-<div class="banner">DRAFT, pending human review. Not for delivery to a customer.</div>
+<section class="page" id="p1">
+  <div class="topbar"><div class="eyebrow">BuildCheck · ADU Property Assessment</div>
+    <div><span class="chip">Sample · not yet professionally reviewed</span></div></div>
+  <h1>22 Lake Ave, Newton, MA</h1>
+  <div class="project">Proposed: <b>Internal ADU (created within the existing house)</b> · Size <b>600 sq ft</b> · Main house floor area <b>2,364 sq ft (copied from assessor records, which are not the regulatory measurement)</b> · Prepared December 6, 2026</div>
 
-
-<p><strong>What this is:</strong> a summary of public records about this property and the rules that may matter for an accessory dwelling unit (ADU). <strong>It is not a determination that an ADU is allowed or eligible</strong>, and it is not legal, engineering or permitting advice. Only the municipality can decide.</p>
-
-<h2>Project as submitted</h2>
-<div class="kv">
-  <div class="muted">Project type</div><div>internal</div>
-  <div class="muted">Proposed ADU size</div><div>600 sq ft</div>
-  <div class="muted">Principal dwelling GFA</div><div>2,364 sq ft <span class="muted">(source: assessor_record)</span></div>
-  <div class="muted">Parcel match</div><div>resolved <span class="muted">(exact address point inside one parcel with matching assessor address)</span></div>
-</div>
-
-
-
-
-<h2>Summary</h2>
-<p class="small muted">Drafted from the structured evidence in this report (template). Each point lists the evidence it relies on.</p>
-<ul><li>Address matched to an assessor parcel. Assessor parcel ID: 43034 0003; Assessor site address: 22 LAKE AVE  AUB (assessor village code AUB); Assessor fiscal year: 2026. <span class="muted small">[Assessor parcel ID; Assessor site address; Assessor fiscal year]</span></li><li>Mapped official zoning district(s): SR1 (100% of parcel) (Newton&#39;s Zoning service publishes no edit date and sampled features have LastEdit null; data vintage unknown. Confirm against the official zoning map.). <span class="muted small">[Official zoning district(s)]</span></li><li>Parcel intersects Local Historic District (exterior changes may need historic commission review): Auburndale (100% of parcel). <span class="muted small">[OVERLAY_LOCAL_HISTORIC_DISTRICTS]</span></li><li>Whether this zoning district is a &#39;single-family residential zoning district&#39; for state ADU protections has not been reviewed by BuildCheck. <span class="muted small">[DISTRICT_CLASSIFICATION_UNREVIEWED]</span></li><li>State protected-use ADU: the size comparison is unknown because required inputs are missing or unverified. <span class="muted small">[State protected-use ADU; Customer inputs]</span></li><li>Newton standard local ADU pathway: the size comparison is unknown because required inputs are missing or unverified. <span class="muted small">[Newton standard local ADU pathway; Customer inputs]</span></li><li>Newton conditional pathway (certain internal and detached ADUs): the proposed 600 sq ft is within the 1,200 sq ft size figure computed for this pathway. This is a size comparison only; no determination has been made. <span class="muted small">[Newton conditional pathway (certain internal and detached ADUs); Customer inputs]</span></li></ul>
-<h3>Questions to ask the municipality</h3>
-<ul><li>Please confirm how this applies to the property: State protections depend on the zoning district and applicable statutory conditions, not on the assessor&#39;s single-family property classification. Status: needs review; Official district(s): SR1. District classification for state protections has not been reviewed. <span class="muted small">[MA-STATE-ADU district_qualifies]</span></li><li>Please confirm how this applies to the property: Lawful occupancy requirements apply; lawful status of the existing dwelling is not available from public GIS data. Status: unknown; not available from the public datasets used. <span class="muted small">[NEWTON-ADU lawful_occupancy]</span></li><li>Please confirm how this applies to the property: Separate height and setback requirements apply. Status: not evaluated; site-specific; not determinable from public GIS data. <span class="muted small">[NEWTON-ADU height_setbacks]</span></li><li>Please confirm how this applies to the property: Historic structure and historic district requirements may apply. Status: triggered; parcel intersects: Auburndale. <span class="muted small">[NEWTON-ADU historic_structure]</span></li><li>Please confirm how this applies to the property: Only certain internal and detached ADUs qualify; the qualifying conditions in Sec. 6.7.1 are not yet encoded. Status: not evaluated; condition not yet encoded; requires review. <span class="muted small">[NEWTON-ADU qualifying_conditions]</span></li><li>Please confirm how this applies to the property: Requires a discretionary special permit; findings and conditions are not encoded. Status: not evaluated; condition not yet encoded; requires review. <span class="muted small">[NEWTON-ADU special_permit_findings]</span></li></ul>
-<h3>Caveats</h3>
-<ul><li>Existing accessory structures, setbacks, lot coverage, deed restrictions and utility capacity are not in the public datasets used. <span class="muted small">[Missing information]</span></li><li>MA-STATE-ADU v2026-12-05.1 is &#39;source_supported_unreconciled&#39;: source-supported research, not a reconciled ruleset. Reviewer must verify. <span class="muted small">[RULESET_UNRECONCILED_MA-STATE-ADU]</span></li><li>NEWTON-ADU v2026-12-05.1 is &#39;source_supported_unreconciled&#39;: source-supported research, not a reconciled ruleset. Reviewer must verify. <span class="muted small">[RULESET_UNRECONCILED_NEWTON-ADU]</span></li></ul>
-
-
-<h2>Potential issues to look into</h2>
-
-<ul class="issues">
-<li><span class="sev sev-high">high</span> Parcel intersects Local Historic District (exterior changes may need historic commission review): Auburndale (100% of parcel). <span class="muted small">[OVERLAY_LOCAL_HISTORIC_DISTRICTS]</span></li><li><span class="sev sev-high">high</span> Whether this zoning district is a &#39;single-family residential zoning district&#39; for state ADU protections has not been reviewed by BuildCheck. <span class="muted small">[DISTRICT_CLASSIFICATION_UNREVIEWED]</span></li><li><span class="sev sev-warning">warning</span> Zoning layer publishes no edit date; confirm district against the adopted zoning map. <span class="muted small">[ZONING_VINTAGE_UNKNOWN]</span></li><li><span class="sev sev-warning">warning</span> MA-STATE-ADU v2026-12-05.1 is &#39;source_supported_unreconciled&#39;: source-supported research, not a reconciled ruleset. Reviewer must verify. <span class="muted small">[RULESET_UNRECONCILED_MA-STATE-ADU]</span></li><li><span class="sev sev-warning">warning</span> NEWTON-ADU v2026-12-05.1 is &#39;source_supported_unreconciled&#39;: source-supported research, not a reconciled ruleset. Reviewer must verify. <span class="muted small">[RULESET_UNRECONCILED_NEWTON-ADU]</span></li><li><span class="sev sev-warning">warning</span> Principal GFA came from an assessor record, which is not regulatory gross floor area. Indicative only: within state size threshold (indicative threshold 900 sq ft). <span class="muted small">[GFA_FROM_ASSESSOR]</span></li><li><span class="sev sev-info">info</span> Assessor data is FY2026 (current is FY2027); recent changes may be missing. <span class="muted small">[PRIOR_FY_ASSESSOR]</span></li><li><span class="sev sev-info">info</span> Proposed size is within the 1,200 sq ft size limit of &#39;Newton conditional pathway (certain internal and detached ADUs)&#39; (Conditional pathway (qualifying conditions not yet encoded)). Size is one of several conditions; others are unverified or not encoded. <span class="muted small">[LOCAL_PATHWAY_SIZE_NEWTON-CONDITIONAL-1200]</span></li>
-</ul>
-
-
-
-<h2>State size screen (arithmetic only)</h2>
-<div class="kv">
-  <div class="muted">Result</div><div><span class="unknown">unknown</span></div>
-  <div class="muted">State size threshold</div><div><span class="unknown">unknown</span></div>
-  <div class="muted">Indicative only</div><div>within state size threshold (threshold 900 sq ft, from assessor area)</div>
-  <div class="muted">Eligibility</div><div>not determined</div>
-</div>
-<p class="small muted">Use regulatory gross floor area, not assessor living area. Local rules may be more permissive. Other conditions apply. Rule: <a href="https://www.mass.gov/regulations/760-cmr-7100-protected-use-accessory-dwelling-units">760 CMR 71.00</a>.</p>
-
-
-<h2>Property facts</h2>
-<table>
-<tr><th style="width:34%">Fact</th><th>Value</th><th style="width:28%">Source</th></tr>
-
-<tr>
-  <td>Assessor site address</td>
-  <td>22 LAKE AVE  AUB<div class="muted small">assessor village code AUB</div></td>
-  <td class="src">MassGIS · record 43034 0003 · retrieved 2026-12-06 · service edited 2026-11-27; assessor FY2026</td>
-</tr>
-
-<tr>
-  <td>Assessor parcel ID</td>
-  <td>43034 0003</td>
-  <td class="src">MassGIS · record 43034 0003 · retrieved 2026-12-06 · service edited 2026-11-27; assessor FY2026</td>
-</tr>
-
-<tr>
-  <td>MassGIS parcel LOC_ID</td>
-  <td>F_724821_2949676</td>
-  <td class="src">MassGIS · record 43034 0003 · retrieved 2026-12-06 · service edited 2026-11-27; assessor FY2026</td>
-</tr>
-
-<tr>
-  <td>Assessor use code</td>
-  <td>1010 Single Family Residential</td>
-  <td class="src">MassGIS · record 43034 0003 · retrieved 2026-12-06 · service edited 2026-11-27; assessor FY2026</td>
-</tr>
-
-<tr>
-  <td>Dwelling units (assessor)</td>
-  <td><span class="unknown">Unknown: units not recorded (0 or blank in assessor data)</span></td>
-  <td class="src">MassGIS · record 43034 0003 · retrieved 2026-12-06 · service edited 2026-11-27; assessor FY2026</td>
-</tr>
-
-<tr>
-  <td>Year built (assessor)</td>
-  <td>1929</td>
-  <td class="src">MassGIS · record 43034 0003 · retrieved 2026-12-06 · service edited 2026-11-27; assessor FY2026</td>
-</tr>
-
-<tr>
-  <td>Residential living area, sq ft (assessor RES_AREA)</td>
-  <td>2,364<div class="muted small">assessor living area; NOT regulatory gross floor area</div></td>
-  <td class="src">MassGIS · record 43034 0003 · retrieved 2026-12-06 · service edited 2026-11-27; assessor FY2026</td>
-</tr>
-
-<tr>
-  <td>Building area, sq ft (assessor BLD_AREA)</td>
-  <td>3,647<div class="muted small">assessor gross building area; definition differs from 760 CMR 71.00 GFA</div></td>
-  <td class="src">MassGIS · record 43034 0003 · retrieved 2026-12-06 · service edited 2026-11-27; assessor FY2026</td>
-</tr>
-
-<tr>
-  <td>Building style (assessor)</td>
-  <td>Colonial</td>
-  <td class="src">MassGIS · record 43034 0003 · retrieved 2026-12-06 · service edited 2026-11-27; assessor FY2026</td>
-</tr>
-
-<tr>
-  <td>Stories (assessor)</td>
-  <td>2.75</td>
-  <td class="src">MassGIS · record 43034 0003 · retrieved 2026-12-06 · service edited 2026-11-27; assessor FY2026</td>
-</tr>
-
-<tr>
-  <td>Lot size (assessor)</td>
-  <td>0.2548 acres (= 11,099 sq ft)<div class="muted small">assessor figure; not a survey</div></td>
-  <td class="src">MassGIS · record 43034 0003 · retrieved 2026-12-06 · service edited 2026-11-27; assessor FY2026</td>
-</tr>
-
-<tr>
-  <td>Zoning attribute in assessor record</td>
-  <td>SR1<div class="muted small">assessor attribute, informational only; official zoning layer governs</div></td>
-  <td class="src">MassGIS · record 43034 0003 · retrieved 2026-12-06 · service edited 2026-11-27; assessor FY2026</td>
-</tr>
-
-<tr>
-  <td>Assessor fiscal year</td>
-  <td>2026</td>
-  <td class="src">MassGIS · record 43034 0003 · retrieved 2026-12-06 · service edited 2026-11-27; assessor FY2026</td>
-</tr>
-
-<tr>
-  <td>Mapped parcel area, sq ft (GIS, approximate)</td>
-  <td>12,029<div class="muted small">computed from MassGIS parcel polygon; parcel maps are not survey-grade</div></td>
-  <td class="src">MassGIS · record F_724821_2949676 · retrieved 2026-12-06 · service edited 2026-11-27; assessor FY2026</td>
-</tr>
-
-<tr>
-  <td>Official zoning district(s)</td>
-  <td>SR1 (100% of parcel)<div class="muted small">Newton&#39;s Zoning service publishes no edit date and sampled features have LastEdit null; data vintage unknown. Confirm against the official zoning map.</div></td>
-  <td class="src">City of Newton GIS · record 4012 · retrieved 2026-12-06 · vintage unknown</td>
-</tr>
-
-<tr>
-  <td>Village Center Overlay District</td>
-  <td>none intersecting in published layer<div class="muted small">absence in a GIS layer is not a legal determination</div></td>
-  <td class="src">City of Newton GIS · retrieved 2026-12-06 · vintage unknown</td>
-</tr>
-
-<tr>
-  <td>Local Historic District (exterior changes may need historic commission review)</td>
-  <td>Auburndale (100% of parcel)</td>
-  <td class="src">City of Newton GIS · record 1 · retrieved 2026-12-06 · vintage unknown</td>
-</tr>
-
-<tr>
-  <td>City floodplain/stream buffer (floodplain ordinance may apply)</td>
-  <td>none intersecting in published layer<div class="muted small">absence in a GIS layer is not a legal determination</div></td>
-  <td class="src">City of Newton GIS · retrieved 2026-12-06 · vintage unknown</td>
-</tr>
-
-<tr>
-  <td>FEMA flood hazard zone (National Flood Hazard Layer)</td>
-  <td>none intersecting in published layer<div class="muted small">absence in a GIS layer is not a legal determination</div></td>
-  <td class="src">FEMA; hosted by MassGIS · retrieved 2026-12-06</td>
-</tr>
-
-<tr>
-  <td>MassDEP Zone II wellhead protection area (water supply; local aquifer protection rules may apply)</td>
-  <td>none intersecting in published layer<div class="muted small">absence in a GIS layer is not a legal determination</div></td>
-  <td class="src">MassDEP; hosted by MassGIS · retrieved 2026-12-06</td>
-</tr>
-
-</table>
-
-<h2>Rule pathways (size arithmetic and conditions only)</h2>
-<p class="small muted">Each pathway shows whether the proposed size fits that pathway's size limit and the status of its other conditions. No pathway result is a determination of eligibility.</p>
-
-<p><strong>MA-STATE-ADU</strong> v2026-12-05.1 · <span class="tag">source supported unreconciled</span>
-<br><span class="small muted">Provisions below are source-supported research, not a reconciled legal ruleset. BuildCheck could not fetch the regulation text (mass.gov refuses automated access).</span></p>
-
-
-<table>
-<tr><th style="width:24%">Pathway</th><th style="width:22%">Size</th><th>Conditions / exceptions</th></tr>
-
-<tr><td><strong>State protected-use ADU</strong><div class="small muted">Protected use under state law; some local regulation may still apply</div>
   
-  <div class="src"><a href="https://www.mass.gov/doc/760-cmr-71-protected-use-accessory-dwelling-units/download">760 CMR 71.00 (regulation landing page and text)</a></div></td>
-<td><span class="unknown">unknown</span>
-  <div class="small muted">principal GFA source &#39;assessor_record&#39; is not regulatory GFA; indicative only: within 900 sq ft</div></td>
-<td class="small"><ul style="margin:0;padding-left:16px"><li><strong>needs review</strong>: State protections depend on the zoning district and applicable statutory conditions, not on the assessor&#39;s single-family property classification. <span class="muted">(Official district(s): SR1. District classification for state protections has not been reviewed.)</span></li><li><strong>not regulatory</strong>: The size threshold uses the principal dwelling&#39;s regulatory gross floor area; assessor living area is not a substitute. <span class="muted">(GFA source &#39;assessor_record&#39; is not regulatory GFA)</span></li>
-<li><strong>not triggered in published data</strong>: Floodplain and aquifer protection overlays can involve special permit pathways under specified conditions.</li></ul></td></tr>
+  <div class="headline historic keep">
+    <div class="eyebrow">Most important finding</div>
+    <div class="t">This property is in the Auburndale Local Historic District</div>
+    <p>The city&#39;s historic district map shows the lot inside the Auburndale Local Historic District (100.00% of the lot).</p>
+    <p class="why"><b>Why it matters.</b> Even an ADU built inside the existing house can involve exterior changes, such as a new entrance, egress windows, stairs or utility equipment. Exterior changes in a local historic district may need review by the historic district commission, so confirm the scope of review before design work.</p>
+  </div>
 
-</table>
+  <div class="grid2">
+    <div class="box"><h3>Property at a glance</h3>
+      <div class="kv">
+        <div>Zoning</div><div><b>SR1 (Single Residence 1)</b></div>
+        <div>Zoning source</div><div>City of Newton zoning map (GIS)</div>
+        <div>Year built</div><div>1929</div>
+        <div>Lot size</div><div>0.2548 acres (= 11,099 sq ft)</div>
+        <div>Mapped area</div><div>about 12,029 sq ft</div>
+      </div>
+    </div>
+    <div class="box"><h3>Your first three steps</h3>
+      <ol class="steps"><li>Ask the historic district commission which parts of your plan need review.</li><li>Confirm the zoning district and the ADU review process with Newton Planning &amp; Development Department.</li><li>Have the main house&#39;s gross floor area measured as the state regulation defines it.</li></ol>
+    </div>
+  </div>
 
-<ul class="small"><li>State law restricts municipalities from imposing owner-occupancy requirements on protected-use ADUs. <span class="muted">[760CMR71, unverified research]</span></li><li>State law restricts parking requirements for protected-use ADUs. <span class="muted">[760CMR71, unverified research]</span></li><li>Municipalities may adopt local regulations that are more permissive than the state protections. <span class="muted">[760CMR71, unverified research]</span></li></ul>
-
-<p><strong>NEWTON-ADU</strong> v2026-12-05.1 · <span class="tag">source supported unreconciled</span>
-<br><span class="small muted">Source-supported research only. The complete current ordinance, amendments and exceptions have not been reconciled. Conditions for the 1,200 and 1,500 sq ft pathways are not yet encoded.</span></p>
-
-
-<table>
-<tr><th style="width:24%">Pathway</th><th style="width:22%">Size</th><th>Conditions / exceptions</th></tr>
-
-<tr><td><strong>Newton standard local ADU pathway</strong><div class="small muted">Standard local pathway (review type to be confirmed against Sec. 6.7.1)</div>
+  <div class="grid3 lists" style="margin-top:12px">
+    <div class="box col-confirmed"><h3>Confirmed in public records</h3><ul class="tight"><li>Address matched to one assessor parcel (parcel ID 43034 0003).</li><li>Official zoning map: SR1 (100.00% of the lot).</li><li>Assessor use: Single Family Residential; built 1929.</li></ul></div>
+    <div class="box col-constraints"><h3>Potential constraints</h3><ul class="tight"><li>Inside the Auburndale Local Historic District (100.00% of the lot).</li></ul></div>
+    <div class="box col-open"><h3>Open questions</h3><ul class="tight"><li>Lot area: the assessor records 11,099 sq ft but the mapped parcel outline measures about 12,029 sq ft (+8.4%). Neither is a survey; a recorded plan or survey settles it.</li><li>Whether SR1 counts as a “single-family residential zoning district” for the state ADU protections is not yet confirmed (see page 3).</li><li>The main house&#39;s gross floor area (regulatory definition) is needed to calculate your size limit.</li><li>Newton&#39;s zoning map data is undated; confirm the district against the adopted map.</li></ul></div>
+  </div>
   
-  <div class="src"><a href="https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=135">Newton Zoning Ordinance Ch. 30, Sec. 6.7.1</a></div></td>
-<td><span class="unknown">unknown</span>
-  <div class="small muted">principal GFA source &#39;assessor_record&#39; is not regulatory GFA; indicative only: within 1,000 sq ft</div></td>
-<td class="small"><ul style="margin:0;padding-left:16px"><li><strong>unknown</strong>: Lawful occupancy requirements apply; lawful status of the existing dwelling is not available from public GIS data. <span class="muted">(not available from the public datasets used)</span></li><li><strong>not evaluated</strong>: Separate height and setback requirements apply. <span class="muted">(site-specific; not determinable from public GIS data)</span></li><li><strong>triggered</strong>: Historic structure and historic district requirements may apply. <span class="muted">(parcel intersects: Auburndale)</span></li>
-</ul></td></tr>
+  <p class="disclaimer">This report summarizes public records and researched rules. It does not determine whether an ADU is allowed, is not legal, engineering or survey advice, and does not replace the city's review. Sources, record IDs and retrieval dates are in the Technical Appendix.</p>
+</section>
 
-<tr><td><strong>Newton conditional pathway (certain internal and detached ADUs)</strong><div class="small muted">Conditional pathway (qualifying conditions not yet encoded)</div>
+
+
+<section class="page" id="p2">
+  <div class="topbar"><div class="eyebrow">Property and site map</div><div class="small">22 Lake Ave, Newton, MA</div></div>
   
-  <div class="src"><a href="https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=135">Newton Zoning Ordinance Ch. 30, Sec. 6.7.1</a></div></td>
-<td>within 1,200 sq ft limit
-  <div class="small muted">absolute cap; Whether a share-of-principal-GFA limit also applies has not been reconciled.</div></td>
-<td class="small"><ul style="margin:0;padding-left:16px"><li><strong>not evaluated</strong>: Only certain internal and detached ADUs qualify; the qualifying conditions in Sec. 6.7.1 are not yet encoded. <span class="muted">(condition not yet encoded; requires review)</span></li><li><strong>unknown</strong>: Lawful occupancy requirements apply; lawful status of the existing dwelling is not available from public GIS data. <span class="muted">(not available from the public datasets used)</span></li><li><strong>triggered</strong>: Historic structure and historic district requirements may apply. <span class="muted">(parcel intersects: Auburndale)</span></li>
-</ul></td></tr>
+  <div class="map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 267" width="100%" role="img" aria-label="Site map: parcel outline with mapped zoning and overlay features"><defs><pattern id="hatch-floodway" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#5d8fcc"/><line x1="0" y1="0" x2="0" y2="7" stroke="#1d4f8f" stroke-width="3"/></pattern></defs><rect width="640" height="267" fill="#fbfbfa"/><path d="M207.9,266.8L241.8,186.7L247.1,167.5L251.1,142.6L253.8,106.2L254.0,64.3L251.9,36.5L246.9,-0.2L529.5,-0.2L601.2,38.6L605.0,42.2L606.5,46.1L606.5,50.0L605.2,53.6L498.5,266.8L207.9,266.8Z" fill="#eef1f5" fill-opacity="1" stroke="#8a94a6" stroke-width="1.2" fill-rule="evenodd"/><path d="M0.0,266.8L0.0,-0.2L639.9,-0.2L639.9,266.8L0.0,266.8Z" fill="#ead9b8" fill-opacity="0.45" stroke="#8a6a2f" stroke-width="1.2" stroke-dasharray="7 3" fill-rule="evenodd"/><path d="M331.9,92.0L390.2,118.0L353.1,202.3L333.5,193.1L311.2,182.8L283.4,169.6L249.8,153.9L250.3,150.0L251.1,142.6L251.9,135.4L252.4,128.0L253.0,120.8L253.5,113.4L253.8,106.2L253.8,97.0L254.0,90.2L254.0,83.5L254.3,76.4L254.0,66.4L254.0,64.3L323.9,89.2L325.0,89.5L331.9,92.0Z" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/><path d="M331.9,92.0L390.2,118.0L353.1,202.3L333.5,193.1L311.2,182.8L283.4,169.6L249.8,153.9L250.3,150.0L251.1,142.6L251.9,135.4L252.4,128.0L253.0,120.8L253.5,113.4L253.8,106.2L253.8,97.0L254.0,90.2L254.0,83.5L254.3,76.4L254.0,66.4L254.0,64.3L323.9,89.2L325.0,89.5L331.9,92.0Z" fill="none" stroke="#111827" stroke-width="2.6" stroke-linejoin="round"/><text x="411" y="124" font-size="13" font-family="Helvetica, Arial, sans-serif" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#fbfbfa" stroke-width="3">SR1</text><g font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#111827"><rect x="14" y="235" width="109" height="26" fill="#ffffff" fill-opacity=".85"/><line x1="20" y1="249" x2="116.6" y2="249" stroke="#111827" stroke-width="2"/><line x1="20" y1="244" x2="20" y2="252" stroke="#111827" stroke-width="2"/><line x1="116.6" y1="244" x2="116.6" y2="252" stroke="#111827" stroke-width="2"/><text x="20" y="243">30 m ≈ 98 ft</text></g><g transform="translate(614,26)"><path d="M0,-14 L7,8 L0,3 L-7,8 Z" fill="#111827"/><text y="22" text-anchor="middle" font-size="11" font-family="Helvetica, Arial, sans-serif">N</text></g></svg></div>
+  <div class="legend"><span><span class="sw" style="background:transparent;border-color:#111827;border-width:2.4px;"></span>Parcel outline (approximate assessor mapping, not a survey)</span><span><span class="sw" style="background:#eef1f5;border-color:#8a94a6;"></span>Zoning district (official layer)</span><span><span class="sw" style="background:#ead9b8;border-color:#8a6a2f;border-style:dashed;"></span>Local historic district</span></div>
+  <p class="small">Only features that intersect the parcel were retrieved; surrounding parcels, streets and districts are not shown. Parcel lines are approximate assessor mapping, not a survey. The mapped parcel area is not a measure of where, or how large, a building could be.
+  Map data retrieved December 6, 2026. Data: MassGIS (Bureau of Geographic Information); City of Newton GIS (full attribution in the appendix).</p>
+  
 
-<tr><td><strong>Newton special permit pathway (detached ADUs)</strong><div class="small muted">Special permit (discretionary)</div>
-  <div class="small conflict">Does not cover project type 'internal'</div>
-  <div class="src"><a href="https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=135">Newton Zoning Ordinance Ch. 30, Sec. 6.7.1</a></div></td>
-<td>within 1,500 sq ft limit
-  <div class="small muted">absolute cap; Whether a share-of-principal-GFA limit also applies has not been reconciled.</div></td>
-<td class="small"><ul style="margin:0;padding-left:16px"><li><strong>not evaluated</strong>: Requires a discretionary special permit; findings and conditions are not encoded. <span class="muted">(condition not yet encoded; requires review)</span></li><li><strong>unknown</strong>: Lawful occupancy requirements apply; lawful status of the existing dwelling is not available from public GIS data. <span class="muted">(not available from the public datasets used)</span></li><li><strong>triggered</strong>: Historic structure and historic district requirements may apply. <span class="muted">(parcel intersects: Auburndale)</span></li>
-</ul></td></tr>
+  
 
-</table>
+  <div class="grid2" style="margin-top:6px">
+  <div class="box keep"><h3>Lot area: two public figures</h3>
+    <div class="kv"><div>Assessor record</div><div><b>11,099 sq ft</b></div>
+    <div>Mapped outline</div><div><b>about 12,029 sq ft</b></div>
+    <div>Difference</div><div><b style="color:var(--amber)">+8.4%</b></div></div>
+    <p class="small" style="margin-top:5px">The two figures differ by more than 5%. BuildCheck does not treat either as authoritative: the assessor figure is a tax record and the mapped figure is measured from approximate parcel lines. A recorded plan or a survey establishes the lot&#39;s actual area and dimensions.</p></div>
+  <div class="box keep"><h3>Map layers checked (share of lot)</h3>
+    <table class="layers"><tr><td style="width:48%">Zoning district</td><td><b>SR1 100.00%</b></td></tr><tr><td style="width:48%">Village center overlay</td><td><span class="small">None mapped</span></td></tr><tr><td style="width:48%">Local historic districts</td><td><b>Auburndale 100.00%</b></td></tr><tr><td style="width:48%">City floodplain / stream buffer</td><td><span class="small">None mapped</span></td></tr><tr><td style="width:48%">FEMA flood zones</td><td><span class="small">None mapped</span></td></tr><tr><td style="width:48%">State Zone II water-supply areas</td><td><span class="small">None mapped</span></td></tr></table>
+    <p class="small" style="margin-top:4px">"None mapped" means the published layer showed nothing on this lot. It does not establish that no restriction applies.</p></div>
+  </div>
 
-<ul class="small"><li>Newton does not require additional parking for an ADU. <span class="muted">[NEWTON-ADU-GUIDE, unverified research]</span></li><li>Newton restricts short-term rental of ADUs. <span class="muted">[NEWTON-ADU-GUIDE, unverified research]</span></li><li>Separate height, setback, lawful occupancy, historic structure and other requirements apply. <span class="muted">[NZO-6.7.1, unverified research]</span></li></ul>
+  <p class="small" style="margin-top:6px">Zoning source: City of Newton zoning map (GIS). District names follow the city's naming; what each district permits has not been confirmed for this report.</p>
+</section>
 
 
-<h2>Missing information</h2>
-<ul><li>Existing accessory structures, setbacks, lot coverage, deed restrictions and utility capacity are not in the public datasets used.</li></ul>
+<section class="page" id="p3">
+  <div class="topbar"><div class="eyebrow">Project requirements</div><div class="small">22 Lake Ave, Newton, MA</div></div>
+  <div class="explain keep"><b>What "gross floor area" means here.</b> ADU size limits are measured against the main house's
+  gross floor area as the state regulation defines it. That is a regulatory measurement, not the "living area" on a tax bill
+  or listing. You have not supplied a regulatory figure yet. A designer or surveyor can measure it; plans from a past permit may also show it.</div>
 
-<h2>Suggested next steps with the municipality</h2>
-<ol><li>Confirm the zoning district and any overlays with the City of Newton Planning &amp; Development Department before design work.</li><li>Ask Newton Inspectional Services which permits (building, and any site plan review) an ADU of this type requires.</li><li>Have the principal dwelling&#39;s gross floor area measured as defined in 760 CMR 71.00 (assessor living area is not the regulatory figure).</li><li>Check the deed and any recorded restrictions, easements or condominium documents at the Middlesex South Registry of Deeds.</li><li>For anything other than an internal conversion, confirm setbacks and lot coverage with a surveyor or architect.</li><li>Contact the local historic district commission about review of new or altered structures before design work.</li></ol>
+  <h3>Size limits</h3>
+  <table class="keep"><tr><th style="width:22%">Rule</th><th style="width:28%">Formula</th><th>Your project</th></tr>
+  <tr><td><b>State protected-use ADU</b><div class="small"><a href="https://www.mass.gov/regulations/760-CMR-7100-protected-use-accessory-dwelling-units">760 CMR 71.00 (regulation landing page and text)</a></div></td><td>The lesser of 900 sq ft or 50% of the main house&#39;s gross floor area</td>
+  <td><span class="badge b-indicative">Indicative only</span> Rough indication only, using the assessor figure of 2,364 sq ft: 50% = 1,182 sq ft, so the figure would be 900 sq ft and your proposed 600 sq ft would be at or under it. Assessor area is not the regulatory measurement, so this is not your actual limit.</td></tr><tr><td><b>Newton standard ADU</b><div class="small"><a href="https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=135">Newton Zoning Ordinance Ch. 30, Sec. 6.7.1</a></div></td><td>The lesser of 1,000 sq ft or 50% of the main house&#39;s gross floor area</td>
+  <td><span class="badge b-indicative">Indicative only</span> Rough indication only, using the assessor figure of 2,364 sq ft: 50% = 1,182 sq ft, so the figure would be 1,000 sq ft and your proposed 600 sq ft would be at or under it. Assessor area is not the regulatory measurement, so this is not your actual limit.</td></tr>
+  </table>
+  <p class="small" style="margin-top:6px">Not compared: Newton conditional pathway (certain ADUs up to 1,200 sq ft). Their qualifying conditions have not yet been reconciled, so this report does not compare your project against them. Meeting a size figure alone would not show that a project qualifies.</p>
 
-<h2>Source ledger</h2>
-<table>
-<tr><th>Source</th><th>Reuse terms and attribution</th></tr>
+  <h3>Which districts the state protections cover</h3>
+  <p>State ADU protections apply in a single-family residential zoning district. As researched, the state regulation defines this to include any district where single-family homes are allowed by right or by special permit. That depends on what the district permits, not on how the assessor classifies the house. <span class="badge b-confirm">Confirm with city</span></p>
 
-<tr><td><strong>MassGIS address point geocoder (MASSGIS_POINTS_PRO)</strong><div class="src">MassGIS (Bureau of Geographic Information) · <a href="https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/MASSGIS_POINTS_PRO/GeocodeServer">https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/MASSGIS_POINTS_PRO/GeocodeServer</a><br>endpoint: https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/MASSGIS_POINTS_PRO/GeocodeServer/findAddressCandidates</div></td>
-<td class="small"><strong>commercial reuse: verified</strong><div class="muted">MassGIS general data policy (see ma_parcels); no service-specific restriction found in service metadata.</div><div class="muted">Attribution: Bureau of Geographic Information (MassGIS), Commonwealth of Massachusetts, Executive Office of Technology and Security Services</div></td></tr>
+  <h3>Other requirements</h3>
+  <table class="keep"><tr><th style="width:22%">Topic</th><th style="width:16%">Status</th><th>What we found</th></tr>
+  <tr><td><b>Parking</b></td><td><span class="badge b-researched">Researched</span></td><td>State law restricts parking requirements for protected-use ADUs. Newton&#39;s guidance states that no additional parking is required for an ADU.</td></tr><tr><td><b>Owner occupancy</b></td><td><span class="badge b-researched">Researched</span></td><td>State law restricts municipalities from requiring owner occupancy for protected-use ADUs.</td></tr><tr><td><b>Short-term rental</b></td><td><span class="badge b-researched">Researched</span></td><td>Newton restricts short-term rental of ADUs; confirm the exact restriction with the city.</td></tr><tr><td><b>Setbacks, height and lot coverage</b></td><td><span class="badge b-confirm">Confirm with city</span></td><td>Separate dimensional requirements apply. BuildCheck has not evaluated them; they depend on the ADU&#39;s location and design and are best checked by a surveyor or architect.</td></tr><tr><td><b>Historic review</b></td><td><span class="badge b-confirm">Confirm with city</span></td><td>The lot is in the Auburndale Local Historic District. Newton&#39;s ADU provisions note that historic district requirements may apply. Ask the commission which work needs review and how long review takes.</td></tr>
+  </table>
+  <p class="small" style="margin-top:6px"><b>Researched</b> means drawn from official sources by BuildCheck; no requirement in this report has yet been reviewed by a licensed professional. <b>Confirm with city</b> means the answer depends on local provisions or site details that BuildCheck has not verified.</p>
+</section>
 
-<tr><td><strong>760 CMR 71.00: Protected Use Accessory Dwelling Units</strong><div class="src">Executive Office of Housing and Livable Communities · <a href="https://www.mass.gov/regulations/760-CMR-7100-protected-use-accessory-dwelling-units">https://www.mass.gov/regulations/760-CMR-7100-protected-use-accessory-dwelling-units</a></div></td>
-<td class="small"><strong>commercial reuse: not applicable</strong><div class="muted">public law</div></td></tr>
 
-<tr><td><strong>FEMA National Flood Hazard Layer (MassGIS-hosted)</strong><div class="src">FEMA; hosted by MassGIS · <a href="https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer">https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer</a><br>endpoint: https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer/0</div></td>
-<td class="small"><strong>commercial reuse: verified</strong><div class="muted">Distributed by MassGIS under its general data policy (owner-verified); underlying data is FEMA federal flood data. Service-specific restriction: none found in metadata.</div><div class="muted">Attribution: Federal Emergency Management Agency; hosted by Bureau of Geographic Information (MassGIS), Commonwealth of Massachusetts, Executive Office of Technology and Security Services</div><div class="muted">Disclaimer: Effective FIRM panels and Letters of Map Change at the FEMA Flood Map Service Center are authoritative.</div></td></tr>
+<section class="page" id="p4">
+  <div class="topbar"><div class="eyebrow">Your action plan</div><div class="small">22 Lake Ave, Newton, MA</div></div>
+  <h3 style="margin-top:0">Who to contact, in this order</h3>
+  <div class="dept keep"><div class="n">1. Newton Planning &amp; Development Department</div><div class="r">Zoning district, ADU review process and which local ADU provisions apply · <a href="https://www.newtonma.gov/government/planning/zoning-and-development/zoning-updates/accessory-dwelling-units-adu">https://www.newtonma.gov/government/planning/zoning-and-development/zoning-updates/accessory-dwelling-units-adu</a></div>
+  <ol><li>Is 22 Lake Ave wholly in SR1? Is SR1 a district where single-family homes are allowed by right or by special permit (the state ADU definition)?</li><li>Which ADU review process applies to an internal ADU of about 600 sq ft on this lot?</li><li>Does historic district review run before or alongside zoning and building review?</li></ol></div><div class="dept keep"><div class="n">2. Newton Historical Commission / the commission for the local historic district</div><div class="r">Review of exterior changes in a local historic district (Planning staff can direct you) · <a href="https://www.newtonma.gov">https://www.newtonma.gov</a></div>
+  <ol><li>If the ADU is created entirely inside the house, does any part of the work still need review?</li><li>Which kinds of work on this property need commission review (for example new doors, windows, stairs, roof changes or utility equipment)?</li><li>What does an application require, and how long does review usually take?</li></ol></div><div class="dept keep"><div class="n">3. Newton Inspectional Services Department</div><div class="r">Building permits and construction requirements · <a href="https://www.newtonma.gov">https://www.newtonma.gov</a></div>
+  <ol><li>Which permits does an internal ADU need, and what drawings are required?</li></ol></div>
+  
 
-<tr><td><strong>Massachusetts Property Tax Parcels (MassGIS Level 3 parcels joined to assessor records)</strong><div class="src">MassGIS (Bureau of Geographic Information) · <a href="https://www.mass.gov/info-details/massgis-data-property-tax-parcels">https://www.mass.gov/info-details/massgis-data-property-tax-parcels</a><br>endpoint: https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0</div></td>
-<td class="small"><strong>commercial reuse: verified</strong><div class="muted">MassGIS general data policy permits redistribution and integration into commercial products, applications and derivative works, subject to service-specific restrictions.</div><div class="muted">Attribution: Bureau of Geographic Information (MassGIS), Commonwealth of Massachusetts, Executive Office of Technology and Security Services</div><div class="muted">Disclaimer: Assessor&#39;s parcel mapping is a representation of property boundaries, not an authoritative source. The authoritative record of property boundaries is recorded at the registries of deeds and a legally authoritative map of property boundaries can only be produced by a professional land surveyor. (ArcGIS item licenseInfo, retrieved 2026-12-05)</div></td></tr>
+  <div class="grid3" style="margin-top:8px">
+    <div class="phase"><h3>Before design</h3><ul class="tight"><li>Ask the historic district commission which parts of your plan need review.</li><li>Confirm the zoning district and the ADU review process with Newton Planning &amp; Development Department.</li><li>Have the main house&#39;s gross floor area measured as the state regulation defines it.</li><li>Locate the lot lines from a recorded plan or survey before siting the ADU.</li></ul></div>
+    <div class="phase"><h3>Before permit submission</h3><ul class="tight"><li>Have a designer check setbacks, height and lot coverage against the current ordinance.</li><li>Confirm which permits and drawings are required.</li><li>Submit any required historic review application.</li></ul></div>
+    <div class="phase"><h3>Before construction</h3><ul class="tight"><li>Obtain all permits and approvals in writing.</li><li>Check your deed and any recorded restrictions or easements for limits on building.</li></ul></div>
+  </div>
+  <h3>Documents to gather</h3>
+  <ul class="tight"><li>Deed and any recorded plan for the lot (registry of deeds)</li><li>Floor plans or a measurement of the main house&#39;s gross floor area (needed to calculate your size limit)</li><li>Any existing survey or certified plot plan</li><li>Records of past building permits for the house</li><li>Current photos of every side of the house (for historic review)</li></ul>
+  <p class="disclaimer">Department names and links are from the cities' public websites; contact details can change. BuildCheck is not affiliated with any municipality.</p>
+</section>
 
-<tr><td><strong>MassDEP Approved Wellhead Protection Areas (Zone II), MassGIS-hosted</strong><div class="src">MassDEP; hosted by MassGIS · <a href="https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/IWPA_Zone2/FeatureServer">https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/IWPA_Zone2/FeatureServer</a><br>endpoint: https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0</div></td>
-<td class="small"><strong>commercial reuse: verified</strong><div class="muted">Distributed by MassGIS under its general data policy (owner-verified); no service-specific restriction found in metadata.</div><div class="muted">Attribution: MassDEP; hosted by Bureau of Geographic Information (MassGIS), Commonwealth of Massachusetts, Executive Office of Technology and Security Services</div></td></tr>
 
-<tr><td><strong>Newton ADU guidance</strong><div class="src">City of Newton Planning · <a href="https://www.newtonma.gov/government/planning/zoning-and-development/zoning-updates/accessory-dwelling-units-adu">https://www.newtonma.gov/government/planning/zoning-and-development/zoning-updates/accessory-dwelling-units-adu</a></div></td>
-<td class="small"><strong>commercial reuse: not applicable</strong><div class="muted">public guidance</div></td></tr>
 
-<tr><td><strong>Newton Zoning Ordinance, Chapter 30, Section 6.7.1 (Accessory Dwelling Units)</strong><div class="src">City of Newton · <a href="https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=135">https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=135</a></div></td>
-<td class="small"><strong>commercial reuse: not applicable</strong><div class="muted">public law</div></td></tr>
+<section class="page appendix" id="appendix">
+  <div class="topbar"><div class="eyebrow">Technical appendix · evidence and sources</div><div class="small">Report bb5f40001027</div></div>
+  <h3 style="margin-top:0">A. Property facts and where each came from</h3>
+  <table><tr><th style="width:22%">Fact</th><th style="width:20%">Value</th><th style="width:18%">Source</th><th style="width:12%">Record ID</th><th style="width:12%">Retrieved (UTC)</th><th>Data currency / note</th></tr>
+  <tr><td>Assessor site address</td><td>22 LAKE AVE  AUB</td><td>MassGIS parcels and assessor records</td><td>43034 0003</td><td>2026-12-06 00:03</td><td>service edited 2026-11-27; assessor FY2026; assessor village code AUB</td></tr><tr><td>Assessor parcel ID</td><td>43034 0003</td><td>MassGIS parcels and assessor records</td><td>43034 0003</td><td>2026-12-06 00:03</td><td>service edited 2026-11-27; assessor FY2026</td></tr><tr><td>MassGIS parcel LOC_ID</td><td>F_724821_2949676</td><td>MassGIS parcels and assessor records</td><td>43034 0003</td><td>2026-12-06 00:03</td><td>service edited 2026-11-27; assessor FY2026</td></tr><tr><td>Assessor use code</td><td>1010 Single Family Residential</td><td>MassGIS parcels and assessor records</td><td>43034 0003</td><td>2026-12-06 00:03</td><td>service edited 2026-11-27; assessor FY2026</td></tr><tr><td>Dwelling units (assessor)</td><td>unknown</td><td>MassGIS parcels and assessor records</td><td>43034 0003</td><td>2026-12-06 00:03</td><td>service edited 2026-11-27; assessor FY2026; units not recorded (0 or blank in assessor data)</td></tr><tr><td>Year built (assessor)</td><td>1929</td><td>MassGIS parcels and assessor records</td><td>43034 0003</td><td>2026-12-06 00:03</td><td>service edited 2026-11-27; assessor FY2026</td></tr><tr><td>Residential living area, sq ft (assessor RES_AREA)</td><td>2364</td><td>MassGIS parcels and assessor records</td><td>43034 0003</td><td>2026-12-06 00:03</td><td>service edited 2026-11-27; assessor FY2026; assessor living area; NOT regulatory gross floor area</td></tr><tr><td>Building area, sq ft (assessor BLD_AREA)</td><td>3647</td><td>MassGIS parcels and assessor records</td><td>43034 0003</td><td>2026-12-06 00:03</td><td>service edited 2026-11-27; assessor FY2026; assessor gross building area; definition differs from 760 CMR 71.00 GFA</td></tr><tr><td>Building style (assessor)</td><td>Colonial</td><td>MassGIS parcels and assessor records</td><td>43034 0003</td><td>2026-12-06 00:03</td><td>service edited 2026-11-27; assessor FY2026</td></tr><tr><td>Stories (assessor)</td><td>2.75</td><td>MassGIS parcels and assessor records</td><td>43034 0003</td><td>2026-12-06 00:03</td><td>service edited 2026-11-27; assessor FY2026</td></tr><tr><td>Lot size (assessor)</td><td>0.2548 acres (= 11,099 sq ft)</td><td>MassGIS parcels and assessor records</td><td>43034 0003</td><td>2026-12-06 00:03</td><td>service edited 2026-11-27; assessor FY2026; assessor figure; not a survey</td></tr><tr><td>Zoning attribute in assessor record</td><td>SR1</td><td>MassGIS parcels and assessor records</td><td>43034 0003</td><td>2026-12-06 00:03</td><td>service edited 2026-11-27; assessor FY2026; assessor attribute, informational only; official zoning layer governs</td></tr><tr><td>Assessor fiscal year</td><td>2026</td><td>MassGIS parcels and assessor records</td><td>43034 0003</td><td>2026-12-06 00:03</td><td>service edited 2026-11-27; assessor FY2026</td></tr><tr><td>Mapped parcel area, sq ft (GIS, approximate)</td><td>12029</td><td>MassGIS parcels and assessor records</td><td>F_724821_2949676</td><td>2026-12-06 00:03</td><td>service edited 2026-11-27; assessor FY2026; computed from MassGIS parcel polygon; parcel maps are not survey-grade</td></tr><tr><td>Official zoning district(s)</td><td>SR1 (100% of parcel)</td><td>City of Newton GIS</td><td>4012</td><td>2026-12-06 01:47</td><td>unknown; Newton&#39;s zoning map service publishes no edit date, and the sampled features carry no last-edited date, so the data vintage is unknown. Confirm against the official zoning map.</td></tr><tr><td>Village Center Overlay District</td><td>none intersecting in published layer</td><td>City of Newton GIS</td><td>—</td><td>2026-12-06 01:47</td><td>unknown; absence in a GIS layer is not a legal determination</td></tr><tr><td>Local Historic District (exterior changes may need historic commission review)</td><td>Auburndale (100% of parcel)</td><td>City of Newton GIS</td><td>1</td><td>2026-12-06 01:47</td><td>unknown</td></tr><tr><td>City floodplain/stream buffer (floodplain ordinance may apply)</td><td>none intersecting in published layer</td><td>City of Newton GIS</td><td>—</td><td>2026-12-06 01:47</td><td>unknown; absence in a GIS layer is not a legal determination</td></tr><tr><td>FEMA flood hazard zone (National Flood Hazard Layer)</td><td>none intersecting in published layer</td><td>FEMA flood layer (MassGIS)</td><td>—</td><td>2026-12-06 01:47</td><td>absence in a GIS layer is not a legal determination</td></tr><tr><td>MassDEP Zone II wellhead protection area (water supply; local aquifer protection rules may apply)</td><td>none intersecting in published layer</td><td>MassDEP Zone II (MassGIS)</td><td>—</td><td>2026-12-06 01:47</td><td>absence in a GIS layer is not a legal determination</td></tr>
+  </table>
 
-<tr><td><strong>City of Newton Zoning (MapServer layer 5) and overlays</strong><div class="src">City of Newton GIS · <a href="https://www.newtonma.gov/government/information-technology/gis/gis-data-dictionary">https://www.newtonma.gov/government/information-technology/gis/gis-data-dictionary</a><br>endpoint: https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer</div></td>
-<td class="small"><strong>commercial reuse: pending</strong><div class="muted">Newton publishes open GIS data. Its GitHub README (fetched by BuildCheck 2026-12-05) states the data &#39;are subject to the Massachusetts public record law&#39; and are provided without warranty. No explicit commercial-reuse permission for the municipal service.</div><div class="muted">Attribution: City of Newton GIS</div></td></tr>
+  <h3>B. Rule sources and research status</h3>
+  <p><b>Massachusetts.</b> Researched from official sources; not yet reviewed by a licensed professional.
+  <br><a href="https://www.mass.gov/regulations/760-CMR-7100-protected-use-accessory-dwelling-units">760 CMR 71.00 (regulation landing page and text)</a><br><a href="https://www.law.cornell.edu/regulations/massachusetts/760-CMR-71-02">760 CMR 71.02 Definitions (secondary reference, Cornell LII)</a><br><a href="https://www.law.cornell.edu/regulations/massachusetts/760-CMR-71-03">760 CMR 71.03 (secondary reference, Cornell LII)</a>
+  </p><p><b>Newton.</b> Researched from official sources; not yet reviewed by a licensed professional.
+  <br><a href="https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=135">Newton Zoning Ordinance Ch. 30, Sec. 6.7.1</a><br><a href="https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=136">Newton Zoning Ordinance Ch. 30, Sec. 6.7.1 (p. 136)</a><br><a href="https://www.newtonma.gov/government/planning/zoning-and-development/zoning-updates/accessory-dwelling-units-adu">Newton ADU guidance</a>
+  </p>
 
-</table>
-<p class="small muted">Requests made for this report (9):</p>
-<table class="small">
-<tr><th>Retrieved (UTC)</th><th>Request</th><th>Status</th><th>SHA-256 (first 12)</th></tr>
-<tr><td>2026-12-06T00:03:55+00:00</td><td class="src">GET https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/MASSGIS_POINTS_PRO/GeocodeServer/findAddressCandidates?Address=22+LAKE+AVE&amp;City=Newton&amp;Region=MA&amp;outSR=4326&amp;outFields=Match_addr%2CAddr_type%2CScore%2CCity…</td><td>200</td><td><code>d7845bbdce9d</code></td></tr><tr><td>2026-12-06T00:03:55+00:00</td><td class="src">GET https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&amp;geometryType=esriGeometryPoint&amp;inSR=4326&amp;spatialRel=esriSpatialR…</td><td>200</td><td><code>e8c4104a48b7</code></td></tr><tr><td>2026-12-06T00:04:18+00:00</td><td class="src">GET https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0?f=json</td><td>200</td><td><code>dc3d6262222b</code></td></tr><tr><td>2026-12-06T00:03:56+00:00</td><td class="src">POST https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/5/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.2459889812918%2C+42.3419032227354%5D%2C+%5B-71.2457685603293%2C+42.3418297844853%5D%2C+%5B-71.245908928061…</td><td>200</td><td><code>088299e3a79e</code></td></tr><tr><td>2026-12-06T00:03:56+00:00</td><td class="src">POST https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/2/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.2459889812918%2C+42.3419032227354%5D%2C+%5B-71.2457685603293%2C+42.3418297844853%5D%2C+%5B-71.245908928061…</td><td>200</td><td><code>3cbf770661d3</code></td></tr><tr><td>2026-12-06T00:03:56+00:00</td><td class="src">POST https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/6/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.2459889812918%2C+42.3419032227354%5D%2C+%5B-71.2457685603293%2C+42.3418297844853%5D%2C+%5B-71.245908928061…</td><td>200</td><td><code>b15427dbe90f</code></td></tr><tr><td>2026-12-06T00:03:56+00:00</td><td class="src">POST https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/1/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.2459889812918%2C+42.3419032227354%5D%2C+%5B-71.2457685603293%2C+42.3418297844853%5D%2C+%5B-71.245908928061…</td><td>200</td><td><code>6d57617e6ae4</code></td></tr><tr><td>2026-12-06T00:03:57+00:00</td><td class="src">POST https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer/0/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.2459889812918%2C+42.3419032227354%5D%2C+%5B-71.24576856…</td><td>200</td><td><code>e7fff91cfcfc</code></td></tr><tr><td>2026-12-06T00:03:58+00:00</td><td class="src">POST https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.2459889812918%2C+42.3419032227354%5D%2C+%5B-71.2457685603293%2C+42.3418297844…</td><td>200</td><td><code>e7fff91cfcfc</code></td></tr>
-</table>
+  <h3>C. Data notes and unresolved conflicts</h3>
+  <ul class="tight"><li>Mapped parcel area (12,029 sq ft) differs from the assessor lot size (11,099 sq ft) by +8.4%. Neither figure is a survey; a recorded plan or survey is needed for an authoritative area.</li><li>The city&#39;s zoning map service publishes no edit date, so the district should be confirmed against the adopted zoning map.</li><li>The main house floor area supplied came from assessor records, which are not the regulatory measurement; size figures based on it are indicative only.</li><li>Assessor data is FY2026 (current is FY2027); recent changes may be missing.</li></ul>
 
-<h2>Limitations</h2>
-<ul><li>This is public-record research, not a legal opinion, engineering assessment, survey or permit decision.</li><li>BuildCheck does not determine eligibility or approve any project. Only the municipality can do that.</li><li>Assessor parcel maps represent property boundaries approximately and are not an authoritative boundary record (MassGIS); the registry of deeds and a licensed surveyor are authoritative.</li><li>Assessor living or building area is not the regulatory gross floor area used by 760 CMR 71.00.</li><li>Absence of an overlay or constraint in a GIS layer is not proof that none applies.</li><li>Rulesets marked other than &#39;approved&#39; are source-supported research that has not been reconciled with the complete current regulation or ordinance.</li><li>Data reflects the sources on the retrieval dates shown in the source ledger.</li></ul>
+  <h3>D. Limitations</h3>
+  <ul class="tight"><li>This is public-record research, not a legal opinion, engineering assessment, survey or permit decision.</li><li>BuildCheck does not determine eligibility or approve any project. Only the municipality can do that.</li><li>Assessor parcel maps represent property boundaries approximately and are not an authoritative boundary record (MassGIS); the registry of deeds and a licensed surveyor are authoritative.</li><li>Assessor living or building area is not the regulatory gross floor area used by 760 CMR 71.00.</li><li>Absence of an overlay or constraint in a GIS layer is not proof that none applies.</li><li>Rulesets marked other than &#39;approved&#39; are source-supported research that has not been reconciled with the complete current regulation or ordinance.</li><li>Data reflects the sources on the retrieval dates shown in the source ledger.</li></ul>
 
-<h2>Reviewer checklist</h2>
-<ul><li>☐ Parcel and address match confirmed on the MassGIS property viewer or assessor database.</li><li>☐ Zoning district(s) and overlays confirmed against the municipality&#39;s adopted zoning map.</li><li>☐ Each rule pathway, requirement and citation checked against current official text; unreconciled items labelled as such or removed.</li><li>☐ No statement implies approval, eligibility or a permit outcome.</li><li>☐ Each summary point, question and caveat is supported by the evidence it cites; nothing in the summary goes beyond the report body.</li><li>☐ Every property fact has a source or is marked unknown; at least three facts spot-checked against the source.</li><li>☐ Customer inputs (project type, sizes, GFA provenance) reflected correctly; missing-data items accurate.</li><li>☐ No unnecessary personal information (owner names, contact details) in the report.</li><li>☐ Review time recorded.</li></ul>
+  <h3>E. Method</h3>
+  <p>Overlap percentages are the share of the mapped parcel area covered by each feature, computed from the parcel polygon and the feature polygons returned by each source. Shares under 1% are treated as boundary contact, typically a mapping artefact. Areas use a local projection accurate to within about 1%. Percentages describe the parcel, not any proposed building footprint.</p>
 
-</main></body></html>
+  <h3>F. Data sources, attribution and disclaimers</h3>
+  <table><tr><th style="width:26%">Source</th><th style="width:30%">Attribution</th><th>Disclaimer / link</th></tr>
+  <tr><td>MassGIS address point geocoder (MASSGIS_POINTS_PRO)<div class="small">MassGIS (Bureau of Geographic Information)</div></td><td>Bureau of Geographic Information (MassGIS), Commonwealth of Massachusetts, Executive Office of Technology and Security Services</td><td><div class="url">https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/MASSGIS_POINTS_PRO/GeocodeServer</div></td></tr><tr><td>760 CMR 71.00: Protected Use Accessory Dwelling Units<div class="small">Executive Office of Housing and Livable Communities</div></td><td>—</td><td><div class="url">https://www.mass.gov/regulations/760-CMR-7100-protected-use-accessory-dwelling-units</div></td></tr><tr><td>FEMA National Flood Hazard Layer (MassGIS-hosted)<div class="small">FEMA; hosted by MassGIS</div></td><td>Federal Emergency Management Agency; hosted by Bureau of Geographic Information (MassGIS), Commonwealth of Massachusetts, Executive Office of Technology and Security Services</td><td>Effective FIRM panels and Letters of Map Change at the FEMA Flood Map Service Center are authoritative.<div class="url">https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer</div></td></tr><tr><td>Massachusetts Property Tax Parcels (MassGIS Level 3 parcels joined to assessor records)<div class="small">MassGIS (Bureau of Geographic Information)</div></td><td>Bureau of Geographic Information (MassGIS), Commonwealth of Massachusetts, Executive Office of Technology and Security Services</td><td>Assessor&#39;s parcel mapping is a representation of property boundaries, not an authoritative source. The authoritative record of property boundaries is recorded at the registries of deeds and a legally authoritative map of property boundaries can only be produced by a professional land surveyor. (ArcGIS item licenseInfo, retrieved 2026-12-05)<div class="url">https://www.mass.gov/info-details/massgis-data-property-tax-parcels</div></td></tr><tr><td>MassDEP Approved Wellhead Protection Areas (Zone II), MassGIS-hosted<div class="small">MassDEP; hosted by MassGIS</div></td><td>MassDEP; hosted by Bureau of Geographic Information (MassGIS), Commonwealth of Massachusetts, Executive Office of Technology and Security Services</td><td><div class="url">https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/IWPA_Zone2/FeatureServer</div></td></tr><tr><td>Newton ADU guidance<div class="small">City of Newton Planning</div></td><td>—</td><td><div class="url">https://www.newtonma.gov/government/planning/zoning-and-development/zoning-updates/accessory-dwelling-units-adu</div></td></tr><tr><td>Newton Zoning Ordinance, Chapter 30, Section 6.7.1 (Accessory Dwelling Units)<div class="small">City of Newton</div></td><td>—</td><td><div class="url">https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=135</div></td></tr><tr><td>City of Newton Zoning (MapServer layer 5) and overlays<div class="small">City of Newton GIS</div></td><td>City of Newton GIS</td><td><div class="url">https://www.newtonma.gov/government/information-technology/gis/gis-data-dictionary</div></td></tr>
+  </table>
+
+  <h3>G. Every data request made for this report</h3>
+  <table><tr><th style="width:4%">#</th><th style="width:7%">Method</th><th>Request</th><th style="width:15%">Retrieved (UTC)</th><th style="width:6%">Status</th><th style="width:12%">Response hash</th></tr>
+  <tr><td>1</td><td>GET</td><td class="url">https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/MASSGIS_POINTS_PRO/GeocodeServer/findAddressCandidates?Address=22+LAKE+AVE&amp;City=Newton… (full request in the JSON report)</td><td>2026-12-06 00:03:55</td><td>200</td><td class="url">d7845bbdce9d</td></tr><tr><td>2</td><td>GET</td><td class="url">https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.34… (full request in the JSON report)</td><td>2026-12-06 00:03:55</td><td>200</td><td class="url">e8c4104a48b7</td></tr><tr><td>3</td><td>GET</td><td class="url">https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0?f=json</td><td>2026-12-06 00:04:18</td><td>200</td><td class="url">dc3d6262222b</td></tr><tr><td>4</td><td>POST</td><td class="url">https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/5/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.2459889812918%2C+42.3419032227354%5D%… (full request in the JSON report)</td><td>2026-12-06 00:03:56</td><td>200</td><td class="url">088299e3a79e</td></tr><tr><td>5</td><td>POST</td><td class="url">https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/2/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.2459889812918%2C+42.3419032227354%5D%… (full request in the JSON report)</td><td>2026-12-06 00:03:56</td><td>200</td><td class="url">3cbf770661d3</td></tr><tr><td>6</td><td>POST</td><td class="url">https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/6/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.2459889812918%2C+42.3419032227354%5D%… (full request in the JSON report)</td><td>2026-12-06 00:03:56</td><td>200</td><td class="url">b15427dbe90f</td></tr><tr><td>7</td><td>POST</td><td class="url">https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/1/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.2459889812918%2C+42.3419032227354%5D%… (full request in the JSON report)</td><td>2026-12-06 00:03:56</td><td>200</td><td class="url">6d57617e6ae4</td></tr><tr><td>8</td><td>POST</td><td class="url">https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer/0/query?geometry=%7B%22rings%22%3A… (full request in the JSON report)</td><td>2026-12-06 00:03:57</td><td>200</td><td class="url">e7fff91cfcfc</td></tr><tr><td>9</td><td>POST</td><td class="url">https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.24598898… (full request in the JSON report)</td><td>2026-12-06 00:03:58</td><td>200</td><td class="url">e7fff91cfcfc</td></tr>
+  </table>
+</section>
+</body>
+</html>

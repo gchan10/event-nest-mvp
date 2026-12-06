@@ -6,12 +6,13 @@ from dataclasses import asdict
 from datetime import date, datetime, timezone
 
 from . import parcels as parcels_mod
-from . import rules, ruleset, zoning
+from . import rules, ruleset, sitemap, zoning
 from .address import AddressError, municipality_gate, split_assessor_street
 from .http import Fetcher, SourceError
 from .provenance import CONFLICT, KNOWN, Fact, load_sources
 
-ENGINE_VERSION = "0.2.0"
+ENGINE_VERSION = "0.3.0"
+LOT_AREA_TOLERANCE = 0.05  # mapped vs assessor lot area difference above this share is surfaced
 LAYER_STALE_DAYS = 400       # parcel service not edited for > this many days -> stale
 SOCRATA_STALE_DAYS = 365
 SINGLE_FAMILY_CODES = {"101", "1010"}
@@ -152,6 +153,14 @@ def research(address: str, municipality: str, project_type: str, proposed_gfa=No
             facts.append(Fact(key, label, value, status, "ma_parcels", parcel_q, retrieved,
                               rec.get("PROP_ID"), vintage, note, flags or []))
 
+    unit_cands = [c for c in res.candidates if c.get("type") == "Subaddress" and (c.get("city") or "").upper() == muni
+                  and res.point and round(c["x"], 6) == res.point["x"] and round(c["y"], 6) == res.point["y"]]
+    if unit_cands:
+        report["issues"].append({"code": "ADDRESS_UNIT_DESIGNATION", "severity": "warning",
+                                 "text": "State address-point records list a unit designation at this address ("
+                                         + "; ".join(sorted({str(c["match_addr"]) for c in unit_cands}))
+                                         + "). Confirm how many dwelling units already exist on the property."})
+    lot_sqft_assessor = None
     multi = len(res.records) > 1
     if multi:
         report["issues"].append({"code": "MULTI_RECORD_PARCEL", "severity": "high",
@@ -197,6 +206,9 @@ def research(address: str, municipality: str, project_type: str, proposed_gfa=No
         pfact("style" + sfx, "Building style (assessor)" + sfx, rec.get("STYLE"), rec)
         pfact("stories" + sfx, "Stories (assessor)" + sfx, rec.get("STORIES"), rec)
         lot, lu = rec.get("LOT_SIZE"), (rec.get("LOT_UNITS") or "").lower()
+        if lot and not multi:
+            lot_sqft_assessor = round(lot * SQFT_PER_ACRE) if lu.startswith("acre") else (
+                round(lot) if lu.startswith(("sq", "sf", "square")) else None)
         if lot and lu.startswith("acre"):
             pfact("lot_size" + sfx, "Lot size (assessor)" + sfx,
                   f"{lot:.4f} acres (= {round(lot * SQFT_PER_ACRE):,} sq ft)", rec,
@@ -215,6 +227,16 @@ def research(address: str, municipality: str, project_type: str, proposed_gfa=No
     facts.append(Fact("mapped_area", "Mapped parcel area, sq ft (GIS, approximate)", area_sqft, KNOWN,
                       "ma_parcels", parcel_q, retrieved, res.loc_id, vintage,
                       "computed from MassGIS parcel polygon; parcel maps are not survey-grade"))
+    report["lot_area"] = {"assessor_sqft": lot_sqft_assessor, "mapped_sqft": area_sqft, "difference_pct": None,
+                          "tolerance_pct": LOT_AREA_TOLERANCE * 100}
+    if lot_sqft_assessor:
+        diff = (area_sqft - lot_sqft_assessor) / lot_sqft_assessor
+        report["lot_area"]["difference_pct"] = round(diff * 100, 1)
+        if abs(diff) > LOT_AREA_TOLERANCE:
+            report["issues"].append({"code": "LOT_AREA_DISCREPANCY", "severity": "warning",
+                                     "text": f"Mapped parcel area ({area_sqft:,} sq ft) differs from the assessor lot "
+                                             f"size ({lot_sqft_assessor:,} sq ft) by {diff:+.1%}. Neither figure is a "
+                                             "survey; a recorded plan or survey is needed for an authoritative area."})
 
     # 3. Official zoning.
     try:
@@ -227,6 +249,9 @@ def research(address: str, municipality: str, project_type: str, proposed_gfa=No
                                   source_id=sources.get(f"{muni.lower()}_zoning", {}).get("id")))
         return _complete(report, muni, proposed_gfa, principal_gfa, principal_gfa_provenance, finish, None)
 
+    report["map"] = sitemap.build(pg, z.map_geoms, z.retrieved_at,
+                                  {"parcel": "ma_parcels", "zoning": z.source_id,
+                                   **{n: sp.source_id for n, sp in z.overlay_specs.items()}})
     zdict = {"source_id": z.source_id, "vintage": z.vintage, "vintage_note": z.vintage_note,
              "retrieved_at": z.retrieved_at, "query_urls": z.query_urls,
              "base": [asdict(h) for h in z.base], "overlays": {k: [asdict(h) for h in v] for k, v in z.overlays.items()},
@@ -315,14 +340,14 @@ def _complete(report, muni, proposed_gfa, principal_gfa, prov, finish, z):
                                  "text": f"Local ADU rules for {muni.title()} are not configured in BuildCheck; only "
                                          "state provisions are summarised. Local rules may be more permissive."})
     for rs in full:
-        if rs["status"] != "approved":
+        if rs["status"] not in ("approved", "not_configured"):
             what = ("no rule pathways are configured yet" if rs["status"] == "not_configured"
                     else "source-supported research, not a reconciled ruleset")
             report["issues"].append({"code": f"RULESET_UNRECONCILED_{rs['ruleset_id']}", "severity": "warning",
                                      "text": f"{rs['ruleset_id']} v{rs['version']} is '{rs['status']}': {what}. "
                                              "Reviewer must verify."})
     for pw in report["pathways"]:
-        if pw["level"] != "municipal" or not pw["project_type_covered"]:
+        if pw["level"] != "municipal" or not pw["project_type_covered"] or pw["customer_display"] != "full":
             continue
         sz = pw["size"]
         if sz["result"] == "within" and scr["size_screen"] in ("above_state_size_threshold", "unknown"):
@@ -347,14 +372,16 @@ def _complete(report, muni, proposed_gfa, principal_gfa, prov, finish, z):
                                          "may still allow it; requires local review."})
     report["issues"].append({"code": "DISTRICT_CLASSIFICATION_UNREVIEWED", "severity": "high",
                              "text": "Whether this zoning district is a 'single-family residential zoning district' "
-                                     "for state ADU protections has not been reviewed by BuildCheck."})
+                                     "for state ADU protections (a district where single-family homes are allowed by "
+                                     "right or by special permit, per researched 760 CMR 71.02) has not been "
+                                     "confirmed against the local use regulations."})
     report["missing"].append("Existing accessory structures, setbacks, lot coverage, deed restrictions and utility "
                              "capacity are not in the public datasets used.")
     report["next_steps"] = rules.NEXT_STEPS.get(muni, []) + rules.COMMON_STEPS
     if any(i["code"] in ("OVERLAY_FEMA_FLOOD_ZONES", "OVERLAY_CITY_FLOODPLAINS") for i in report["issues"]):
         report["next_steps"].append("Check the effective FEMA Flood Insurance Rate Map (FEMA Flood Map Service "
-                                    "Center) and ask the city about floodplain ordinance requirements; an "
-                                    "elevation certificate from a surveyor may be needed.")
+                                    "Center) and ask the city which floodplain provisions, if any, apply to the "
+                                    "proposed location; a surveyor's elevation information may be requested.")
     if "OVERLAY_LOCAL_HISTORIC_DISTRICTS" in {i["code"] for i in report["issues"]}:
         report["next_steps"].append("Contact the local historic district commission about review of new or "
                                     "altered structures before design work.")

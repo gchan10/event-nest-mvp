@@ -284,8 +284,8 @@ class Inputs(unittest.TestCase):
 class Rendering(unittest.TestCase):
     def test_html_has_guardrails(self):
         html = render_html(run("22 Lake Ave", "Newton", "internal", 600, 2364, "assessor_record"))
-        for s in ["DRAFT, pending human review", "Source ledger", "Limitations", "unverified research",
-                  "not a determination"]:
+        for s in ["not yet professionally reviewed", "Technical appendix", "Every data request made for this report",
+                  "Limitations", "does not determine whether an ADU is allowed"]:
             self.assertIn(s, html)
         text = re.sub(r"<[^>]+>", " ", html).lower()
         # No affirmative approval language.

@@ -50,6 +50,17 @@
 </div>
 {% if r.resolution and r.resolution.notes %}<ul class="small">{% for n in r.resolution.notes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
 
+{% set it = r.get('interpretation') %}
+{% if it and it.output %}
+<h2>Summary</h2>
+<p class="small muted">Drafted from the structured evidence in this report ({{ it.provider }}{% if it.status == 'fallback' %}; {{ it.attempted_provider }} output was rejected by validation and the deterministic template was used{% endif %}). Each point lists the evidence it relies on.</p>
+<ul>{% for p in it.output.summary_points %}<li>{{ p.text }} <span class="muted small">[{% for c in p.cites %}{{ it.cite_labels[c] }}{% if not loop.last %}; {% endif %}{% endfor %}]</span></li>{% endfor %}</ul>
+{% if it.output.questions_for_municipality %}<h3>Questions to ask the municipality</h3>
+<ul>{% for p in it.output.questions_for_municipality %}<li>{{ p.text }} <span class="muted small">[{% for c in p.cites %}{{ it.cite_labels[c] }}{% if not loop.last %}; {% endif %}{% endfor %}]</span></li>{% endfor %}</ul>{% endif %}
+{% if it.output.caveats %}<h3>Caveats</h3>
+<ul>{% for p in it.output.caveats %}<li>{{ p.text }} <span class="muted small">[{% for c in p.cites %}{{ it.cite_labels[c] }}{% if not loop.last %}; {% endif %}{% endfor %}]</span></li>{% endfor %}</ul>{% endif %}
+{% endif %}
+
 <h2>Potential issues to look into</h2>
 {% if r.issues %}
 <ul class="issues">

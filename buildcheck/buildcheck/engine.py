@@ -92,6 +92,13 @@ def research(address: str, municipality: str, project_type: str, proposed_gfa=No
         if report["resolution"]:
             used |= {"ma_address_locator", "ma_parcels"}
         report["sources"] = {k: sources[k] for k in sorted(used) if k in sources}
+        report["interpretation"] = None
+        if status in ("draft_pending_review", "incomplete"):
+            try:
+                report["interpretation"] = interpret(report)
+            except Exception as e:  # never block the evidence report on the summary layer
+                report["interpretation"] = {"provider": None, "status": "error", "errors": [f"{type(e).__name__}: {e}"],
+                                            "output": None}
         return report
 
     # 1. Input validation and the supported-town gate (server-side gate reuses this).
@@ -309,9 +316,11 @@ def _complete(report, muni, proposed_gfa, principal_gfa, prov, finish, z):
                                          "state provisions are summarised. Local rules may be more permissive."})
     for rs in full:
         if rs["status"] != "approved":
+            what = ("no rule pathways are configured yet" if rs["status"] == "not_configured"
+                    else "source-supported research, not a reconciled ruleset")
             report["issues"].append({"code": f"RULESET_UNRECONCILED_{rs['ruleset_id']}", "severity": "warning",
-                                     "text": f"{rs['ruleset_id']} v{rs['version']} is '{rs['status']}': source-supported "
-                                             "research, not a reconciled ruleset. Reviewer must verify."})
+                                     "text": f"{rs['ruleset_id']} v{rs['version']} is '{rs['status']}': {what}. "
+                                             "Reviewer must verify."})
     for pw in report["pathways"]:
         if pw["level"] != "municipal" or not pw["project_type_covered"]:
             continue
@@ -368,3 +377,4 @@ LIMITATIONS = [
 ]
 
 from .review import CHECKLIST as REVIEW_CHECKLIST  # noqa: E402
+from .interpret import interpret  # noqa: E402

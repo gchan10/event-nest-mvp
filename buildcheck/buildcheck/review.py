@@ -25,6 +25,8 @@ CHECKLIST = [
     {"id": "rules", "text": "Each rule pathway, requirement and citation checked against current official text; "
                             "unreconciled items labelled as such or removed."},
     {"id": "no_eligibility", "text": "No statement implies approval, eligibility or a permit outcome."},
+    {"id": "summary", "text": "Each summary point, question and caveat is supported by the evidence it cites; "
+                              "nothing in the summary goes beyond the report body."},
     {"id": "facts_sourced", "text": "Every property fact has a source or is marked unknown; at least three facts "
                                     "spot-checked against the source."},
     {"id": "inputs", "text": "Customer inputs (project type, sizes, GFA provenance) reflected correctly; "

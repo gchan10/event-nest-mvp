@@ -1,0 +1,67 @@
+{
+ "spatialReference": {
+  "wkid": 4326,
+  "latestWkid": 4326
+ },
+ "candidates": [
+  {
+   "address": "90 GORE STREET, CAMBRIDGE, MA, 02141",
+   "location": {
+    "x": -71.081880541092,
+    "y": 42.371842042719
+   },
+   "score": 100,
+   "attributes": {
+    "Score": 100,
+    "Match_addr": "90 GORE STREET, CAMBRIDGE, MA, 02141",
+    "Addr_type": "PointAddress",
+    "AddNum": "90",
+    "StPreDir": "",
+    "StName": "GORE",
+    "StType": "STREET",
+    "StDir": "",
+    "SubAddr": "",
+    "City": "CAMBRIDGE",
+    "Postal": "02141",
+    "totalDetailed": "PointAddress=1,Subaddress=1"
+   },
+   "extent": {
+    "xmin": -71.082880541092,
+    "ymin": 42.370834821381,
+    "xmax": -71.080880541092,
+    "ymax": 42.372849264284
+   }
+  },
+  {
+   "address": "90 GORE STREET, #1, CAMBRIDGE, MA, 02141",
+   "location": {
+    "x": -71.081880541092,
+    "y": 42.371842042719
+   },
+   "score": 100,
+   "attributes": {
+    "Score": 100,
+    "Match_addr": "90 GORE STREET, #1, CAMBRIDGE, MA, 02141",
+    "Addr_type": "Subaddress",
+    "AddNum": "90",
+    "StPreDir": "",
+    "StName": "GORE",
+    "StType": "STREET",
+    "StDir": "",
+    "SubAddr": "#1",
+    "City": "CAMBRIDGE",
+    "Postal": "02141"
+   },
+   "extent": {
+    "xmin": -71.082880541092,
+    "ymin": 42.370834821381,
+    "xmax": -71.080880541092,
+    "ymax": 42.372849264284
+   }
+  }
+ ],
+ "total": 2,
+ "start": 1,
+ "num": 2,
+ "nextStart": -1
+}

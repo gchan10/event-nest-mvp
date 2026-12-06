@@ -1,0 +1,14 @@
+{
+ "name": "Massachusetts Property Tax Parcels",
+ "type": "Feature Layer",
+ "serviceItemId": "73d4c766167848b795f1048cad3919c7",
+ "editingInfo": {
+  "lastEditDate": 1795817690363,
+  "schemaLastEditDate": 1795817690363,
+  "dataLastEditDate": 1795817690363
+ },
+ "maxRecordCount": 2000,
+ "copyrightText": "Commonwealth of Massachusetts Bureau of Geographic Information (MassGIS)",
+ "description": "MassGIS' Level 3 Assessors\u2019 Parcel Mapping data set was developed through a competitive procurement funded by MassGIS. Each community in the Commonwealth was bid on by one or more vendors and the unit of work awarded was a city or town. The specification for this work was Level 3 of the MassGIS Digital Parcel Standard. Standardization of assessor parcel mapping is complete for 350 of Massachusetts' 351 cities and towns. (Boston, which is not part of this project, is being processed separately). MassGIS is now incorporating updates from municipalities into the database.",
+ "_redaction": "reduced to identification and currency fields"
+}

@@ -1,0 +1,51 @@
+
+=== 22-lake-ave-newton ===
+1. Geocoder candidates (BuildCheck accepts only PointAddress/Subaddress, exact number+street, same town):
+   22 LAKE AVENUE, NEWTON, MA, 02466 | score 100 | PointAddress | city NEWTON | x=-71.246028 y=42.341751
+   Parcel record(s) at the address point:
+   PROP_ID 43034 0003 | LOC_ID F_724821_2949676 | TOWN_ID 207 | POLY_TYPE FEE | ADDR_NUM 22 | FULL_STR 'LAKE AVE  AUB' | SITE_ADDR '22 LAKE AVE  AUB' | FY 2026
+2. Mapped parcel area: 12,029 sq ft (local equirectangular); 12,102 sq ft (EPSG:26986)
+3. Layer intersections (share of parcel area):
+   [Newton zoning (layer 5)] 1 feature(s) returned
+     {'Zoning': 'SR1', 'OBJECTID': 4012, 'LastEdit': None}: 100.00% (state plane 100.00%)
+   [Newton village center overlay (layer 2)] 0 feature(s) returned
+   [Newton local historic districts (layer 6)] 1 feature(s) returned
+     {'Name': 'Auburndale', 'Type': 'Local Historic District', 'OBJECTID': 1}: 100.00% (state plane 100.00%)
+   [Newton city floodplains (layer 1)] 0 feature(s) returned
+   [FEMA NFHL flood hazard zones] 0 feature(s) returned
+   [MassDEP Zone II wellhead protection] 0 feature(s) returned
+
+=== 90-gore-st-cambridge ===
+1. Geocoder candidates (BuildCheck accepts only PointAddress/Subaddress, exact number+street, same town):
+   90 GORE STREET, CAMBRIDGE, MA, 02141 | score 100 | PointAddress | city CAMBRIDGE | x=-71.081881 y=42.371842
+   90 GORE STREET, #1, CAMBRIDGE, MA, 02141 | score 100 | Subaddress | city CAMBRIDGE | x=-71.081881 y=42.371842
+   Parcel record(s) at the address point:
+   PROP_ID 23-31 | LOC_ID F_769147_2960788 | TOWN_ID 49 | POLY_TYPE FEE | ADDR_NUM 90 | FULL_STR 'GORE ST' | SITE_ADDR '90 GORE ST' | FY 2027
+2. Mapped parcel area: 2,557 sq ft (local equirectangular); 2,572 sq ft (EPSG:26986)
+3. Layer intersections (share of parcel area):
+   [Cambridge zoning districts] 1 feature(s) returned
+     {'zone_type': 'C-1', 'zcode': '35', 'pud_type': None}: 100.00% (state plane 100.00%)
+   [Cambridge zoning overlay districts] 0 feature(s) returned
+   [Cambridge historic districts] 0 feature(s) returned
+   [Cambridge neighborhood conservation districts] 0 feature(s) returned
+   [Cambridge landmarks and easements] 0 feature(s) returned
+   [FEMA NFHL flood hazard zones] 0 feature(s) returned
+   [MassDEP Zone II wellhead protection] 0 feature(s) returned
+
+=== 96-olde-field-rd-newton ===
+1. Geocoder candidates (BuildCheck accepts only PointAddress/Subaddress, exact number+street, same town):
+   96 OLDE FIELD ROAD, NEWTON, MA, 02459 | score 100 | PointAddress | city NEWTON | x=-71.191213 y=42.315637
+   Parcel record(s) at the address point:
+   PROP_ID 81051 0073 | LOC_ID F_739695_2940195 | TOWN_ID 207 | POLY_TYPE FEE | ADDR_NUM 96 | FULL_STR 'OLDE FIELD RD' | SITE_ADDR '96 OLDE FIELD RD' | FY 2026
+2. Mapped parcel area: 12,542 sq ft (local equirectangular); 12,617 sq ft (EPSG:26986)
+3. Layer intersections (share of parcel area):
+   [Newton zoning (layer 5)] 2 feature(s) returned
+     {'Zoning': 'SR3', 'OBJECTID': 3380, 'LastEdit': None}: 100.00% (state plane 100.00%)
+     {'Zoning': 'SR2', 'OBJECTID': 3589, 'LastEdit': None}: 0.00% (state plane 0.00%)
+   [Newton village center overlay (layer 2)] 0 feature(s) returned
+   [Newton local historic districts (layer 6)] 0 feature(s) returned
+   [Newton city floodplains (layer 1)] 0 feature(s) returned
+   [FEMA NFHL flood hazard zones] 2 feature(s) returned
+     {'FLD_ZONE': 'AE', 'ZONE_SUBTY': 'FLOODWAY', 'SFHA_TF': 'T', 'DFIRM_ID': '25017C', 'VERSION_ID': '2.6.3.6', 'LABEL': 'Regulatory Floodway', 'STUDY_TYP': 'SFHA with BFE and floodway', 'OBJECTID': 16594}: 11.28% (state plane 11.28%)
+     {'FLD_ZONE': 'AE', 'ZONE_SUBTY': None, 'SFHA_TF': 'T', 'DFIRM_ID': '25017C', 'VERSION_ID': '2.6.3.6', 'LABEL': '1% Annual Chance Flood Hazard', 'STUDY_TYP': 'SFHA with BFE and floodway', 'OBJECTID': 16596}: 88.72% (state plane 88.72%)
+   [MassDEP Zone II wellhead protection] 0 feature(s) returned

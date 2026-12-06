@@ -1,0 +1,13 @@
+{
+ "id": "yc3q-q3hf",
+ "name": "Community Development Department Zoning Districts",
+ "attribution": "Cambridge GIS",
+ "attributionLink": "https://www.cambridgema.gov/GIS/gisdatadictionary/CDD/CDD_ZoningDistricts",
+ "category": "Planning",
+ "createdAt": 1643301793,
+ "rowsUpdatedAt": 1796188052,
+ "viewLastModified": 1796188051,
+ "license": null,
+ "licenseId": null,
+ "_redaction": "reduced to the fields BuildCheck uses (dataset owner/contact metadata removed)"
+}

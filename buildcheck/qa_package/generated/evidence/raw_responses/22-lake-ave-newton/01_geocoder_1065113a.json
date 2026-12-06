@@ -1,0 +1,40 @@
+{
+ "spatialReference": {
+  "wkid": 4326,
+  "latestWkid": 4326
+ },
+ "candidates": [
+  {
+   "address": "22 LAKE AVENUE, NEWTON, MA, 02466",
+   "location": {
+    "x": -71.246027709566,
+    "y": 42.341751303686
+   },
+   "score": 100,
+   "attributes": {
+    "Score": 100,
+    "Match_addr": "22 LAKE AVENUE, NEWTON, MA, 02466",
+    "Addr_type": "PointAddress",
+    "AddNum": "22",
+    "StPreDir": "",
+    "StName": "LAKE",
+    "StType": "AVENUE",
+    "StDir": "",
+    "SubAddr": "",
+    "City": "NEWTON",
+    "Postal": "02466",
+    "totalDetailed": ""
+   },
+   "extent": {
+    "xmin": -71.247027709566,
+    "ymin": 42.340746903718,
+    "xmax": -71.245027709566,
+    "ymax": 42.342755703792
+   }
+  }
+ ],
+ "total": 0,
+ "start": 0,
+ "num": 0,
+ "nextStart": -1
+}

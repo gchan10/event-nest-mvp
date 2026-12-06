@@ -1,0 +1,471 @@
+{
+ "measured_at": "2026-12-06T00:12:48+00:00",
+ "machine": "Linux x86_64, Python 3.13.18 (cloud development container; not a production host)",
+ "samples": {
+  "96-olde-field-rd-newton": {
+   "replay_engine_plus_html_seconds": {
+    "n": 5,
+    "min": 0.014,
+    "median": 0.015,
+    "max": 0.065
+   },
+   "requests_per_report": 9,
+   "requests_by_host": {
+    "arcgisserver.digital.mass.gov": 3,
+    "services1.arcgis.com": 2,
+    "gisweb.newtonma.gov": 4
+   },
+   "pdf_render_seconds": 0.72,
+   "live_runs": [
+    {
+     "run": 1,
+     "status": "draft_pending_review",
+     "total_seconds": 5.494,
+     "requests": 9,
+     "per_request": [
+      {
+       "host": "arcgisserver.digital.mass.gov",
+       "path": "vices/MASSGIS_POINTS_PRO/GeocodeServer/findAddressCandidates",
+       "method": "GET",
+       "seconds": 0.469
+      },
+      {
+       "host": "services1.arcgis.com",
+       "path": "ces/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query",
+       "method": "GET",
+       "seconds": 1.02
+      },
+      {
+       "host": "services1.arcgis.com",
+       "path": "/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0",
+       "method": "GET",
+       "seconds": 0.082
+      },
+      {
+       "host": "gisweb.newtonma.gov",
+       "path": "/server/rest/services/Zoning/MapServer/5/query",
+       "method": "POST",
+       "seconds": 0.75
+      },
+      {
+       "host": "gisweb.newtonma.gov",
+       "path": "/server/rest/services/Zoning/MapServer/2/query",
+       "method": "POST",
+       "seconds": 0.087
+      },
+      {
+       "host": "gisweb.newtonma.gov",
+       "path": "/server/rest/services/Zoning/MapServer/6/query",
+       "method": "POST",
+       "seconds": 0.086
+      },
+      {
+       "host": "gisweb.newtonma.gov",
+       "path": "/server/rest/services/Zoning/MapServer/1/query",
+       "method": "POST",
+       "seconds": 0.082
+      },
+      {
+       "host": "arcgisserver.digital.mass.gov",
+       "path": "/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer/0/query",
+       "method": "POST",
+       "seconds": 0.214
+      },
+      {
+       "host": "arcgisserver.digital.mass.gov",
+       "path": "isserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0/query",
+       "method": "POST",
+       "seconds": 2.697
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "status": "draft_pending_review",
+     "total_seconds": 4.221,
+     "requests": 9,
+     "per_request": [
+      {
+       "host": "arcgisserver.digital.mass.gov",
+       "path": "vices/MASSGIS_POINTS_PRO/GeocodeServer/findAddressCandidates",
+       "method": "GET",
+       "seconds": 0.367
+      },
+      {
+       "host": "services1.arcgis.com",
+       "path": "ces/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query",
+       "method": "GET",
+       "seconds": 0.363
+      },
+      {
+       "host": "services1.arcgis.com",
+       "path": "/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0",
+       "method": "GET",
+       "seconds": 0.038
+      },
+      {
+       "host": "gisweb.newtonma.gov",
+       "path": "/server/rest/services/Zoning/MapServer/5/query",
+       "method": "POST",
+       "seconds": 0.616
+      },
+      {
+       "host": "gisweb.newtonma.gov",
+       "path": "/server/rest/services/Zoning/MapServer/2/query",
+       "method": "POST",
+       "seconds": 0.068
+      },
+      {
+       "host": "gisweb.newtonma.gov",
+       "path": "/server/rest/services/Zoning/MapServer/6/query",
+       "method": "POST",
+       "seconds": 0.074
+      },
+      {
+       "host": "gisweb.newtonma.gov",
+       "path": "/server/rest/services/Zoning/MapServer/1/query",
+       "method": "POST",
+       "seconds": 0.07
+      },
+      {
+       "host": "arcgisserver.digital.mass.gov",
+       "path": "/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer/0/query",
+       "method": "POST",
+       "seconds": 0.228
+      },
+      {
+       "host": "arcgisserver.digital.mass.gov",
+       "path": "isserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0/query",
+       "method": "POST",
+       "seconds": 2.389
+      }
+     ]
+    }
+   ],
+   "live_total_seconds": {
+    "n": 2,
+    "min": 4.221,
+    "median": 4.857,
+    "max": 5.494
+   }
+  },
+  "22-lake-ave-newton": {
+   "replay_engine_plus_html_seconds": {
+    "n": 5,
+    "min": 0.007,
+    "median": 0.007,
+    "max": 0.008
+   },
+   "requests_per_report": 9,
+   "requests_by_host": {
+    "arcgisserver.digital.mass.gov": 3,
+    "services1.arcgis.com": 2,
+    "gisweb.newtonma.gov": 4
+   },
+   "pdf_render_seconds": 0.469,
+   "live_runs": [
+    {
+     "run": 1,
+     "status": "draft_pending_review",
+     "total_seconds": 3.092,
+     "requests": 9,
+     "per_request": [
+      {
+       "host": "arcgisserver.digital.mass.gov",
+       "path": "vices/MASSGIS_POINTS_PRO/GeocodeServer/findAddressCandidates",
+       "method": "GET",
+       "seconds": 0.489
+      },
+      {
+       "host": "services1.arcgis.com",
+       "path": "ces/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query",
+       "method": "GET",
+       "seconds": 0.941
+      },
+      {
+       "host": "services1.arcgis.com",
+       "path": "/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0",
+       "method": "GET",
+       "seconds": 0.043
+      },
+      {
+       "host": "gisweb.newtonma.gov",
+       "path": "/server/rest/services/Zoning/MapServer/5/query",
+       "method": "POST",
+       "seconds": 0.44
+      },
+      {
+       "host": "gisweb.newtonma.gov",
+       "path": "/server/rest/services/Zoning/MapServer/2/query",
+       "method": "POST",
+       "seconds": 0.311
+      },
+      {
+       "host": "gisweb.newtonma.gov",
+       "path": "/server/rest/services/Zoning/MapServer/6/query",
+       "method": "POST",
+       "seconds": 0.646
+      },
+      {
+       "host": "gisweb.newtonma.gov",
+       "path": "/server/rest/services/Zoning/MapServer/1/query",
+       "method": "POST",
+       "seconds": 0.068
+      },
+      {
+       "host": "arcgisserver.digital.mass.gov",
+       "path": "/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer/0/query",
+       "method": "POST",
+       "seconds": 0.073
+      },
+      {
+       "host": "arcgisserver.digital.mass.gov",
+       "path": "isserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0/query",
+       "method": "POST",
+       "seconds": 0.073
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "status": "draft_pending_review",
+     "total_seconds": 1.975,
+     "requests": 9,
+     "per_request": [
+      {
+       "host": "arcgisserver.digital.mass.gov",
+       "path": "vices/MASSGIS_POINTS_PRO/GeocodeServer/findAddressCandidates",
+       "method": "GET",
+       "seconds": 0.447
+      },
+      {
+       "host": "services1.arcgis.com",
+       "path": "ces/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query",
+       "method": "GET",
+       "seconds": 0.489
+      },
+      {
+       "host": "services1.arcgis.com",
+       "path": "/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0",
+       "method": "GET",
+       "seconds": 0.129
+      },
+      {
+       "host": "gisweb.newtonma.gov",
+       "path": "/server/rest/services/Zoning/MapServer/5/query",
+       "method": "POST",
+       "seconds": 0.565
+      },
+      {
+       "host": "gisweb.newtonma.gov",
+       "path": "/server/rest/services/Zoning/MapServer/2/query",
+       "method": "POST",
+       "seconds": 0.064
+      },
+      {
+       "host": "gisweb.newtonma.gov",
+       "path": "/server/rest/services/Zoning/MapServer/6/query",
+       "method": "POST",
+       "seconds": 0.069
+      },
+      {
+       "host": "gisweb.newtonma.gov",
+       "path": "/server/rest/services/Zoning/MapServer/1/query",
+       "method": "POST",
+       "seconds": 0.063
+      },
+      {
+       "host": "arcgisserver.digital.mass.gov",
+       "path": "/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer/0/query",
+       "method": "POST",
+       "seconds": 0.072
+      },
+      {
+       "host": "arcgisserver.digital.mass.gov",
+       "path": "isserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0/query",
+       "method": "POST",
+       "seconds": 0.07
+      }
+     ]
+    }
+   ],
+   "live_total_seconds": {
+    "n": 2,
+    "min": 1.975,
+    "median": 2.534,
+    "max": 3.092
+   }
+  },
+  "90-gore-st-cambridge": {
+   "replay_engine_plus_html_seconds": {
+    "n": 5,
+    "min": 0.007,
+    "median": 0.007,
+    "max": 0.009
+   },
+   "requests_per_report": 11,
+   "requests_by_host": {
+    "arcgisserver.digital.mass.gov": 3,
+    "services1.arcgis.com": 2,
+    "data.cambridgema.gov": 6
+   },
+   "pdf_render_seconds": 0.468,
+   "live_runs": [
+    {
+     "run": 1,
+     "status": "draft_pending_review",
+     "total_seconds": 3.66,
+     "requests": 11,
+     "per_request": [
+      {
+       "host": "arcgisserver.digital.mass.gov",
+       "path": "vices/MASSGIS_POINTS_PRO/GeocodeServer/findAddressCandidates",
+       "method": "GET",
+       "seconds": 0.374
+      },
+      {
+       "host": "services1.arcgis.com",
+       "path": "ces/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query",
+       "method": "GET",
+       "seconds": 0.981
+      },
+      {
+       "host": "services1.arcgis.com",
+       "path": "/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0",
+       "method": "GET",
+       "seconds": 0.038
+      },
+      {
+       "host": "data.cambridgema.gov",
+       "path": "/api/views/yc3q-q3hf.json",
+       "method": "GET",
+       "seconds": 0.614
+      },
+      {
+       "host": "data.cambridgema.gov",
+       "path": "/resource/yc3q-q3hf.geojson",
+       "method": "GET",
+       "seconds": 0.219
+      },
+      {
+       "host": "data.cambridgema.gov",
+       "path": "/resource/bxi3-5pn3.geojson",
+       "method": "GET",
+       "seconds": 0.346
+      },
+      {
+       "host": "data.cambridgema.gov",
+       "path": "/resource/s26k-kx4t.geojson",
+       "method": "GET",
+       "seconds": 0.235
+      },
+      {
+       "host": "data.cambridgema.gov",
+       "path": "/resource/njvn-npey.geojson",
+       "method": "GET",
+       "seconds": 0.138
+      },
+      {
+       "host": "data.cambridgema.gov",
+       "path": "/resource/9vpk-eve9.geojson",
+       "method": "GET",
+       "seconds": 0.509
+      },
+      {
+       "host": "arcgisserver.digital.mass.gov",
+       "path": "/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer/0/query",
+       "method": "POST",
+       "seconds": 0.124
+      },
+      {
+       "host": "arcgisserver.digital.mass.gov",
+       "path": "isserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0/query",
+       "method": "POST",
+       "seconds": 0.078
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "status": "draft_pending_review",
+     "total_seconds": 18.666,
+     "requests": 11,
+     "per_request": [
+      {
+       "host": "arcgisserver.digital.mass.gov",
+       "path": "vices/MASSGIS_POINTS_PRO/GeocodeServer/findAddressCandidates",
+       "method": "GET",
+       "seconds": 0.423
+      },
+      {
+       "host": "services1.arcgis.com",
+       "path": "ces/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query",
+       "method": "GET",
+       "seconds": 0.483
+      },
+      {
+       "host": "services1.arcgis.com",
+       "path": "/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0",
+       "method": "GET",
+       "seconds": 0.078
+      },
+      {
+       "host": "data.cambridgema.gov",
+       "path": "/api/views/yc3q-q3hf.json",
+       "method": "GET",
+       "seconds": 0.692
+      },
+      {
+       "host": "data.cambridgema.gov",
+       "path": "/resource/yc3q-q3hf.geojson",
+       "method": "GET",
+       "seconds": 0.359
+      },
+      {
+       "host": "data.cambridgema.gov",
+       "path": "/resource/bxi3-5pn3.geojson",
+       "method": "GET",
+       "seconds": 0.168
+      },
+      {
+       "host": "data.cambridgema.gov",
+       "path": "/resource/s26k-kx4t.geojson",
+       "method": "GET",
+       "seconds": 10.167
+      },
+      {
+       "host": "data.cambridgema.gov",
+       "path": "/resource/njvn-npey.geojson",
+       "method": "GET",
+       "seconds": 0.29
+      },
+      {
+       "host": "data.cambridgema.gov",
+       "path": "/resource/9vpk-eve9.geojson",
+       "method": "GET",
+       "seconds": 5.858
+      },
+      {
+       "host": "arcgisserver.digital.mass.gov",
+       "path": "/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer/0/query",
+       "method": "POST",
+       "seconds": 0.084
+      },
+      {
+       "host": "arcgisserver.digital.mass.gov",
+       "path": "isserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0/query",
+       "method": "POST",
+       "seconds": 0.059
+      }
+     ]
+    }
+   ],
+   "live_total_seconds": {
+    "n": 2,
+    "min": 3.66,
+    "median": 11.163,
+    "max": 18.666
+   }
+  }
+ }
+}

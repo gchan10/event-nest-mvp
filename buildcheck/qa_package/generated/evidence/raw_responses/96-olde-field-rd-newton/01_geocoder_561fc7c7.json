@@ -1,0 +1,40 @@
+{
+ "spatialReference": {
+  "wkid": 4326,
+  "latestWkid": 4326
+ },
+ "candidates": [
+  {
+   "address": "96 OLDE FIELD ROAD, NEWTON, MA, 02459",
+   "location": {
+    "x": -71.191213331741,
+    "y": 42.315636562334
+   },
+   "score": 100,
+   "attributes": {
+    "Score": 100,
+    "Match_addr": "96 OLDE FIELD ROAD, NEWTON, MA, 02459",
+    "Addr_type": "PointAddress",
+    "AddNum": "96",
+    "StPreDir": "",
+    "StName": "OLDE FIELD",
+    "StType": "ROAD",
+    "StDir": "",
+    "SubAddr": "",
+    "City": "NEWTON",
+    "Postal": "02459",
+    "totalDetailed": ""
+   },
+   "extent": {
+    "xmin": -71.192213331741,
+    "ymin": 42.314631215138,
+    "xmax": -71.190213331741,
+    "ymax": 42.316641909696
+   }
+  }
+ ],
+ "total": 0,
+ "start": 0,
+ "num": 0,
+ "nextStart": -1
+}

@@ -1,0 +1,415 @@
+{
+ "objectIdFieldName": "OBJECTID",
+ "uniqueIdField": {
+  "name": "OBJECTID",
+  "isSystemMaintained": true
+ },
+ "globalIdFieldName": "GlobalID",
+ "geometryProperties": {
+  "shapeAreaFieldName": "Shape__Area",
+  "shapeLengthFieldName": "Shape__Length",
+  "units": "esriMeters"
+ },
+ "geometryType": "esriGeometryPolygon",
+ "spatialReference": {
+  "wkid": 4326,
+  "latestWkid": 4326
+ },
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID",
+   "alias": "OBJECTID",
+   "sqlType": "sqlTypeOther",
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "MAP_PAR_ID",
+   "type": "esriFieldTypeString",
+   "alias": "MAP_PAR_ID",
+   "sqlType": "sqlTypeOther",
+   "length": 26,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "LOC_ID",
+   "type": "esriFieldTypeString",
+   "alias": "LOC_ID",
+   "sqlType": "sqlTypeOther",
+   "length": 18,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "PROP_ID",
+   "type": "esriFieldTypeString",
+   "alias": "PROP_ID",
+   "sqlType": "sqlTypeOther",
+   "length": 30,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "POLY_TYPE",
+   "type": "esriFieldTypeString",
+   "alias": "POLY_TYPE",
+   "sqlType": "sqlTypeOther",
+   "length": 15,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "TOWN_ID",
+   "type": "esriFieldTypeInteger",
+   "alias": "TOWN_ID",
+   "sqlType": "sqlTypeOther",
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "SITE_ADDR",
+   "type": "esriFieldTypeString",
+   "alias": "SITE_ADDR",
+   "sqlType": "sqlTypeOther",
+   "length": 80,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "ADDR_NUM",
+   "type": "esriFieldTypeString",
+   "alias": "ADDR_NUM",
+   "sqlType": "sqlTypeOther",
+   "length": 12,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "FULL_STR",
+   "type": "esriFieldTypeString",
+   "alias": "FULL_STR",
+   "sqlType": "sqlTypeOther",
+   "length": 60,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "LOCATION",
+   "type": "esriFieldTypeString",
+   "alias": "LOCATION",
+   "sqlType": "sqlTypeOther",
+   "length": 60,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "CITY",
+   "type": "esriFieldTypeString",
+   "alias": "CITY",
+   "sqlType": "sqlTypeOther",
+   "length": 25,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "ZIP",
+   "type": "esriFieldTypeString",
+   "alias": "ZIP",
+   "sqlType": "sqlTypeOther",
+   "length": 10,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "USE_CODE",
+   "type": "esriFieldTypeString",
+   "alias": "USE_CODE",
+   "sqlType": "sqlTypeOther",
+   "length": 4,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "USE_DESC",
+   "type": "esriFieldTypeString",
+   "alias": "Use Description",
+   "sqlType": "sqlTypeOther",
+   "length": 255,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "ZONING",
+   "type": "esriFieldTypeString",
+   "alias": "ZONING",
+   "sqlType": "sqlTypeOther",
+   "length": 8,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "YEAR_BUILT",
+   "type": "esriFieldTypeInteger",
+   "alias": "YEAR_BUILT",
+   "sqlType": "sqlTypeOther",
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "BLD_AREA",
+   "type": "esriFieldTypeInteger",
+   "alias": "BLD_AREA",
+   "sqlType": "sqlTypeOther",
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "RES_AREA",
+   "type": "esriFieldTypeInteger",
+   "alias": "RES_AREA",
+   "sqlType": "sqlTypeOther",
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "UNITS",
+   "type": "esriFieldTypeInteger",
+   "alias": "UNITS",
+   "sqlType": "sqlTypeOther",
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "NUM_ROOMS",
+   "type": "esriFieldTypeInteger",
+   "alias": "NUM_ROOMS",
+   "sqlType": "sqlTypeOther",
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "STYLE",
+   "type": "esriFieldTypeString",
+   "alias": "STYLE",
+   "sqlType": "sqlTypeOther",
+   "length": 20,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "STORIES",
+   "type": "esriFieldTypeString",
+   "alias": "STORIES",
+   "sqlType": "sqlTypeOther",
+   "length": 6,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "LOT_SIZE",
+   "type": "esriFieldTypeDouble",
+   "alias": "LOT_SIZE",
+   "sqlType": "sqlTypeOther",
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "LOT_UNITS",
+   "type": "esriFieldTypeString",
+   "alias": "LOT_UNITS",
+   "sqlType": "sqlTypeOther",
+   "length": 12,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "FY",
+   "type": "esriFieldTypeInteger",
+   "alias": "FY",
+   "sqlType": "sqlTypeOther",
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "LAST_EDIT",
+   "type": "esriFieldTypeInteger",
+   "alias": "LAST_EDIT",
+   "sqlType": "sqlTypeOther",
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "Shape__Area",
+   "type": "esriFieldTypeDouble",
+   "alias": "Shape__Area",
+   "sqlType": "sqlTypeDouble",
+   "domain": null,
+   "defaultValue": null
+  }
+ ],
+ "features": [
+  {
+   "attributes": {
+    "OBJECTID": 527666,
+    "MAP_PAR_ID": "81051 0073",
+    "LOC_ID": "F_739695_2940195",
+    "PROP_ID": "81051 0073",
+    "POLY_TYPE": "FEE",
+    "TOWN_ID": 207,
+    "SITE_ADDR": "96 OLDE FIELD RD",
+    "ADDR_NUM": "96",
+    "FULL_STR": "OLDE FIELD RD",
+    "LOCATION": null,
+    "CITY": "NEWTON",
+    "ZIP": "02459",
+    "USE_CODE": "1010",
+    "USE_DESC": "Single Family Residential",
+    "ZONING": "SR3",
+    "YEAR_BUILT": 1945,
+    "BLD_AREA": 4310,
+    "RES_AREA": 1912,
+    "UNITS": 0,
+    "NUM_ROOMS": 7,
+    "STYLE": "Ranch",
+    "STORIES": "1",
+    "LOT_SIZE": 0.2883,
+    "LOT_UNITS": "Acres",
+    "FY": 2026,
+    "LAST_EDIT": 19910101,
+    "Shape__Area": 2145.265625
+   },
+   "geometry": {
+    "rings": [
+     [
+      [
+       -71.1909099294185,
+       42.315787683522
+      ],
+      [
+       -71.1909407822304,
+       42.3157128954297
+      ],
+      [
+       -71.1910296389032,
+       42.31549704602
+      ],
+      [
+       -71.1910348950541,
+       42.3154843678195
+      ],
+      [
+       -71.1910526606332,
+       42.3154412672345
+      ],
+      [
+       -71.1910551550515,
+       42.3154352212699
+      ],
+      [
+       -71.1910747975379,
+       42.3154400240165
+      ],
+      [
+       -71.1912316042779,
+       42.3154766371842
+      ],
+      [
+       -71.1914161395715,
+       42.3155198661212
+      ],
+      [
+       -71.1914117657315,
+       42.3155309792978
+      ],
+      [
+       -71.1913556444765,
+       42.3156734485078
+      ],
+      [
+       -71.1913534129975,
+       42.3156793097244
+      ],
+      [
+       -71.191350878009,
+       42.3156859677853
+      ],
+      [
+       -71.1913464097711,
+       42.3156985238752
+      ],
+      [
+       -71.1913445691323,
+       42.3157040872439
+      ],
+      [
+       -71.1913422372489,
+       42.3157111347766
+      ],
+      [
+       -71.1913388128087,
+       42.3157223288253
+      ],
+      [
+       -71.1913372025052,
+       42.3157279216218
+      ],
+      [
+       -71.1913362223439,
+       42.3157314076246
+      ],
+      [
+       -71.1913347866836,
+       42.3157365102305
+      ],
+      [
+       -71.1913339779979,
+       42.3157396581836
+      ],
+      [
+       -71.1913325634139,
+       42.3157451650776
+      ],
+      [
+       -71.1913315098934,
+       42.3157492666837
+      ],
+      [
+       -71.191328532529,
+       42.3157620635539
+      ],
+      [
+       -71.1913266979228,
+       42.3157708670928
+      ],
+      [
+       -71.1913258582473,
+       42.3157748972497
+      ],
+      [
+       -71.1913234846443,
+       42.3157877632633
+      ],
+      [
+       -71.1913225372098,
+       42.3157939907458
+      ],
+      [
+       -71.1913220133818,
+       42.3157974302585
+      ],
+      [
+       -71.1913204135747,
+       42.3158075866679
+      ],
+      [
+       -71.1909099294185,
+       42.315787683522
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

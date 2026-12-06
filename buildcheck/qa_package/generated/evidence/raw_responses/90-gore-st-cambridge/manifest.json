@@ -1,0 +1,195 @@
+{
+ "sample": "90-gore-st-cambridge",
+ "request": {
+  "address": "90 Gore St",
+  "municipality": "Cambridge",
+  "project_type": "attached",
+  "proposed_gfa_sqft": 900,
+  "principal_gfa_sqft": 2954,
+  "principal_gfa_provenance": "assessor_record"
+ },
+ "requests": [
+  {
+   "n": 1,
+   "role": "geocoder",
+   "layer": "MassGIS address locator",
+   "label_fields": [],
+   "file": "01_geocoder_9c2f98e4.json",
+   "method": "GET",
+   "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/MASSGIS_POINTS_PRO/GeocodeServer/findAddressCandidates?Address=90+GORE+ST&City=Cambridge&Region=MA&outSR=4326&outFields=Match_addr%2CAddr_type%2CScore%2CCity%2CPostal%2CAddNum%2CStPreDir%2CStName%2CStType%2CStDir%2CSubAddr&maxLocations=10&f=json",
+   "endpoint": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/MASSGIS_POINTS_PRO/GeocodeServer/findAddressCandidates",
+   "retrieved_at": "2026-12-06T00:04:06+00:00",
+   "http_status": 200,
+   "sha256": "8b9397c0b5432000fefc797f0abedf28f483a2841c34415bf1a65ac0a165e6af",
+   "features": null
+  },
+  {
+   "n": 2,
+   "role": "parcel_at_point",
+   "layer": "MassGIS tax parcels",
+   "label_fields": [],
+   "file": "02_parcel_at_point_f24aaf96.json",
+   "method": "GET",
+   "url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.081881%2C42.371842&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "endpoint": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query",
+   "retrieved_at": "2026-12-06T00:04:06+00:00",
+   "http_status": 200,
+   "sha256": "a6520e6147ecfad39ae55bd5ab55bcf4a7b7d20013f0888e15f541e88ab4bd0d",
+   "features": 1
+  },
+  {
+   "n": 3,
+   "role": "parcel_layer_metadata",
+   "layer": "MassGIS parcel layer metadata",
+   "label_fields": [],
+   "file": "03_parcel_layer_metadata_2f1144ad.json",
+   "method": "GET",
+   "url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0?f=json",
+   "endpoint": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0",
+   "retrieved_at": "2026-12-06T00:04:18+00:00",
+   "http_status": 200,
+   "sha256": "dc3d6262222bce032ae0b2a3ec3ada51418e152e28c3628c6813b8c3334db67e",
+   "features": null
+  },
+  {
+   "n": 4,
+   "role": "zoning_metadata",
+   "layer": "Cambridge zoning dataset metadata",
+   "label_fields": [],
+   "file": "04_zoning_metadata_845a56a5.json",
+   "method": "GET",
+   "url": "https://data.cambridgema.gov/api/views/yc3q-q3hf.json",
+   "endpoint": "https://data.cambridgema.gov/api/views/yc3q-q3hf.json",
+   "retrieved_at": "2026-12-06T00:04:18+00:00",
+   "http_status": 200,
+   "sha256": "b3e6090c04528cb9794404a49d0f31bd959165393a335cbdefb5d65079a8b806",
+   "features": null
+  },
+  {
+   "n": 5,
+   "role": "zoning",
+   "layer": "Cambridge zoning districts",
+   "label_fields": [
+    "zone_type",
+    "zcode",
+    "pud_type"
+   ],
+   "file": "05_zoning_229d1d8a.json",
+   "method": "GET",
+   "url": "https://data.cambridgema.gov/resource/yc3q-q3hf.geojson?%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-71.0818181504989+42.3719297008323%2C+-71.0818830559418+42.3716617305142%2C+-71.0819768630343+42.371673733765%2C+-71.0819131005959+42.3719424213154%2C+-71.0818181504989+42.3719297008323%29%29%27%29&%24limit=50",
+   "endpoint": "https://data.cambridgema.gov/resource/yc3q-q3hf.geojson",
+   "retrieved_at": "2026-12-06T00:04:07+00:00",
+   "http_status": 200,
+   "sha256": "17bcdc8b9d03423768798eda006e703ef7af8f0d0ddd1f784a4abfd07b97b788",
+   "features": 1
+  },
+  {
+   "n": 6,
+   "role": "overlay",
+   "layer": "Cambridge zoning overlay districts",
+   "label_fields": [
+    "name",
+    "article",
+    "ordnum"
+   ],
+   "file": "06_overlay_7acbe3da.json",
+   "method": "GET",
+   "url": "https://data.cambridgema.gov/resource/bxi3-5pn3.geojson?%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-71.0818181504989+42.3719297008323%2C+-71.0818830559418+42.3716617305142%2C+-71.0819768630343+42.371673733765%2C+-71.0819131005959+42.3719424213154%2C+-71.0818181504989+42.3719297008323%29%29%27%29&%24limit=50",
+   "endpoint": "https://data.cambridgema.gov/resource/bxi3-5pn3.geojson",
+   "retrieved_at": "2026-12-06T00:04:07+00:00",
+   "http_status": 200,
+   "sha256": "5083a7843bc5f875e08164cc4352962a5784d2e66efac9afb6e9819650a2a646",
+   "features": 0
+  },
+  {
+   "n": 7,
+   "role": "overlay",
+   "layer": "Cambridge historic districts",
+   "label_fields": [
+    "name"
+   ],
+   "file": "07_overlay_90a494a5.json",
+   "method": "GET",
+   "url": "https://data.cambridgema.gov/resource/s26k-kx4t.geojson?%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-71.0818181504989+42.3719297008323%2C+-71.0818830559418+42.3716617305142%2C+-71.0819768630343+42.371673733765%2C+-71.0819131005959+42.3719424213154%2C+-71.0818181504989+42.3719297008323%29%29%27%29&%24limit=50",
+   "endpoint": "https://data.cambridgema.gov/resource/s26k-kx4t.geojson",
+   "retrieved_at": "2026-12-06T00:04:07+00:00",
+   "http_status": 200,
+   "sha256": "5083a7843bc5f875e08164cc4352962a5784d2e66efac9afb6e9819650a2a646",
+   "features": 0
+  },
+  {
+   "n": 8,
+   "role": "overlay",
+   "layer": "Cambridge neighborhood conservation districts",
+   "label_fields": [
+    "name"
+   ],
+   "file": "08_overlay_82df58e2.json",
+   "method": "GET",
+   "url": "https://data.cambridgema.gov/resource/njvn-npey.geojson?%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-71.0818181504989+42.3719297008323%2C+-71.0818830559418+42.3716617305142%2C+-71.0819768630343+42.371673733765%2C+-71.0819131005959+42.3719424213154%2C+-71.0818181504989+42.3719297008323%29%29%27%29&%24limit=50",
+   "endpoint": "https://data.cambridgema.gov/resource/njvn-npey.geojson",
+   "retrieved_at": "2026-12-06T00:04:08+00:00",
+   "http_status": 200,
+   "sha256": "5083a7843bc5f875e08164cc4352962a5784d2e66efac9afb6e9819650a2a646",
+   "features": 0
+  },
+  {
+   "n": 9,
+   "role": "overlay",
+   "layer": "Cambridge landmarks and easements",
+   "label_fields": [
+    "historic_n",
+    "property_t"
+   ],
+   "file": "09_overlay_c47bf9d6.json",
+   "method": "GET",
+   "url": "https://data.cambridgema.gov/resource/9vpk-eve9.geojson?%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-71.0818181504989+42.3719297008323%2C+-71.0818830559418+42.3716617305142%2C+-71.0819768630343+42.371673733765%2C+-71.0819131005959+42.3719424213154%2C+-71.0818181504989+42.3719297008323%29%29%27%29&%24limit=50",
+   "endpoint": "https://data.cambridgema.gov/resource/9vpk-eve9.geojson",
+   "retrieved_at": "2026-12-06T00:04:08+00:00",
+   "http_status": 200,
+   "sha256": "5083a7843bc5f875e08164cc4352962a5784d2e66efac9afb6e9819650a2a646",
+   "features": 0
+  },
+  {
+   "n": 10,
+   "role": "overlay",
+   "layer": "FEMA NFHL flood hazard zones",
+   "label_fields": [
+    "FLD_ZONE",
+    "ZONE_SUBTY",
+    "SFHA_TF",
+    "DFIRM_ID",
+    "VERSION_ID",
+    "LABEL",
+    "STUDY_TYP",
+    "OBJECTID"
+   ],
+   "file": "10_overlay_105a010a.json",
+   "method": "POST",
+   "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer/0/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.0818181504989%2C+42.3719297008323%5D%2C+%5B-71.0818830559418%2C+42.3716617305142%5D%2C+%5B-71.0819549364367%2C+42.371670882098%5D%2C+%5B-71.0819768630343%2C+42.371673733765%5D%2C+%5B-71.0819131005959%2C+42.3719424213154%5D%2C+%5B-71.0818181504989%2C+42.3719297008323%5D%5D%5D%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPolygon&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&f=json",
+   "endpoint": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer/0/query",
+   "retrieved_at": "2026-12-06T00:04:08+00:00",
+   "http_status": 200,
+   "sha256": "e7fff91cfcfcd253f07a2196fbe476443964ce97534b4849daa542ce65a30a53",
+   "features": 0
+  },
+  {
+   "n": 11,
+   "role": "overlay",
+   "layer": "MassDEP Zone II wellhead protection",
+   "label_fields": [
+    "ZII_NUM",
+    "SUPPLIER",
+    "TOWN"
+   ],
+   "file": "11_overlay_b8f94f2d.json",
+   "method": "POST",
+   "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.0818181504989%2C+42.3719297008323%5D%2C+%5B-71.0818830559418%2C+42.3716617305142%5D%2C+%5B-71.0819549364367%2C+42.371670882098%5D%2C+%5B-71.0819768630343%2C+42.371673733765%5D%2C+%5B-71.0819131005959%2C+42.3719424213154%5D%2C+%5B-71.0818181504989%2C+42.3719297008323%5D%5D%5D%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPolygon&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&f=json",
+   "endpoint": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0/query",
+   "retrieved_at": "2026-12-06T00:04:11+00:00",
+   "http_status": 200,
+   "sha256": "e7fff91cfcfcd253f07a2196fbe476443964ce97534b4849daa542ce65a30a53",
+   "features": 0
+  }
+ ]
+}

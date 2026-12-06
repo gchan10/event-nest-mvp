@@ -19,12 +19,12 @@ LOCATOR = ("https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/"
 PARCELS = ("https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/"
            "Massachusetts_Property_Tax_Parcels/FeatureServer/0")
 
-# Owner name/mailing fields are deliberately not requested: not needed for ADU research.
+# Owner name/mailing and valuation fields are deliberately not requested: not needed for ADU research.
 PARCEL_FIELDS = ",".join([
     "OBJECTID", "MAP_PAR_ID", "LOC_ID", "PROP_ID", "POLY_TYPE", "TOWN_ID", "SITE_ADDR", "ADDR_NUM",
     "FULL_STR", "LOCATION", "CITY", "ZIP", "USE_CODE", "USE_DESC", "ZONING", "YEAR_BUILT",
     "BLD_AREA", "RES_AREA", "UNITS", "NUM_ROOMS", "STYLE", "STORIES", "LOT_SIZE", "LOT_UNITS",
-    "FY", "LAST_EDIT", "BLDG_VAL", "LAND_VAL", "TOTAL_VAL", "Shape__Area"])
+    "FY", "LAST_EDIT", "Shape__Area"])
 PARCEL_POLY_TYPES = {"FEE", "TAX"}
 
 

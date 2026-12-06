@@ -137,7 +137,7 @@ def build_evidence(report: dict) -> dict:
             if key in cond_ids:
                 continue
             cond_ids[key] = add("R", "rule", f"{pw['ruleset_id']} {c['id']}",
-                                f"{c['text']} Status: {c['status']}{'; ' + c['detail'].rstrip('.') if c.get('detail') else ''}.",
+                                f"{c['text']} Status: {c['status'].replace('_', ' ')}{'; ' + c['detail'].rstrip('.') if c.get('detail') else ''}.",
                                 status=c["status"], ruleset_id=pw["ruleset_id"],
                                 citation=_cite_label(rs_by_id.get(pw["ruleset_id"]), c["citation"]))
     for rs in report.get("rulesets", []):

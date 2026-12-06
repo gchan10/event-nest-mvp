@@ -1,6 +1,0 @@
-{
- "url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.191213%2C42.315637&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
- "method": "GET",
- "status": 200,
- "retrieved_at": "2026-12-05T23:50:50+00:00"
-}

@@ -1,108 +1,129 @@
 # BuildCheck project status
 
-_Last updated 2026-12-05. Branch `claude/tender-faraday-grnflq`._
+_Last updated 2026-12-06. Branch `claude/tender-faraday-grnflq`._
 
 ## Summary
 
-The research engine works end to end for **Newton** and **Cambridge**. It takes an address, a town and a proposed ADU. It resolves the exact parcel from live MassGIS data, or refuses to guess. It intersects the parcel with official municipal zoning and overlay layers and runs the deterministic state size screen. The output is a source-cited **draft** report (JSON, HTML, PDF). Three sample reports for real properties are in `samples/`.
+The research engine, rule pathways, review workflow, release gate, interpretation layer and a local-only
+storefront prototype are built and tested (106 tests, all offline). Three sample reports for real properties
+have been regenerated and packaged for external QA.
 
-**Data acceptance gate: not yet passed.** Two things block it:
-1. **Reuse licensing.** No reuse licence has been confirmed in machine-readable form for MassGIS, Newton GIS or (re-verified) Cambridge. See Blockers.
-2. **Rule text.** The state and local ADU rule text has not been verified against the official sources. Every rule in the reports is marked "unverified paraphrase".
+**Commercial release gate: BLOCKED for both markets (by design).** Current reasons:
 
-The samples still need the human review the README requires. Following the README, no storefront or checkout work has started.
+| Check | Newton | Cambridge |
+|---|---|---|
+| Data reuse verified for every source used | **No**: Newton zoning layer is `pending` | Yes (MassGIS owner-verified; Cambridge PDDL) |
+| State ruleset approved | **No**: `source_supported_unreconciled` | **No** |
+| Municipal ruleset approved | **No**: `source_supported_unreconciled` | **No**: `not_configured` |
+| 3 sample reports approved in review | **No**: 0 of 3 | **No**: 0 of 3 |
+
+Nothing has been purchased, deployed, emailed or charged. The storefront binds to 127.0.0.1 and payments are
+simulated.
 
 ## How to run
 
 ```bash
 cd buildcheck
-pip install -r requirements.txt          # requests, Jinja2, shapely, numpy, pytest
-python -m pytest -q                      # offline: replays recorded live responses
+pip install -r requirements.txt                 # requests, Jinja2, shapely, numpy, pytest
+python -m pytest -q                             # offline: replays recorded live responses
 python -m buildcheck.cli "96 Olde Field Rd" Newton --project-type detached --proposed 750 --out out --pdf
-python -m buildcheck.cli "22 Lake Ave" Newton --project-type internal --proposed 600 \
-    --principal-gfa 2364 --gfa-provenance assessor_record --out out
+python -c "from buildcheck import gate; g=gate.check_release('Newton'); print(g.allowed, g.reasons)"
+python -m buildcheck.review checklist           # reviewer checklist
+python -m buildcheck.review record samples/22-lake-ave-newton.json --reviewer "Name" --minutes 14 \
+    --checked all --decision approved           # or changes_requested --correction ... --unresolved ...
+python -m buildcheck.review summary             # review time, corrections, open issues
+python -m buildcheck.storefront serve           # http://127.0.0.1:8079 (gate enforced)
+BUILDCHECK_STOREFRONT_TEST_MODE=1 python -m buildcheck.storefront serve   # gate bypassed, labelled TEST
+python3 scripts/build_review_bundle.py          # QA zip -> review_bundle/
+bash scripts/record_fixtures.sh                 # re-record live fixtures (network needed)
 ```
-Exit codes: 0 draft produced · 2 input rejected or unsupported town · 3 source unavailable · 4 parcel ambiguous or not found · 5 incomplete (a blocker remained). `--record DIR` saves raw responses; `--replay DIR` runs offline from them. PDF output uses the Node Playwright install already on the machine, so nothing extra is needed.
+CLI exit codes: 0 draft produced · 2 input rejected or unsupported town · 3 source unavailable · 4 parcel
+ambiguous or not found · 5 incomplete.
 
-## Completed
+## Completed this sprint (2026-12-05/06)
 
-| Area | What was done |
+| Item | What was done |
 |---|---|
-| MassGIS parcels | Verified the current endpoint `services1.arcgis.com/hGdibHYSPO59RG1h/.../Massachusetts_Property_Tax_Parcels/FeatureServer/0`. Its ArcGIS item `73d4c766…` was **created 2026-04-02**, which matches the April 2026 URL change, and modified 2026-11-27. The older `L3_TAXPAR_POLY_ASSESS_gdb` service no longer appears in the MassGIS directory. 50 fields inspected. Newton = FY2026 (30,292 records), Cambridge = FY2027 (28,898). |
-| Address resolution | MassGIS `MASSGIS_POINTS_PRO` locator, then point-in-parcel, then an assessor-address check. Only exact, same-town PointAddress/Subaddress matches are accepted. |
-| Newton zoning | `gisweb.newtonma.gov/server/rest/services/Zoning/MapServer`. Layer 5 is zoning; overlays are 2 (village center), 6 (local historic districts), 1 (city floodplains) and 7 (FEMA). Intersection uses the parcel polygon, with area shares. |
-| Cambridge zoning | Socrata `yc3q-q3hf` with `intersects()` on the parcel polygon, with area shares. 260 polygons; `rowsUpdatedAt` 2026-12-02. |
-| Provenance | Each fact records source id, exact query, retrieval time, record id and vintage, or is explicitly `unknown`. Every request goes in a ledger with a SHA-256 of the response. |
-| Screening | `state_size_screen` (handoff) wrapped with input validation and GFA provenance. An assessor-sourced GFA gives an *indicative* result only; the official screen stays `unknown`. |
-| Flags | Multiple districts (slivers under 1% listed separately), combined Newton codes (e.g. `SR2/MRT`), stacked condo records, single-family code with UNITS>1, living area greater than building area, assessor zoning differing from the official layer, prior or stale fiscal year, stale or unknown layer vintage, overlays. |
-| Gate | Supported: Newton (TOWN_ID 207, plus postal villages) and Cambridge (49). Boston is explicitly excluded. "Chestnut Hill" is rejected as ambiguous. All other towns are unsupported. Inputs are validated before any network call. |
-| Reports | HTML template carries a DRAFT banner, issues, size screen, facts table, rules (with verification status), missing data, next steps, source ledger, limitations and a reviewer checklist. PDF via headless Chromium. |
-| Privacy | Owner name and mailing fields are never requested from the parcel service. |
+| 1. Registry | `sources.json` rewritten: each source has `commercial_reuse` (verified / pending / not_applicable), basis, evidence, verifier, required attribution and disclaimer. MassGIS layers carry the owner-verified attribution "Bureau of Geographic Information (MassGIS), Commonwealth of Massachusetts, Executive Office of Technology and Security Services". Cambridge zoning: PDDL v1.0 (metadata modified 2026-10-05, relayed). Cambridge overlays, historic districts, NCDs and landmarks: PDDL in portal catalog metadata, checked individually. Newton zoning: `pending` (contact gisinfo@newtonma.gov). Reports show reuse terms and attribution per source. |
+| 2. Rule schema | Versioned JSON rulesets (`rules/ma_state.json`, `newton.json`, `cambridge.json`) validated on load: every condition/requirement must cite a registered source; release requires status `approved` plus a named reviewer. Statuses: draft, not_configured, source_supported_unreconciled, reviewed, approved, retired. State: lesser of 900 sq ft / 50% of regulatory GFA; owner-occupancy and parking restricted; floodplain/aquifer special-permit exception triggered by mapped overlays. Newton Sec. 6.7.1: standard (lesser of 1,000 / 50%), conditional 1,200 (internal and detached; qualifying conditions not encoded), special permit 1,500 (detached); no extra parking; short-term rental restricted; lawful occupancy, height/setbacks, historic. Cambridge: deliberately `not_configured`; pre-reform accessory apartment rules are not used. Every pathway's determination is `not_determined`. |
+| 3. Tests | Newton pathways (each pathway, 50% binding, above-all, project-type coverage), missing GFA, assessor GFA indicative only, unknown lawful occupancy, historic district trigger, floodplain trigger. |
+| 4. Overlays | Statewide FEMA NFHL (returns geometry, replaces Newton's geometry-less FEMA layer) and MassDEP Zone II for both towns. Cambridge zoning overlays, local historic districts, NCDs and landmarks via Socrata. 96 Olde Field Rd: 89% AE + 11% AE floodway. |
+| 5-6. Interpretation | `buildcheck/interpret.py`. Evidence JSON (facts, issues, pathways, rule conditions, requirements, missing items, next steps, each with a stable id) in; `summary_points`, `questions_for_municipality`, `caveats` out, each item citing evidence ids. Validator rejects unknown/missing citations, any number not in the cited evidence, requirement statements without rule support, eligibility/approval/outcome language and URLs. Deterministic `TemplateProvider` is the default; `CallableProvider` accepts any backend and falls back to the template (with reasons recorded) on error or failed validation. No SDK, API key or API cost. |
+| 7. Review bundle | `scripts/build_review_bundle.py` builds `review_bundle/buildcheck-review-bundle-<date>.zip`: 3 samples (HTML/PDF/JSON), per-sample request ledgers (CSV), sources.json, rulesets, STATUS.md, reviewer README and review form. The build fails if owner, mailing, valuation or sale fields or personal email addresses are found. Parcel valuation fields are no longer requested at all (data minimisation; fixtures re-recorded live 2026-12-06). |
+| 8. Review workflow | `buildcheck/review.py` records reviewer, minutes (target 15), 9-item checklist, corrections, unresolved issues and decision to `reviews/reviews.jsonl`, writes the review block into the report and re-renders it. Approval requires every checklist item, no unresolved items and a `draft_pending_review` report. Latest review per report wins. |
+| 9. Storefront | `buildcheck/storefront.py` (stdlib WSGI + Jinja2 + SQLite): landing page with $79 price, market status, sample previews, address intake with project type and sizes, supported-market check, gate check at intake and again at payment, order status page, idempotent mock checkout, operator CLI to advance orders. No analytics, scripts, emails or payment provider; logs omit query strings and order ids. |
+| 10. Release gate | `buildcheck/gate.py`. Fail-closed: supported market, every required source `verified`, state and municipal rulesets approved, at least 3 approved sample reviews. Any configuration error blocks. |
 
 ## Sample reports (real properties, drafts pending review)
 
-ADU sizes are hypothetical scenario inputs. Principal GFA is either left out or taken from the assessor record and labelled as such. No measurements were invented.
+ADU sizes are hypothetical scenario inputs. Principal GFA is left out or taken from the assessor record and
+labelled as such. No measurements were invented. Regenerated 2026-12-06 from responses recorded that day.
 
 | Property | Official zoning | Notable findings |
 |---|---|---|
-| 96 Olde Field Rd, Newton (single-family, 1945) | SR3 (100%) | **FEMA AE** includes the parcel's interior point, and the parcel touches an AE **floodway**. GFA not supplied, so the size screen is unknown. |
-| 22 Lake Ave, Newton (single-family, 1929) | SR1 (100%) | Inside the **Auburndale Local Historic District**. The assessor address carries village code `AUB`. Indicative size screen only (assessor area). |
-| 90 Gore St, Cambridge (single-family, 1840) | C-1 (100%) | FY2027 data. Cambridge overlays and flood zones are not yet queried. Indicative size screen only. |
-
-Files: `samples/*.html|pdf|json`.
+| 96 Olde Field Rd, Newton (single-family, 1945), detached 750 sq ft | SR3 (100%) | FEMA AE 89% + AE floodway 11%: state flood/aquifer exception triggered. No GFA, so share-based limits unknown; within Newton's 1,200 and 1,500 sq ft figures (comparison only). |
+| 22 Lake Ave, Newton (single-family, 1929), internal 600 sq ft | SR1 (100%) | Auburndale Local Historic District (100%): historic condition triggered. Assessor GFA, so indicative only. |
+| 90 Gore St, Cambridge (single-family, 1840), attached 900 sq ft | C-1 (100%) | No mapped overlays, flood zones or Zone II. Only the state pathway is shown; Cambridge local rules not configured. |
 
 ## Test results
 
-`python -m pytest -q`: **45 passed** (2026-12-05). The README's required cases are all covered:
+`python -m pytest -q`: **106 passed** (2026-12-06), all offline.
 
-| Required case | Test |
-|---|---|
-| Missing area | `test_96_olde_field_rd`, `test_missing_proposed`, `test_unknown` |
-| Invalid area | `test_invalid_area_rejected_before_network`, `test_invalid` |
-| 900 sq ft cap | `test_size_cap_and_half_rule`, `test_cap`, `test_half` |
-| Local rules | `test_local_rules_listed_not_applied` (listed, unverified, never applied automatically) |
-| Conflicting records | `test_conflicting_records` (real: 102 Gore St, Cambridge, single-family code with UNITS=2) |
-| Multi-parcel address | `test_address_points_on_two_parcels_is_ambiguous` (synthetic stub), `test_assessor_address_mismatch_is_ambiguous`, plus a real condo (7 Springfield St, 5 stacked records) and a real multi-district parcel (246-254 Walnut St, Newton: BU2/VC3 82%, BU1/VC3 18%) |
-| Network failure | `test_network_failure_produces_no_facts`, `test_zoning_outage_leaves_zoning_unknown` |
-| Unsupported municipality | `test_unsupported_municipality_no_network` (Boston, Somerville), `TestGate` |
-| Stale source | `test_stale_sources_flagged` |
+| File | Tests | Covers |
+|---|---|---|
+| test_engine.py | 29 | resolution, failures, staleness, inputs, conflicts, multi-parcel, rendering |
+| test_rulesets.py | 21 | schema validation, Newton pathways, missing GFA, lawful occupancy, historic, floodplain, Cambridge |
+| test_interpret.py | 19 | evidence ids, template validity on 6 real properties, invented numbers, uncited requirements, banned language, fallback |
+| test_address.py | 11 | parsing, village codes, municipality gate |
+| test_storefront.py | 11 | gate blocking, input validation, idempotent mock payment, gate recheck, test mode, path whitelist, log redaction, local bind |
+| test_gate_review.py | 10 | fail-closed gate, approval rules, latest review wins |
+| test_screening.py | 5 | handoff screen |
 
-Recorded tests replay real responses captured on 2026-12-05 (`tests/fixtures/http`, 376 KB). Three resolver branches use small synthetic stubs, labelled as such in `tests/test_engine.py`, because no real address reproduced them on demand.
+Fixtures: `tests/fixtures/http` (604 KB), real responses recorded 2026-12-06. Three resolver branches use
+small synthetic stubs, labelled in `tests/test_engine.py`.
 
 ## Blockers (need a person)
 
-1. **Commercial reuse terms (decision/verification needed before selling reports).**
-   - MassGIS parcels: the ArcGIS item licence field contains only a boundary-accuracy disclaimer, not a licence. The mass.gov data pages answer automated requests with "Not allowed" (bot protection), and I did not try to get past it.
-   - MassGIS geocoder: no terms in the service metadata.
-   - Newton GIS: the copyright text reads "City of Newton GIS", with no licence. newtonma.gov also refuses automated access.
-   - Cambridge: the handoff records PDDL, but the Socrata API exposes `license: null` and cambridgema.gov refuses automated access, so I could not re-confirm it.
-   - **Ask:** someone opens these pages in a browser, or emails MassGIS and Newton GIS, and records the terms in `sources.json`.
-2. **Rule text verification.** 760 CMR 71.00, the state ADU FAQ (handoff date October 14 2026), the Newton ADU page and the Cambridge zoning ordinance could not be fetched for the same reason. The reports therefore show every rule as an *unverified paraphrase*, and no local rule is applied. A reviewer must verify or replace them. This is also the input needed to classify which districts count as "single-family residential zoning districts".
-3. **Sample review.** The three drafts need human review, using the checklist in each report, with review minutes recorded (target under 15 minutes per report).
-
-## Source limitations found
-
-- **Attribute queries time out.** On the statewide parcel layer, `WHERE SITE_ADDR=…` and `TOWN_ID+USE_CODE` queries took more than 40 seconds and timed out. The engine uses spatial queries only (about 1 second each).
-- **The locator fuzzy-matches.** "33 Schol St" returns School St at score 95.9, and "1 Main St, Newton" returns **Watertown**. Both are rejected; the suggestions appear in the notes only.
-- **Newton UNITS = 0** for single-family homes, so the unit count is reported as unknown, not zero.
-- **Newton zoning has no vintage.** The service publishes no edit date and `LastEdit` is null on sampled features.
-- **Newton FEMA layer withholds geometry,** so the overlap share is unknown. As a fallback the engine reports whether the parcel's interior point falls in the zone. The effective FEMA FIRM is the authority.
-- **Newton zoning follows parcel lines** (`POLY_TYPE` FEE), so split districts are rare: 3 split parcels (6 assessor records) found among about 3,600 records sampled.
-- **Cambridge `rowsUpdatedAt`** may not reflect real data edits, per the portal's own note.
-- **Assessor `ZONING` field** is informational only. The official layer is used and differences are flagged.
-- **Assessor areas:** `BLD_AREA` and `RES_AREA` are not regulatory GFA. `Shape__Area` is in Web Mercator m² (inflated about 1.8× at this latitude) and is never used; mapped area is computed in a local projection instead.
-- **Correction:** an early probe suggested 90 Gore St was CAM-6 in the official layer and C-1 in the assessor record. That came from a test coordinate that was not on the parcel. Parcel-polygon intersection gives C-1, matching the assessor.
+1. **Newton zoning reuse confirmation.** Ask City of Newton GIS (gisinfo@newtonma.gov) whether the Zoning
+   MapServer layers may be used in a paid report, and on what attribution terms. I have not sent any email.
+   Record the answer in `sources.json` (`newton_zoning`). Until then Newton stays blocked.
+2. **Ruleset reconciliation.** A qualified reviewer must check `rules/ma_state.json` and `rules/newton.json`
+   against the complete current 760 CMR 71.00 and Newton Sec. 6.7.1 (including the 1,200/1,500 sq ft
+   qualifying conditions and which districts count as single-family residential zoning districts), then set
+   `status: approved`, `approved_for_release: true` and `verification.reviewed_by`.
+3. **Cambridge local rules.** Needs current post-reform Cambridge ADU provisions before Cambridge can open.
+   Alternative: launch Newton only.
+4. **Sample review.** Three samples must be approved with `buildcheck.review record`. The QA bundle is ready.
+5. **AI provider decision (optional).** The template is sufficient for the validation experiment. A
+   model-backed provider needs an API key and a spending decision; it plugs into `CallableProvider` and is
+   validated the same way.
 
 ## Remaining tasks (in order)
 
-1. Resolve blockers 1–3 above. The gate requires three sample reports passing review.
-2. Cambridge overlays: identify and add Cambridge historic or conservation district, overlay district and flood-zone datasets.
-3. Encode the reviewed state rules, and a district classification table per town once rule text is verified, with a `verified` flag and a reviewer.
-4. A review workflow: a CLI to mark a report reviewed (reviewer, minutes, checklist). The final PDF should be rendered only once a report is approved.
-5. Optional AI narrative layer: a plain-language summary written by Claude from the fact ledger only, with a validator that rejects eligibility or approval language and any number not in the facts. **Needs a decision and an API key.** Estimated cost is cents per report. Templates are used until then.
-6. After the gate: static landing page, supported-town gate (reuse `municipality_gate`), Stripe Checkout in **test mode**, verified webhook, idempotent orders, private report storage, email delivery. No live payments or deployment without owner approval.
+1. Resolve blockers 1, 2 and 4 (Newton-only launch is the fastest path to a paid test).
+2. Incorporate QA corrections; re-render; record reviews.
+3. Delivery: render the final PDF only after approval; private storage; manual email by the operator
+   (no automated email without approval).
+4. Payment: Stripe Checkout in **test mode**, verified webhook and the existing idempotent order model.
+   Live payments and public deployment need owner approval.
+5. Cambridge ruleset once current provisions are available.
+
+## Source limitations found
+
+- **Attribute queries time out** on the statewide parcel layer; spatial queries only.
+- **The locator fuzzy-matches** ("33 Schol St" → School St; "1 Main St, Newton" → Watertown); only exact,
+  same-town matches are accepted.
+- **Newton UNITS = 0** for single-family homes, so units are reported unknown.
+- **Newton zoning has no vintage** (no edit date; `LastEdit` null).
+- **Newton's FEMA layer withholds geometry**; the statewide NFHL is used instead.
+- **Cambridge `rowsUpdatedAt`** may not reflect real edits; base zoning shows `license: null` in Socrata
+  although PDDL is reported in Cambridge GIS metadata.
+- **Assessor areas** are not regulatory GFA; `Shape__Area` (Web Mercator) is never used.
+- **Bot protection** on mass.gov, newtonma.gov and cambridgema.gov blocks automated reads of rule text and
+  licence pages; not circumvented.
 
 ## Environment notes
 
-- The cloud session's default network blocked every government host. A personal environment, **"event-nest-mvp (BuildCheck)"**, now allows only the MassGIS, ArcGIS, Newton, Cambridge and Census geocoder hosts, and this session uses it. Cost: $0.
-- The code lives in `buildcheck/` inside the `event-nest-mvp` repository, separate from the existing NestKit app, which was not touched.
+- Personal cloud environment "event-nest-mvp (BuildCheck)" allows only the MassGIS/ArcGIS, Newton,
+  Cambridge, mass.gov and Census geocoder hosts. Cost: $0.
+- Code lives in `buildcheck/`; the NestKit app in the same repository was not touched.

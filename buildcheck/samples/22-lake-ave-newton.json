@@ -1,9 +1,9 @@
 {
  "meta": {
   "engine_version": "0.2.0",
-  "generated_at": "2026-12-05T23:27:34+00:00",
+  "generated_at": "2026-12-06T00:05:38+00:00",
   "status": "draft_pending_review",
-  "report_id": "02fc78a1b60b"
+  "report_id": "72f000ad4551"
  },
  "request": {
   "address": "22 Lake Ave",
@@ -20,8 +20,8 @@
    "value": "22 LAKE AVE  AUB",
    "status": "known",
    "source_id": "ma_parcels",
-   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:31+00:00",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-06T00:03:55+00:00",
    "record_id": "43034 0003",
    "vintage": "service edited 2026-11-27; assessor FY2026",
    "note": "assessor village code AUB",
@@ -33,8 +33,8 @@
    "value": "43034 0003",
    "status": "known",
    "source_id": "ma_parcels",
-   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:31+00:00",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-06T00:03:55+00:00",
    "record_id": "43034 0003",
    "vintage": "service edited 2026-11-27; assessor FY2026",
    "note": null,
@@ -46,8 +46,8 @@
    "value": "F_724821_2949676",
    "status": "known",
    "source_id": "ma_parcels",
-   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:31+00:00",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-06T00:03:55+00:00",
    "record_id": "43034 0003",
    "vintage": "service edited 2026-11-27; assessor FY2026",
    "note": null,
@@ -59,8 +59,8 @@
    "value": "1010 Single Family Residential",
    "status": "known",
    "source_id": "ma_parcels",
-   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:31+00:00",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-06T00:03:55+00:00",
    "record_id": "43034 0003",
    "vintage": "service edited 2026-11-27; assessor FY2026",
    "note": null,
@@ -72,8 +72,8 @@
    "value": null,
    "status": "unknown",
    "source_id": "ma_parcels",
-   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:31+00:00",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-06T00:03:55+00:00",
    "record_id": "43034 0003",
    "vintage": "service edited 2026-11-27; assessor FY2026",
    "note": "units not recorded (0 or blank in assessor data)",
@@ -85,8 +85,8 @@
    "value": 1929,
    "status": "known",
    "source_id": "ma_parcels",
-   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:31+00:00",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-06T00:03:55+00:00",
    "record_id": "43034 0003",
    "vintage": "service edited 2026-11-27; assessor FY2026",
    "note": null,
@@ -98,8 +98,8 @@
    "value": 2364,
    "status": "known",
    "source_id": "ma_parcels",
-   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:31+00:00",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-06T00:03:55+00:00",
    "record_id": "43034 0003",
    "vintage": "service edited 2026-11-27; assessor FY2026",
    "note": "assessor living area; NOT regulatory gross floor area",
@@ -111,8 +111,8 @@
    "value": 3647,
    "status": "known",
    "source_id": "ma_parcels",
-   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:31+00:00",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-06T00:03:55+00:00",
    "record_id": "43034 0003",
    "vintage": "service edited 2026-11-27; assessor FY2026",
    "note": "assessor gross building area; definition differs from 760 CMR 71.00 GFA",
@@ -124,8 +124,8 @@
    "value": "Colonial",
    "status": "known",
    "source_id": "ma_parcels",
-   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:31+00:00",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-06T00:03:55+00:00",
    "record_id": "43034 0003",
    "vintage": "service edited 2026-11-27; assessor FY2026",
    "note": null,
@@ -137,8 +137,8 @@
    "value": "2.75",
    "status": "known",
    "source_id": "ma_parcels",
-   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:31+00:00",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-06T00:03:55+00:00",
    "record_id": "43034 0003",
    "vintage": "service edited 2026-11-27; assessor FY2026",
    "note": null,
@@ -150,8 +150,8 @@
    "value": "0.2548 acres (= 11,099 sq ft)",
    "status": "known",
    "source_id": "ma_parcels",
-   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:31+00:00",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-06T00:03:55+00:00",
    "record_id": "43034 0003",
    "vintage": "service edited 2026-11-27; assessor FY2026",
    "note": "assessor figure; not a survey",
@@ -163,8 +163,8 @@
    "value": "SR1",
    "status": "known",
    "source_id": "ma_parcels",
-   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:31+00:00",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-06T00:03:55+00:00",
    "record_id": "43034 0003",
    "vintage": "service edited 2026-11-27; assessor FY2026",
    "note": "assessor attribute, informational only; official zoning layer governs",
@@ -176,8 +176,8 @@
    "value": 2026,
    "status": "known",
    "source_id": "ma_parcels",
-   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:31+00:00",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-06T00:03:55+00:00",
    "record_id": "43034 0003",
    "vintage": "service edited 2026-11-27; assessor FY2026",
    "note": null,
@@ -189,8 +189,8 @@
    "value": 12029,
    "status": "known",
    "source_id": "ma_parcels",
-   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:31+00:00",
+   "query_url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-06T00:03:55+00:00",
    "record_id": "F_724821_2949676",
    "vintage": "service edited 2026-11-27; assessor FY2026",
    "note": "computed from MassGIS parcel polygon; parcel maps are not survey-grade",
@@ -203,7 +203,7 @@
    "status": "known",
    "source_id": "newton_zoning",
    "query_url": "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/5/query (POST, parcel polygon intersects)",
-   "retrieved_at": "2026-12-05T23:27:34+00:00",
+   "retrieved_at": "2026-12-06T00:05:38+00:00",
    "record_id": "4012",
    "vintage": "unknown",
    "note": "Newton's Zoning service publishes no edit date and sampled features have LastEdit null; data vintage unknown. Confirm against the official zoning map.",
@@ -216,7 +216,7 @@
    "status": "known",
    "source_id": "newton_zoning",
    "query_url": "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/2/query (POST, parcel polygon intersects)",
-   "retrieved_at": "2026-12-05T23:27:34+00:00",
+   "retrieved_at": "2026-12-06T00:05:38+00:00",
    "record_id": null,
    "vintage": "unknown",
    "note": "absence in a GIS layer is not a legal determination",
@@ -229,7 +229,7 @@
    "status": "known",
    "source_id": "newton_zoning",
    "query_url": "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/6/query (POST, parcel polygon intersects)",
-   "retrieved_at": "2026-12-05T23:27:34+00:00",
+   "retrieved_at": "2026-12-06T00:05:38+00:00",
    "record_id": "1",
    "vintage": "unknown",
    "note": null,
@@ -242,7 +242,7 @@
    "status": "known",
    "source_id": "newton_zoning",
    "query_url": "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/1/query (POST, parcel polygon intersects)",
-   "retrieved_at": "2026-12-05T23:27:34+00:00",
+   "retrieved_at": "2026-12-06T00:05:38+00:00",
    "record_id": null,
    "vintage": "unknown",
    "note": "absence in a GIS layer is not a legal determination",
@@ -250,14 +250,27 @@
   },
   {
    "key": "overlay_fema_flood_zones",
-   "label": "FEMA flood hazard zone",
+   "label": "FEMA flood hazard zone (National Flood Hazard Layer)",
    "value": "none intersecting in published layer",
    "status": "known",
-   "source_id": "newton_zoning",
-   "query_url": "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/7/query (POST, parcel polygon intersects)",
-   "retrieved_at": "2026-12-05T23:27:34+00:00",
+   "source_id": "ma_nfhl",
+   "query_url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer/0/query (POST, parcel polygon intersects)",
+   "retrieved_at": "2026-12-06T00:05:38+00:00",
    "record_id": null,
-   "vintage": "unknown",
+   "vintage": null,
+   "note": "absence in a GIS layer is not a legal determination",
+   "flags": []
+  },
+  {
+   "key": "overlay_zone2_wellhead",
+   "label": "MassDEP Zone II wellhead protection area (water supply; local aquifer protection rules may apply)",
+   "value": "none intersecting in published layer",
+   "status": "known",
+   "source_id": "ma_zone2",
+   "query_url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0/query (POST, parcel polygon intersects)",
+   "retrieved_at": "2026-12-06T00:05:38+00:00",
+   "record_id": null,
+   "vintage": null,
    "note": "absence in a GIS layer is not a legal determination",
    "flags": []
   }
@@ -279,14 +292,29 @@
    "text": "Zoning layer publishes no edit date; confirm district against the adopted zoning map."
   },
   {
+   "code": "RULESET_UNRECONCILED_MA-STATE-ADU",
+   "severity": "warning",
+   "text": "MA-STATE-ADU v2026-12-05.1 is 'source_supported_unreconciled': source-supported research, not a reconciled ruleset. Reviewer must verify."
+  },
+  {
+   "code": "RULESET_UNRECONCILED_NEWTON-ADU",
+   "severity": "warning",
+   "text": "NEWTON-ADU v2026-12-05.1 is 'source_supported_unreconciled': source-supported research, not a reconciled ruleset. Reviewer must verify."
+  },
+  {
    "code": "GFA_FROM_ASSESSOR",
    "severity": "warning",
-   "text": "Principal GFA came from an assessor record, which is not regulatory gross floor area. Indicative only: within_state_size_threshold (indicative threshold 900 sq ft)."
+   "text": "Principal GFA came from an assessor record, which is not regulatory gross floor area. Indicative only: within state size threshold (indicative threshold 900 sq ft)."
   },
   {
    "code": "PRIOR_FY_ASSESSOR",
    "severity": "info",
    "text": "Assessor data is FY2026 (current is FY2027); recent changes may be missing."
+  },
+  {
+   "code": "LOCAL_PATHWAY_SIZE_NEWTON-CONDITIONAL-1200",
+   "severity": "info",
+   "text": "Proposed size is within the 1,200 sq ft size limit of 'Newton conditional pathway (certain internal and detached ADUs)' (Conditional pathway (qualifying conditions not yet encoded)). Size is one of several conditions; others are unverified or not encoded."
   }
  ],
  "missing": [
@@ -296,13 +324,14 @@
   "source_id": "newton_zoning",
   "vintage": null,
   "vintage_note": "Newton's Zoning service publishes no edit date and sampled features have LastEdit null; data vintage unknown. Confirm against the official zoning map.",
-  "retrieved_at": "2026-12-05T23:27:34+00:00",
+  "retrieved_at": "2026-12-06T00:05:38+00:00",
   "query_urls": [
    "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/5/query (POST, parcel polygon intersects)",
    "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/2/query (POST, parcel polygon intersects)",
    "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/6/query (POST, parcel polygon intersects)",
    "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/1/query (POST, parcel polygon intersects)",
-   "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/7/query (POST, parcel polygon intersects)"
+   "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer/0/query (POST, parcel polygon intersects)",
+   "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0/query (POST, parcel polygon intersects)"
   ],
   "base": [
    {
@@ -338,7 +367,8 @@
     }
    ],
    "city_floodplains": [],
-   "fema_flood_zones": []
+   "fema_flood_zones": [],
+   "zone2_wellhead": []
   },
   "multiple_districts": false,
   "sliver_threshold": 0.01
@@ -354,46 +384,315 @@
   "indicative_result": "within_state_size_threshold",
   "indicative_threshold_sqft": 900
  },
- "rules": {
-  "state": [
-   {
-    "id": "STATE-SIZE",
-    "source_id": "ma_adu",
-    "verified": false,
-    "applied": true,
-    "text": "A protected use ADU may not exceed one-half of the gross floor area of the principal dwelling or 900 square feet, whichever is smaller (paraphrase carried from handoff screening helper)."
+ "rulesets": [
+  {
+   "ruleset_id": "MA-STATE-ADU",
+   "jurisdiction": "MA",
+   "level": "state",
+   "version": "2026-12-05.1",
+   "effective_date": null,
+   "status": "source_supported_unreconciled",
+   "approved_for_release": false,
+   "verification": {
+    "researched_by": "owner research relayed 2026-12-05",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Provisions below are source-supported research, not a reconciled legal ruleset. BuildCheck could not fetch the regulation text (mass.gov refuses automated access)."
    },
-   {
-    "id": "STATE-DISTRICT",
-    "source_id": "ma_adu",
-    "verified": false,
-    "applied": false,
-    "text": "State protections apply to ADUs in single-family residential zoning districts. Whether this parcel's district qualifies is not determined by BuildCheck (paraphrase, requires review)."
+   "citations": [
+    {
+     "id": "760CMR71",
+     "source_id": "ma_adu",
+     "label": "760 CMR 71.00 (regulation landing page and text)",
+     "url": "https://www.mass.gov/doc/760-cmr-71-protected-use-accessory-dwelling-units/download"
+    },
+    {
+     "id": "760CMR71-03-LII",
+     "source_id": "ma_adu",
+     "label": "760 CMR 71.03 (secondary reference, Cornell LII)",
+     "url": "https://www.law.cornell.edu/regulations/massachusetts/760-CMR-71-03"
+    }
+   ],
+   "requirements": [
+    {
+     "id": "owner_occupancy_restricted",
+     "citation": "760CMR71",
+     "text": "State law restricts municipalities from imposing owner-occupancy requirements on protected-use ADUs."
+    },
+    {
+     "id": "parking_restricted",
+     "citation": "760CMR71",
+     "text": "State law restricts parking requirements for protected-use ADUs."
+    },
+    {
+     "id": "local_more_permissive",
+     "citation": "760CMR71",
+     "text": "Municipalities may adopt local regulations that are more permissive than the state protections."
+    }
+   ]
+  },
+  {
+   "ruleset_id": "NEWTON-ADU",
+   "jurisdiction": "NEWTON",
+   "level": "municipal",
+   "version": "2026-12-05.1",
+   "effective_date": null,
+   "status": "source_supported_unreconciled",
+   "approved_for_release": false,
+   "verification": {
+    "researched_by": "owner research relayed 2026-12-05",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Source-supported research only. The complete current ordinance, amendments and exceptions have not been reconciled. Conditions for the 1,200 and 1,500 sq ft pathways are not yet encoded."
    },
-   {
-    "id": "STATE-ONE-PER-LOT",
-    "source_id": "ma_adu",
-    "verified": false,
-    "applied": false,
-    "text": "State protection covers one ADU per lot; additional ADUs depend on local zoning (paraphrase, requires review)."
+   "citations": [
+    {
+     "id": "NZO-6.7.1",
+     "source_id": "newton_zo_671",
+     "label": "Newton Zoning Ordinance Ch. 30, Sec. 6.7.1",
+     "url": "https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=135"
+    },
+    {
+     "id": "NEWTON-ADU-GUIDE",
+     "source_id": "newton_adu",
+     "label": "Newton ADU guidance",
+     "url": "https://www.newtonma.gov/government/planning/zoning-and-development/zoning-updates/accessory-dwelling-units-adu"
+    }
+   ],
+   "requirements": [
+    {
+     "id": "no_additional_parking",
+     "citation": "NEWTON-ADU-GUIDE",
+     "text": "Newton does not require additional parking for an ADU."
+    },
+    {
+     "id": "short_term_rental_restricted",
+     "citation": "NEWTON-ADU-GUIDE",
+     "text": "Newton restricts short-term rental of ADUs."
+    },
+    {
+     "id": "other_standards",
+     "citation": "NZO-6.7.1",
+     "text": "Separate height, setback, lawful occupancy, historic structure and other requirements apply."
+    }
+   ]
+  }
+ ],
+ "pathways": [
+  {
+   "ruleset_id": "MA-STATE-ADU",
+   "ruleset_version": "2026-12-05.1",
+   "ruleset_status": "source_supported_unreconciled",
+   "pathway_id": "MA-PROTECTED-USE",
+   "name": "State protected-use ADU",
+   "level": "state",
+   "review": "Protected use under state law; some local regulation may still apply",
+   "project_type_covered": true,
+   "size": {
+    "type": "lesser_of",
+    "max_sqft": 900,
+    "max_pct_principal_gfa": 50,
+    "limit_sqft": null,
+    "result": "unknown",
+    "basis": "principal GFA source 'assessor_record' is not regulatory GFA",
+    "note": null,
+    "indicative_limit_sqft": 900,
+    "indicative_result": "within"
    },
-   {
-    "id": "STATE-LOCAL-REGS",
-    "source_id": "ma_faq",
-    "verified": false,
-    "applied": false,
-    "text": "Municipalities may still apply some reasonable regulations (for example site plan review, dimensional, design, historic-district and health/septic requirements) within limits set by the regulation (paraphrase, requires review)."
-   }
+   "conditions": [
+    {
+     "id": "district_qualifies",
+     "text": "State protections depend on the zoning district and applicable statutory conditions, not on the assessor's single-family property classification.",
+     "citation": "760CMR71",
+     "status": "needs_review",
+     "detail": "Official district(s): SR1. District classification for state protections has not been reviewed."
+    },
+    {
+     "id": "regulatory_gfa",
+     "text": "The size threshold uses the principal dwelling's regulatory gross floor area; assessor living area is not a substitute.",
+     "citation": "760CMR71",
+     "status": "not_regulatory",
+     "detail": "GFA source 'assessor_record' is not regulatory GFA"
+    }
+   ],
+   "exceptions": [
+    {
+     "id": "flood_aquifer_special_permit",
+     "text": "Floodplain and aquifer protection overlays can involve special permit pathways under specified conditions.",
+     "citation": "760CMR71",
+     "status": "not_triggered_in_published_data",
+     "detail": null
+    }
+   ],
+   "citation": {
+    "id": "760CMR71",
+    "source_id": "ma_adu",
+    "label": "760 CMR 71.00 (regulation landing page and text)",
+    "url": "https://www.mass.gov/doc/760-cmr-71-protected-use-accessory-dwelling-units/download"
+   },
+   "determination": "not_determined"
+  },
+  {
+   "ruleset_id": "NEWTON-ADU",
+   "ruleset_version": "2026-12-05.1",
+   "ruleset_status": "source_supported_unreconciled",
+   "pathway_id": "NEWTON-STANDARD",
+   "name": "Newton standard local ADU pathway",
+   "level": "municipal",
+   "review": "Standard local pathway (review type to be confirmed against Sec. 6.7.1)",
+   "project_type_covered": true,
+   "size": {
+    "type": "lesser_of",
+    "max_sqft": 1000,
+    "max_pct_principal_gfa": 50,
+    "limit_sqft": null,
+    "result": "unknown",
+    "basis": "principal GFA source 'assessor_record' is not regulatory GFA",
+    "note": null,
+    "indicative_limit_sqft": 1000,
+    "indicative_result": "within"
+   },
+   "conditions": [
+    {
+     "id": "lawful_occupancy",
+     "text": "Lawful occupancy requirements apply; lawful status of the existing dwelling is not available from public GIS data.",
+     "citation": "NZO-6.7.1",
+     "status": "unknown",
+     "detail": "not available from the public datasets used"
+    },
+    {
+     "id": "height_setbacks",
+     "text": "Separate height and setback requirements apply.",
+     "citation": "NZO-6.7.1",
+     "status": "not_evaluated",
+     "detail": "site-specific; not determinable from public GIS data"
+    },
+    {
+     "id": "historic_structure",
+     "text": "Historic structure and historic district requirements may apply.",
+     "citation": "NZO-6.7.1",
+     "status": "triggered",
+     "detail": "parcel intersects: Auburndale"
+    }
+   ],
+   "exceptions": [],
+   "citation": {
+    "id": "NZO-6.7.1",
+    "source_id": "newton_zo_671",
+    "label": "Newton Zoning Ordinance Ch. 30, Sec. 6.7.1",
+    "url": "https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=135"
+   },
+   "determination": "not_determined"
+  },
+  {
+   "ruleset_id": "NEWTON-ADU",
+   "ruleset_version": "2026-12-05.1",
+   "ruleset_status": "source_supported_unreconciled",
+   "pathway_id": "NEWTON-CONDITIONAL-1200",
+   "name": "Newton conditional pathway (certain internal and detached ADUs)",
+   "level": "municipal",
+   "review": "Conditional pathway (qualifying conditions not yet encoded)",
+   "project_type_covered": true,
+   "size": {
+    "type": "absolute",
+    "max_sqft": 1200,
+    "max_pct_principal_gfa": null,
+    "limit_sqft": 1200,
+    "result": "within",
+    "basis": "absolute cap",
+    "note": "Whether a share-of-principal-GFA limit also applies has not been reconciled."
+   },
+   "conditions": [
+    {
+     "id": "qualifying_conditions",
+     "text": "Only certain internal and detached ADUs qualify; the qualifying conditions in Sec. 6.7.1 are not yet encoded.",
+     "citation": "NZO-6.7.1",
+     "status": "not_evaluated",
+     "detail": "condition not yet encoded; requires review"
+    },
+    {
+     "id": "lawful_occupancy",
+     "text": "Lawful occupancy requirements apply; lawful status of the existing dwelling is not available from public GIS data.",
+     "citation": "NZO-6.7.1",
+     "status": "unknown",
+     "detail": "not available from the public datasets used"
+    },
+    {
+     "id": "historic_structure",
+     "text": "Historic structure and historic district requirements may apply.",
+     "citation": "NZO-6.7.1",
+     "status": "triggered",
+     "detail": "parcel intersects: Auburndale"
+    }
+   ],
+   "exceptions": [],
+   "citation": {
+    "id": "NZO-6.7.1",
+    "source_id": "newton_zo_671",
+    "label": "Newton Zoning Ordinance Ch. 30, Sec. 6.7.1",
+    "url": "https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=135"
+   },
+   "determination": "not_determined"
+  },
+  {
+   "ruleset_id": "NEWTON-ADU",
+   "ruleset_version": "2026-12-05.1",
+   "ruleset_status": "source_supported_unreconciled",
+   "pathway_id": "NEWTON-SP-1500",
+   "name": "Newton special permit pathway (detached ADUs)",
+   "level": "municipal",
+   "review": "Special permit (discretionary)",
+   "project_type_covered": false,
+   "size": {
+    "type": "absolute",
+    "max_sqft": 1500,
+    "max_pct_principal_gfa": null,
+    "limit_sqft": 1500,
+    "result": "within",
+    "basis": "absolute cap",
+    "note": "Whether a share-of-principal-GFA limit also applies has not been reconciled."
+   },
+   "conditions": [
+    {
+     "id": "special_permit_findings",
+     "text": "Requires a discretionary special permit; findings and conditions are not encoded.",
+     "citation": "NZO-6.7.1",
+     "status": "not_evaluated",
+     "detail": "condition not yet encoded; requires review"
+    },
+    {
+     "id": "lawful_occupancy",
+     "text": "Lawful occupancy requirements apply; lawful status of the existing dwelling is not available from public GIS data.",
+     "citation": "NZO-6.7.1",
+     "status": "unknown",
+     "detail": "not available from the public datasets used"
+    },
+    {
+     "id": "historic_structure",
+     "text": "Historic structure and historic district requirements may apply.",
+     "citation": "NZO-6.7.1",
+     "status": "triggered",
+     "detail": "parcel intersects: Auburndale"
+    }
+   ],
+   "exceptions": [],
+   "citation": {
+    "id": "NZO-6.7.1",
+    "source_id": "newton_zo_671",
+    "label": "Newton Zoning Ordinance Ch. 30, Sec. 6.7.1",
+    "url": "https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=135"
+   },
+   "determination": "not_determined"
+  }
+ ],
+ "overlay_hits": {
+  "village_center_overlay": [],
+  "local_historic_districts": [
+   "Auburndale"
   ],
-  "local": [
-   {
-    "id": "NEWTON-ADU",
-    "source_id": "newton_adu",
-    "verified": false,
-    "applied": false,
-    "text": "Newton's local ADU provisions (Newton Zoning Ordinance, Chapter 30) have not yet been reviewed by BuildCheck. Local rules may be more permissive than state minimums."
-   }
-  ]
+  "city_floodplains": [],
+  "fema_flood_zones": [],
+  "zone2_wellhead": []
  },
  "next_steps": [
   "Confirm the zoning district and any overlays with the City of Newton Planning & Development Department before design work.",
@@ -424,14 +723,14 @@
   "notes": [],
   "query_urls": [
    "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/MASSGIS_POINTS_PRO/GeocodeServer/findAddressCandidates?Address=22+LAKE+AVE&City=Newton&Region=MA&outSR=4326&outFields=Match_addr%2CAddr_type%2CScore%2CCity%2CPostal%2CAddNum%2CStPreDir%2CStName%2CStType%2CStDir%2CSubAddr&maxLocations=10&f=json",
-   "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json"
+   "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CShape__Area&returnGeometry=true&outSR=4326&f=json"
   ]
  },
  "ledger": [
   {
    "method": "GET",
    "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/MASSGIS_POINTS_PRO/GeocodeServer/findAddressCandidates?Address=22+LAKE+AVE&City=Newton&Region=MA&outSR=4326&outFields=Match_addr%2CAddr_type%2CScore%2CCity%2CPostal%2CAddNum%2CStPreDir%2CStName%2CStType%2CStDir%2CSubAddr&maxLocations=10&f=json",
-   "retrieved_at": "2026-12-05T23:23:31+00:00",
+   "retrieved_at": "2026-12-06T00:03:55+00:00",
    "status": 200,
    "sha256": "d7845bbdce9d6dba1230603b6d998cb424b75aaa0a40fe2be67074773d7cbcb9",
    "key": "1065113aff24047a07f6478d",
@@ -439,17 +738,17 @@
   },
   {
    "method": "GET",
-   "url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CBLDG_VAL%2CLAND_VAL%2CTOTAL_VAL%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:31+00:00",
+   "url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=-71.246028%2C42.341751&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CMAP_PAR_ID%2CLOC_ID%2CPROP_ID%2CPOLY_TYPE%2CTOWN_ID%2CSITE_ADDR%2CADDR_NUM%2CFULL_STR%2CLOCATION%2CCITY%2CZIP%2CUSE_CODE%2CUSE_DESC%2CZONING%2CYEAR_BUILT%2CBLD_AREA%2CRES_AREA%2CUNITS%2CNUM_ROOMS%2CSTYLE%2CSTORIES%2CLOT_SIZE%2CLOT_UNITS%2CFY%2CLAST_EDIT%2CShape__Area&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-06T00:03:55+00:00",
    "status": 200,
-   "sha256": "b1685edd83c9dabdfb6878eb563abb55c84b7b21bff999d79c7a85d904654a78",
-   "key": "cecf84df727c77358d269823",
+   "sha256": "e8c4104a48b7172b03e6a25c539b4a4420d82972d2a704f77acfd2e36e89da8a",
+   "key": "0e3b070c1f65d8fa9278235a",
    "replayed": true
   },
   {
    "method": "GET",
    "url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0?f=json",
-   "retrieved_at": "2026-12-05T23:24:58+00:00",
+   "retrieved_at": "2026-12-06T00:04:18+00:00",
    "status": 200,
    "sha256": "dc3d6262222bce032ae0b2a3ec3ada51418e152e28c3628c6813b8c3334db67e",
    "key": "2f1144adfc2842e77b6e1956",
@@ -458,7 +757,7 @@
   {
    "method": "POST",
    "url": "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/5/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.2459889812918%2C+42.3419032227354%5D%2C+%5B-71.2457685603293%2C+42.3418297844853%5D%2C+%5B-71.2459089280618%2C+42.3415931565908%5D%2C+%5B-71.2459833433824%2C+42.3416189890764%5D%2C+%5B-71.2460671357849%2C+42.3416481624789%5D%2C+%5B-71.2461717661156%2C+42.3416845913155%5D%2C+%5B-71.2462992624657%2C+42.3417291388769%5D%2C+%5B-71.2462971650584%2C+42.3417401339436%5D%2C+%5B-71.2462938463807%2C+42.3417606216322%5D%2C+%5B-71.2462909916192%2C+42.3417810239169%5D%2C+%5B-71.2462885976544%2C+42.3418015136457%5D%2C+%5B-71.2462868962763%2C+42.3418220904298%5D%2C+%5B-71.2462854282397%2C+42.3418425822016%5D%2C+%5B-71.2462844210049%2C+42.3418631605172%5D%2C+%5B-71.2462840879712%2C+42.3418887144007%5D%2C+%5B-71.2462830858934%2C+42.3419080062188%5D%2C+%5B-71.2462825461743%2C+42.3419272990571%5D%2C+%5B-71.2462824684681%2C+42.3419466793423%5D%2C+%5B-71.2462831578524%2C+42.3419748057979%5D%2C+%5B-71.2462833006844%2C+42.3419806480689%5D%2C+%5B-71.2460192212047%2C+42.3419109293656%5D%2C+%5B-71.2460145079093%2C+42.3419096846619%5D%2C+%5B-71.2459889812918%2C+42.3419032227354%5D%5D%5D%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPolygon&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:32+00:00",
+   "retrieved_at": "2026-12-06T00:03:56+00:00",
    "status": 200,
    "sha256": "088299e3a79e2f8075eceda3b72b420c552001f5b921db6bec1c2a79765458d7",
    "key": "3d78834d50623db56ed264f6",
@@ -467,7 +766,7 @@
   {
    "method": "POST",
    "url": "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/2/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.2459889812918%2C+42.3419032227354%5D%2C+%5B-71.2457685603293%2C+42.3418297844853%5D%2C+%5B-71.2459089280618%2C+42.3415931565908%5D%2C+%5B-71.2459833433824%2C+42.3416189890764%5D%2C+%5B-71.2460671357849%2C+42.3416481624789%5D%2C+%5B-71.2461717661156%2C+42.3416845913155%5D%2C+%5B-71.2462992624657%2C+42.3417291388769%5D%2C+%5B-71.2462971650584%2C+42.3417401339436%5D%2C+%5B-71.2462938463807%2C+42.3417606216322%5D%2C+%5B-71.2462909916192%2C+42.3417810239169%5D%2C+%5B-71.2462885976544%2C+42.3418015136457%5D%2C+%5B-71.2462868962763%2C+42.3418220904298%5D%2C+%5B-71.2462854282397%2C+42.3418425822016%5D%2C+%5B-71.2462844210049%2C+42.3418631605172%5D%2C+%5B-71.2462840879712%2C+42.3418887144007%5D%2C+%5B-71.2462830858934%2C+42.3419080062188%5D%2C+%5B-71.2462825461743%2C+42.3419272990571%5D%2C+%5B-71.2462824684681%2C+42.3419466793423%5D%2C+%5B-71.2462831578524%2C+42.3419748057979%5D%2C+%5B-71.2462833006844%2C+42.3419806480689%5D%2C+%5B-71.2460192212047%2C+42.3419109293656%5D%2C+%5B-71.2460145079093%2C+42.3419096846619%5D%2C+%5B-71.2459889812918%2C+42.3419032227354%5D%5D%5D%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPolygon&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:32+00:00",
+   "retrieved_at": "2026-12-06T00:03:56+00:00",
    "status": 200,
    "sha256": "3cbf770661d36cdf8b1c5500dcded17a61a12326c2f1d83ba08642b534c9ae38",
    "key": "2214c9bc421e236fb2409159",
@@ -476,7 +775,7 @@
   {
    "method": "POST",
    "url": "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/6/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.2459889812918%2C+42.3419032227354%5D%2C+%5B-71.2457685603293%2C+42.3418297844853%5D%2C+%5B-71.2459089280618%2C+42.3415931565908%5D%2C+%5B-71.2459833433824%2C+42.3416189890764%5D%2C+%5B-71.2460671357849%2C+42.3416481624789%5D%2C+%5B-71.2461717661156%2C+42.3416845913155%5D%2C+%5B-71.2462992624657%2C+42.3417291388769%5D%2C+%5B-71.2462971650584%2C+42.3417401339436%5D%2C+%5B-71.2462938463807%2C+42.3417606216322%5D%2C+%5B-71.2462909916192%2C+42.3417810239169%5D%2C+%5B-71.2462885976544%2C+42.3418015136457%5D%2C+%5B-71.2462868962763%2C+42.3418220904298%5D%2C+%5B-71.2462854282397%2C+42.3418425822016%5D%2C+%5B-71.2462844210049%2C+42.3418631605172%5D%2C+%5B-71.2462840879712%2C+42.3418887144007%5D%2C+%5B-71.2462830858934%2C+42.3419080062188%5D%2C+%5B-71.2462825461743%2C+42.3419272990571%5D%2C+%5B-71.2462824684681%2C+42.3419466793423%5D%2C+%5B-71.2462831578524%2C+42.3419748057979%5D%2C+%5B-71.2462833006844%2C+42.3419806480689%5D%2C+%5B-71.2460192212047%2C+42.3419109293656%5D%2C+%5B-71.2460145079093%2C+42.3419096846619%5D%2C+%5B-71.2459889812918%2C+42.3419032227354%5D%5D%5D%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPolygon&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:32+00:00",
+   "retrieved_at": "2026-12-06T00:03:56+00:00",
    "status": 200,
    "sha256": "b15427dbe90f371405eb9316ed0d724c471b373952a2a39c5cf48bf84edbfb4c",
    "key": "39b9f00a6323fa0cca3627f5",
@@ -485,7 +784,7 @@
   {
    "method": "POST",
    "url": "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/1/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.2459889812918%2C+42.3419032227354%5D%2C+%5B-71.2457685603293%2C+42.3418297844853%5D%2C+%5B-71.2459089280618%2C+42.3415931565908%5D%2C+%5B-71.2459833433824%2C+42.3416189890764%5D%2C+%5B-71.2460671357849%2C+42.3416481624789%5D%2C+%5B-71.2461717661156%2C+42.3416845913155%5D%2C+%5B-71.2462992624657%2C+42.3417291388769%5D%2C+%5B-71.2462971650584%2C+42.3417401339436%5D%2C+%5B-71.2462938463807%2C+42.3417606216322%5D%2C+%5B-71.2462909916192%2C+42.3417810239169%5D%2C+%5B-71.2462885976544%2C+42.3418015136457%5D%2C+%5B-71.2462868962763%2C+42.3418220904298%5D%2C+%5B-71.2462854282397%2C+42.3418425822016%5D%2C+%5B-71.2462844210049%2C+42.3418631605172%5D%2C+%5B-71.2462840879712%2C+42.3418887144007%5D%2C+%5B-71.2462830858934%2C+42.3419080062188%5D%2C+%5B-71.2462825461743%2C+42.3419272990571%5D%2C+%5B-71.2462824684681%2C+42.3419466793423%5D%2C+%5B-71.2462831578524%2C+42.3419748057979%5D%2C+%5B-71.2462833006844%2C+42.3419806480689%5D%2C+%5B-71.2460192212047%2C+42.3419109293656%5D%2C+%5B-71.2460145079093%2C+42.3419096846619%5D%2C+%5B-71.2459889812918%2C+42.3419032227354%5D%5D%5D%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPolygon&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:32+00:00",
+   "retrieved_at": "2026-12-06T00:03:56+00:00",
    "status": 200,
    "sha256": "6d57617e6ae409329deb209994144690ad579b1fa93b0b3fd4eb143cfc93573c",
    "key": "d9b3b7beab4706f90126b826",
@@ -493,11 +792,20 @@
   },
   {
    "method": "POST",
-   "url": "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer/7/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.2459889812918%2C+42.3419032227354%5D%2C+%5B-71.2457685603293%2C+42.3418297844853%5D%2C+%5B-71.2459089280618%2C+42.3415931565908%5D%2C+%5B-71.2459833433824%2C+42.3416189890764%5D%2C+%5B-71.2460671357849%2C+42.3416481624789%5D%2C+%5B-71.2461717661156%2C+42.3416845913155%5D%2C+%5B-71.2462992624657%2C+42.3417291388769%5D%2C+%5B-71.2462971650584%2C+42.3417401339436%5D%2C+%5B-71.2462938463807%2C+42.3417606216322%5D%2C+%5B-71.2462909916192%2C+42.3417810239169%5D%2C+%5B-71.2462885976544%2C+42.3418015136457%5D%2C+%5B-71.2462868962763%2C+42.3418220904298%5D%2C+%5B-71.2462854282397%2C+42.3418425822016%5D%2C+%5B-71.2462844210049%2C+42.3418631605172%5D%2C+%5B-71.2462840879712%2C+42.3418887144007%5D%2C+%5B-71.2462830858934%2C+42.3419080062188%5D%2C+%5B-71.2462825461743%2C+42.3419272990571%5D%2C+%5B-71.2462824684681%2C+42.3419466793423%5D%2C+%5B-71.2462831578524%2C+42.3419748057979%5D%2C+%5B-71.2462833006844%2C+42.3419806480689%5D%2C+%5B-71.2460192212047%2C+42.3419109293656%5D%2C+%5B-71.2460145079093%2C+42.3419096846619%5D%2C+%5B-71.2459889812918%2C+42.3419032227354%5D%5D%5D%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPolygon&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&f=json",
-   "retrieved_at": "2026-12-05T23:23:32+00:00",
+   "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer/0/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.2459889812918%2C+42.3419032227354%5D%2C+%5B-71.2457685603293%2C+42.3418297844853%5D%2C+%5B-71.2459089280618%2C+42.3415931565908%5D%2C+%5B-71.2459833433824%2C+42.3416189890764%5D%2C+%5B-71.2460671357849%2C+42.3416481624789%5D%2C+%5B-71.2461717661156%2C+42.3416845913155%5D%2C+%5B-71.2462992624657%2C+42.3417291388769%5D%2C+%5B-71.2462971650584%2C+42.3417401339436%5D%2C+%5B-71.2462938463807%2C+42.3417606216322%5D%2C+%5B-71.2462909916192%2C+42.3417810239169%5D%2C+%5B-71.2462885976544%2C+42.3418015136457%5D%2C+%5B-71.2462868962763%2C+42.3418220904298%5D%2C+%5B-71.2462854282397%2C+42.3418425822016%5D%2C+%5B-71.2462844210049%2C+42.3418631605172%5D%2C+%5B-71.2462840879712%2C+42.3418887144007%5D%2C+%5B-71.2462830858934%2C+42.3419080062188%5D%2C+%5B-71.2462825461743%2C+42.3419272990571%5D%2C+%5B-71.2462824684681%2C+42.3419466793423%5D%2C+%5B-71.2462831578524%2C+42.3419748057979%5D%2C+%5B-71.2462833006844%2C+42.3419806480689%5D%2C+%5B-71.2460192212047%2C+42.3419109293656%5D%2C+%5B-71.2460145079093%2C+42.3419096846619%5D%2C+%5B-71.2459889812918%2C+42.3419032227354%5D%5D%5D%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPolygon&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-06T00:03:57+00:00",
    "status": 200,
-   "sha256": "3e99bd80f71509bd0f927c9729ae24482e7b24b51431efaa5195599ebe5c55f1",
-   "key": "f68cebad4d0b4392920b04be",
+   "sha256": "e7fff91cfcfcd253f07a2196fbe476443964ce97534b4849daa542ce65a30a53",
+   "key": "1e37a616944152b83d38b7a5",
+   "replayed": true
+  },
+  {
+   "method": "POST",
+   "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0/query?geometry=%7B%22rings%22%3A+%5B%5B%5B-71.2459889812918%2C+42.3419032227354%5D%2C+%5B-71.2457685603293%2C+42.3418297844853%5D%2C+%5B-71.2459089280618%2C+42.3415931565908%5D%2C+%5B-71.2459833433824%2C+42.3416189890764%5D%2C+%5B-71.2460671357849%2C+42.3416481624789%5D%2C+%5B-71.2461717661156%2C+42.3416845913155%5D%2C+%5B-71.2462992624657%2C+42.3417291388769%5D%2C+%5B-71.2462971650584%2C+42.3417401339436%5D%2C+%5B-71.2462938463807%2C+42.3417606216322%5D%2C+%5B-71.2462909916192%2C+42.3417810239169%5D%2C+%5B-71.2462885976544%2C+42.3418015136457%5D%2C+%5B-71.2462868962763%2C+42.3418220904298%5D%2C+%5B-71.2462854282397%2C+42.3418425822016%5D%2C+%5B-71.2462844210049%2C+42.3418631605172%5D%2C+%5B-71.2462840879712%2C+42.3418887144007%5D%2C+%5B-71.2462830858934%2C+42.3419080062188%5D%2C+%5B-71.2462825461743%2C+42.3419272990571%5D%2C+%5B-71.2462824684681%2C+42.3419466793423%5D%2C+%5B-71.2462831578524%2C+42.3419748057979%5D%2C+%5B-71.2462833006844%2C+42.3419806480689%5D%2C+%5B-71.2460192212047%2C+42.3419109293656%5D%2C+%5B-71.2460145079093%2C+42.3419096846619%5D%2C+%5B-71.2459889812918%2C+42.3419032227354%5D%5D%5D%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPolygon&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-06T00:03:58+00:00",
+   "status": 200,
+   "sha256": "e7fff91cfcfcd253f07a2196fbe476443964ce97534b4849daa542ce65a30a53",
+   "key": "00fb5900b81b81750ffeb243",
    "replayed": true
   }
  ],
@@ -505,67 +813,115 @@
   "ma_address_locator": {
    "id": "ma_address_locator",
    "name": "MassGIS address point geocoder (MASSGIS_POINTS_PRO)",
-   "publisher": "MassGIS",
+   "publisher": "MassGIS (Bureau of Geographic Information)",
+   "attribution": "Bureau of Geographic Information (MassGIS), Commonwealth of Massachusetts, Executive Office of Technology and Security Services",
    "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/MASSGIS_POINTS_PRO/GeocodeServer",
    "endpoint": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/MASSGIS_POINTS_PRO/GeocodeServer/findAddressCandidates",
    "verified_at": "2026-12-05",
    "status": "verified live; returns rooftop PointAddress/Subaddress candidates. Fuzzy-matches misspellings (score <100) and may return another town (e.g. '1 Main St, Newton' -> Watertown), so only exact, same-town point matches are accepted.",
-   "license_status": "unverified",
-   "terms_note": "No copyright/licence text in service metadata. Reuse terms to be confirmed with MassGIS."
+   "commercial_reuse": "verified",
+   "reuse_basis": "MassGIS general data policy (see ma_parcels); no service-specific restriction found in service metadata.",
+   "reuse_evidence": [
+    "https://www.mass.gov/info-details/learn-about-massgis-data"
+   ],
+   "reuse_verified_by": "owner research relayed 2026-12-05"
   },
   "ma_adu": {
    "id": "ma_adu",
    "name": "760 CMR 71.00: Protected Use Accessory Dwelling Units",
    "publisher": "Executive Office of Housing and Livable Communities",
-   "url": "https://www.mass.gov/regulations/760-cmr-7100-protected-use-accessory-dwelling-units",
-   "status": "official regulation; reviewed at source discovery level only. Automated retrieval refused by mass.gov (403) on 2026-12-05; text must be verified by a human reviewer.",
-   "license_status": "public law"
+   "url": "https://www.mass.gov/regulations/760-CMR-7100-protected-use-accessory-dwelling-units",
+   "document": "https://www.mass.gov/doc/760-cmr-71-protected-use-accessory-dwelling-units/download",
+   "secondary": "https://www.law.cornell.edu/regulations/massachusetts/760-CMR-71-03",
+   "status": "official regulation. Key provisions relayed by owner research 2026-12-05; BuildCheck could not fetch the text (mass.gov 403; cornell host not allowed).",
+   "commercial_reuse": "not_applicable",
+   "reuse_basis": "public law"
   },
-  "ma_faq": {
-   "id": "ma_faq",
-   "name": "Accessory Dwelling Unit (ADU) FAQs",
-   "publisher": "Executive Office of Housing and Livable Communities",
-   "url": "https://www.mass.gov/info-details/accessory-dwelling-unit-adu-faqs",
-   "status": "official guidance; handoff states updated October 14 2026 (not re-verified: automated retrieval refused)",
-   "license_status": "public guidance"
+  "ma_nfhl": {
+   "id": "ma_nfhl",
+   "name": "FEMA National Flood Hazard Layer (MassGIS-hosted)",
+   "publisher": "FEMA; hosted by MassGIS",
+   "attribution": "Federal Emergency Management Agency; hosted by Bureau of Geographic Information (MassGIS), Commonwealth of Massachusetts, Executive Office of Technology and Security Services",
+   "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer",
+   "endpoint": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/FEMA/FEMA_National_Flood_Hazard_Layer/FeatureServer/0",
+   "verified_at": "2026-12-05",
+   "status": "verified live; returns geometry (polygon share computable); fields FLD_ZONE, ZONE_SUBTY, SFHA_TF, DFIRM_ID, VERSION_ID. Service description: updated monthly; includes LOMRs. Copyright text 'FEMA, MassGIS'.",
+   "commercial_reuse": "verified",
+   "reuse_basis": "Distributed by MassGIS under its general data policy (owner-verified); underlying data is FEMA federal flood data. Service-specific restriction: none found in metadata.",
+   "reuse_verified_by": "owner research relayed 2026-12-05 (MassGIS policy); service metadata checked by BuildCheck",
+   "disclaimer": "Effective FIRM panels and Letters of Map Change at the FEMA Flood Map Service Center are authoritative."
   },
   "ma_parcels": {
    "id": "ma_parcels",
    "name": "Massachusetts Property Tax Parcels (MassGIS Level 3 parcels joined to assessor records)",
    "publisher": "MassGIS (Bureau of Geographic Information)",
+   "attribution": "Bureau of Geographic Information (MassGIS), Commonwealth of Massachusetts, Executive Office of Technology and Security Services",
    "url": "https://www.mass.gov/info-details/massgis-data-property-tax-parcels",
    "endpoint": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0",
    "item": "https://www.arcgis.com/home/item.html?id=73d4c766167848b795f1048cad3919c7",
    "verified_at": "2026-12-05",
-   "status": "endpoint verified live; ArcGIS item created 2026-04-02 (matches April 2026 URL change), modified 2026-11-27; Newton FY2026, Cambridge FY2027 assessor data",
-   "license_status": "unverified",
-   "terms_note": "ArcGIS item licenseInfo states only: parcel mapping 'is a representation of property boundaries, not an authoritative source'. No explicit reuse licence in item metadata. mass.gov terms pages refuse automated access; commercial reuse must be confirmed by a human.",
-   "query_notes": "Spatial (point/polygon intersects) queries return in ~1s. Attribute-only WHERE filters (SITE_ADDR, TOWN_ID+USE_CODE) over ~2.3M rows timed out (>40s) on 2026-12-05, so the engine never relies on them. maxRecordCount 2000."
+   "status": "endpoint verified live by BuildCheck; ArcGIS item created 2026-04-02 (matches April 2026 URL change), modified 2026-11-27; Newton FY2026, Cambridge FY2027 assessor data",
+   "commercial_reuse": "verified",
+   "reuse_basis": "MassGIS general data policy permits redistribution and integration into commercial products, applications and derivative works, subject to service-specific restrictions.",
+   "reuse_evidence": [
+    "https://www.mass.gov/info-details/learn-about-massgis-data",
+    "https://www.mass.gov/info-details/massgis-frequently-asked-questions"
+   ],
+   "reuse_verified_by": "owner research relayed 2026-12-05 (mass.gov refuses automated access, so BuildCheck could not fetch the policy itself)",
+   "disclaimer": "Assessor's parcel mapping is a representation of property boundaries, not an authoritative source. The authoritative record of property boundaries is recorded at the registries of deeds and a legally authoritative map of property boundaries can only be produced by a professional land surveyor. (ArcGIS item licenseInfo, retrieved 2026-12-05)",
+   "query_notes": "Spatial (point/polygon intersects) queries return in ~1s. Attribute-only WHERE filters over ~2.3M rows timed out (>40s) on 2026-12-05, so the engine never relies on them. maxRecordCount 2000."
+  },
+  "ma_zone2": {
+   "id": "ma_zone2",
+   "name": "MassDEP Approved Wellhead Protection Areas (Zone II), MassGIS-hosted",
+   "publisher": "MassDEP; hosted by MassGIS",
+   "attribution": "MassDEP; hosted by Bureau of Geographic Information (MassGIS), Commonwealth of Massachusetts, Executive Office of Technology and Security Services",
+   "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/IWPA_Zone2/FeatureServer",
+   "endpoint": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/IWPA_Zone2/FeatureServer/0",
+   "verified_at": "2026-12-05",
+   "status": "verified live; fields ZII_NUM, PWS_ID, SUPPLIER, TOWN. A state water-supply layer; it is not a municipal aquifer-protection zoning overlay.",
+   "commercial_reuse": "verified",
+   "reuse_basis": "Distributed by MassGIS under its general data policy (owner-verified); no service-specific restriction found in metadata.",
+   "reuse_verified_by": "owner research relayed 2026-12-05 (MassGIS policy)"
   },
   "newton_adu": {
    "id": "newton_adu",
    "name": "Newton ADU guidance",
    "publisher": "City of Newton Planning",
    "url": "https://www.newtonma.gov/government/planning/zoning-and-development/zoning-updates/accessory-dwelling-units-adu",
-   "status": "local guidance identified; automated retrieval refused; rule implementation pending human review"
+   "status": "official local guidance; provisions relayed by owner research 2026-12-05; not fetched by BuildCheck",
+   "commercial_reuse": "not_applicable",
+   "reuse_basis": "public guidance"
+  },
+  "newton_zo_671": {
+   "id": "newton_zo_671",
+   "name": "Newton Zoning Ordinance, Chapter 30, Section 6.7.1 (Accessory Dwelling Units)",
+   "publisher": "City of Newton",
+   "url": "https://www.newtonma.gov/home/showpublisheddocument/29823/638887019852292948#page=135",
+   "status": "official ordinance; provisions relayed by owner research 2026-12-05; complete current text, amendments and exceptions not yet reconciled",
+   "commercial_reuse": "not_applicable",
+   "reuse_basis": "public law"
   },
   "newton_zoning": {
    "id": "newton_zoning",
    "name": "City of Newton Zoning (MapServer layer 5) and overlays",
    "publisher": "City of Newton GIS",
-   "url": "https://www.newtonma.gov/government/information-technology/gis",
+   "attribution": "City of Newton GIS",
+   "url": "https://www.newtonma.gov/government/information-technology/gis/gis-data-dictionary",
    "endpoint": "https://gisweb.newtonma.gov/server/rest/services/Zoning/MapServer",
+   "open_data_repo": "https://github.com/NewtonMAGIS/GISData",
    "layers": {
     "zoning": 5,
     "village_center_overlay": 2,
     "local_historic_districts": 6,
-    "city_floodplains": 1,
-    "fema_flood_zones": 7
+    "city_floodplains": 1
    },
    "verified_at": "2026-12-05",
-   "status": "Query verified (polygon intersects, inSR 4326). Layer 5 field 'Zoning'; LastEdit null on sampled features; no service-level edit date, so data vintage is unknown.",
-   "license_status": "unverified",
-   "terms_note": "Service copyright text: 'City of Newton GIS'. No licence or reuse statement in service metadata; newtonma.gov refuses automated access. Commercial reuse must be confirmed with Newton IT/GIS."
+   "status": "Query verified (polygon intersects, inSR 4326). Layer 5 field 'Zoning'; LastEdit null on sampled features; no service-level edit date, so data vintage unknown. Newton's FEMA copy (layer 7) withholds geometry; the statewide NFHL is used instead.",
+   "commercial_reuse": "pending",
+   "reuse_basis": "Newton publishes open GIS data. Its GitHub README (fetched by BuildCheck 2026-12-05) states the data 'are subject to the Massachusetts public record law' and are provided without warranty. No explicit commercial-reuse permission for the municipal service.",
+   "reuse_contact": "gisinfo@newtonma.gov (published in the NewtonMAGIS/GISData README)",
+   "reuse_verified_by": "pending: owner research 2026-12-05 + BuildCheck README check"
   }
  },
  "limitations": [
@@ -574,7 +930,7 @@
   "Assessor parcel maps represent property boundaries approximately and are not an authoritative boundary record (MassGIS); the registry of deeds and a licensed surveyor are authoritative.",
   "Assessor living or building area is not the regulatory gross floor area used by 760 CMR 71.00.",
   "Absence of an overlay or constraint in a GIS layer is not proof that none applies.",
-  "Rule paraphrases marked 'unverified' have not yet been checked against the official text.",
+  "Rulesets marked other than 'approved' are source-supported research that has not been reconciled with the complete current regulation or ordinance.",
   "Data reflects the sources on the retrieval dates shown in the source ledger."
  ],
  "review": {
@@ -583,12 +939,179 @@
   "reviewed_at": null,
   "minutes": null,
   "checklist": [
-   "Parcel and address match confirmed on the MassGIS property viewer.",
-   "Zoning district(s) confirmed against the municipality's adopted zoning map.",
-   "Every unverified rule paraphrase checked against official text, or removed.",
-   "No statement implies approval or eligibility.",
-   "Missing-data items are accurate and customer inputs are reflected correctly.",
-   "Review time recorded."
+   {
+    "id": "parcel_match",
+    "text": "Parcel and address match confirmed on the MassGIS property viewer or assessor database."
+   },
+   {
+    "id": "zoning",
+    "text": "Zoning district(s) and overlays confirmed against the municipality's adopted zoning map."
+   },
+   {
+    "id": "rules",
+    "text": "Each rule pathway, requirement and citation checked against current official text; unreconciled items labelled as such or removed."
+   },
+   {
+    "id": "no_eligibility",
+    "text": "No statement implies approval, eligibility or a permit outcome."
+   },
+   {
+    "id": "summary",
+    "text": "Each summary point, question and caveat is supported by the evidence it cites; nothing in the summary goes beyond the report body."
+   },
+   {
+    "id": "facts_sourced",
+    "text": "Every property fact has a source or is marked unknown; at least three facts spot-checked against the source."
+   },
+   {
+    "id": "inputs",
+    "text": "Customer inputs (project type, sizes, GFA provenance) reflected correctly; missing-data items accurate."
+   },
+   {
+    "id": "privacy",
+    "text": "No unnecessary personal information (owner names, contact details) in the report."
+   },
+   {
+    "id": "time",
+    "text": "Review time recorded."
+   }
   ]
+ },
+ "interpretation": {
+  "provider": "template",
+  "status": "ok",
+  "errors": [],
+  "evidence_version": "1.0",
+  "evidence_sha256": "46dbed20ab6074bbbb37e0094237c7e77ecb829e32fc931f39a0fc7c06af41a4",
+  "output": {
+   "summary_points": [
+    {
+     "text": "Address matched to an assessor parcel. Assessor parcel ID: 43034 0003; Assessor site address: 22 LAKE AVE  AUB (assessor village code AUB); Assessor fiscal year: 2026.",
+     "cites": [
+      "F2",
+      "F1",
+      "F13"
+     ]
+    },
+    {
+     "text": "Mapped official zoning district(s): SR1 (100% of parcel) (Newton's Zoning service publishes no edit date and sampled features have LastEdit null; data vintage unknown. Confirm against the official zoning map.).",
+     "cites": [
+      "F15"
+     ]
+    },
+    {
+     "text": "Parcel intersects Local Historic District (exterior changes may need historic commission review): Auburndale (100% of parcel).",
+     "cites": [
+      "I1"
+     ]
+    },
+    {
+     "text": "Whether this zoning district is a 'single-family residential zoning district' for state ADU protections has not been reviewed by BuildCheck.",
+     "cites": [
+      "I2"
+     ]
+    },
+    {
+     "text": "State protected-use ADU: the size comparison is unknown because required inputs are missing or unverified.",
+     "cites": [
+      "P1",
+      "Q1"
+     ]
+    },
+    {
+     "text": "Newton standard local ADU pathway: the size comparison is unknown because required inputs are missing or unverified.",
+     "cites": [
+      "P2",
+      "Q1"
+     ]
+    },
+    {
+     "text": "Newton conditional pathway (certain internal and detached ADUs): the proposed 600 sq ft is within the 1,200 sq ft size figure computed for this pathway. This is a size comparison only; no determination has been made.",
+     "cites": [
+      "P3",
+      "Q1"
+     ]
+    }
+   ],
+   "questions_for_municipality": [
+    {
+     "text": "Please confirm how this applies to the property: State protections depend on the zoning district and applicable statutory conditions, not on the assessor's single-family property classification. Status: needs review; Official district(s): SR1. District classification for state protections has not been reviewed.",
+     "cites": [
+      "R1"
+     ]
+    },
+    {
+     "text": "Please confirm how this applies to the property: Lawful occupancy requirements apply; lawful status of the existing dwelling is not available from public GIS data. Status: unknown; not available from the public datasets used.",
+     "cites": [
+      "R4"
+     ]
+    },
+    {
+     "text": "Please confirm how this applies to the property: Separate height and setback requirements apply. Status: not evaluated; site-specific; not determinable from public GIS data.",
+     "cites": [
+      "R5"
+     ]
+    },
+    {
+     "text": "Please confirm how this applies to the property: Historic structure and historic district requirements may apply. Status: triggered; parcel intersects: Auburndale.",
+     "cites": [
+      "R6"
+     ]
+    },
+    {
+     "text": "Please confirm how this applies to the property: Only certain internal and detached ADUs qualify; the qualifying conditions in Sec. 6.7.1 are not yet encoded. Status: not evaluated; condition not yet encoded; requires review.",
+     "cites": [
+      "R7"
+     ]
+    },
+    {
+     "text": "Please confirm how this applies to the property: Requires a discretionary special permit; findings and conditions are not encoded. Status: not evaluated; condition not yet encoded; requires review.",
+     "cites": [
+      "R8"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "text": "Existing accessory structures, setbacks, lot coverage, deed restrictions and utility capacity are not in the public datasets used.",
+     "cites": [
+      "M1"
+     ]
+    },
+    {
+     "text": "MA-STATE-ADU v2026-12-05.1 is 'source_supported_unreconciled': source-supported research, not a reconciled ruleset. Reviewer must verify.",
+     "cites": [
+      "I4"
+     ]
+    },
+    {
+     "text": "NEWTON-ADU v2026-12-05.1 is 'source_supported_unreconciled': source-supported research, not a reconciled ruleset. Reviewer must verify.",
+     "cites": [
+      "I5"
+     ]
+    }
+   ]
+  },
+  "cite_labels": {
+   "F1": "Assessor site address",
+   "F13": "Assessor fiscal year",
+   "F15": "Official zoning district(s)",
+   "F2": "Assessor parcel ID",
+   "I1": "OVERLAY_LOCAL_HISTORIC_DISTRICTS",
+   "I2": "DISTRICT_CLASSIFICATION_UNREVIEWED",
+   "I4": "RULESET_UNRECONCILED_MA-STATE-ADU",
+   "I5": "RULESET_UNRECONCILED_NEWTON-ADU",
+   "M1": "Missing information",
+   "P1": "State protected-use ADU",
+   "P2": "Newton standard local ADU pathway",
+   "P3": "Newton conditional pathway (certain internal and detached ADUs)",
+   "Q1": "Customer inputs",
+   "R1": "MA-STATE-ADU district_qualifies",
+   "R4": "NEWTON-ADU lawful_occupancy",
+   "R5": "NEWTON-ADU height_setbacks",
+   "R6": "NEWTON-ADU historic_structure",
+   "R7": "NEWTON-ADU qualifying_conditions",
+   "R8": "NEWTON-ADU special_permit_findings"
+  }
  }
 }
